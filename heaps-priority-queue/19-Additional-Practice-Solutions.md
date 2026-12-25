@@ -211,8 +211,8 @@ public class TopKScores
         var copy = new PriorityQueue<int, int>(
             Comparer<int>.Create((a, b) => b.CompareTo(a)));
 
-        foreach (int score in heap.UnorderedItems.Select(x => x.Element))
-            copy.Enqueue(score, score);
+        foreach (var item in heap.UnorderedItems)
+            copy.Enqueue(item.Element, item.Element);
 
         var result = new int[copy.Count];
         for (int i = 0; i < result.Length; i++)
