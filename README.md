@@ -14,7 +14,7 @@ A focused, beginner-to-assessment guide for mastering arrays in C#.
 9. [Solutions](09-Solutions.md)
 10. [Mock tests](10-Mock-Tests.md)
 11. [Quick revision](11-Revision-Cheat-Sheet.md)
-12. [83 curated DSA array problems](12-DSA-Must-Do-Questions.md)
+12. [85 curated DSA array problems](12-DSA-Must-Do-Questions.md)
 13. [C# DSA pattern templates](13-DSA-Pattern-Templates.md)
 14. [P0 solutions — questions 1–25](14-P0-Array-DSA-Solutions.md)
 15. [P1 solutions — questions 26–50](15-P1-Array-DSA-Solutions.md)
