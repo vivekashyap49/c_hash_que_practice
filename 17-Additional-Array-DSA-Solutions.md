@@ -755,3 +755,71 @@ This follows the common GFG convention that an arrival at the same time as a dep
 5. 80–83: GFG placement patterns.
 
 Do not treat all 23 as equally urgent for a short assessment. Complete the original P0 list first, then prioritize 61, 62, 63, 68, 69, 73, 74, 76, 80 and 81.
+
+
+## 84. Merge Two Sorted Arrays Without Extra Space — GFG | Gap method | O((n+m) log(n+m)), O(1)
+
+The first array has n elements and the second has m elements. After merging, both arrays together must contain all values in sorted order. This version uses the Shell-sort gap technique and does not allocate another array.
+
+~~~csharp
+public void Merge(long[] a, long[] b, int n, int m)
+{
+    int total = n + m;
+
+    for (int gap = NextGap(total); gap > 0; gap = NextGap(gap))
+    {
+        int i = 0, j = gap;
+
+        while (j < total)
+        {
+            long leftValue = i < n ? a[i] : b[i - n];
+            long rightValue = j < n ? a[j] : b[j - n];
+
+            if (leftValue > rightValue)
+            {
+                if (i < n && j < n)
+                    (a[i], a[j]) = (a[j], a[i]);
+                else if (i < n)
+                    (a[i], b[j - n]) = (b[j - n], a[i]);
+                else
+                    (b[i - n], b[j - n]) = (b[j - n], b[i - n]);
+            }
+
+            i++;
+            j++;
+        }
+    }
+}
+
+private int NextGap(int gap)
+{
+    if (gap <= 1) return 0;
+    return (gap / 2) + (gap % 2);
+}
+~~~
+The arrays are modified in place. If the platform supplies a different parameter order or element type, adapt the signature.
+
+## 85. Subarray with 0 Sum — GFG | Prefix sum + hash set | O(n), O(n)
+
+~~~csharp
+public bool SubArrayExists(int[] arr)
+{
+    var seenPrefixSums = new HashSet<long>();
+    seenPrefixSums.Add(0);
+
+    long prefix = 0;
+
+    foreach (int x in arr)
+    {
+        prefix += x;
+
+        // A repeated prefix sum means the elements between the two
+        // occurrences have a sum of zero.
+        if (!seenPrefixSums.Add(prefix))
+            return true;
+    }
+
+    return false;
+}
+~~~
+Using long for the prefix sum reduces overflow risk. Adapt bool to the integer return convention if the GFG driver expects 1 or 0.
