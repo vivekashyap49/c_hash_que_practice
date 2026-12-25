@@ -367,7 +367,7 @@ Visiting a new page must clear forward history.
 
 ## 39. Dota2 Senate — LC 649
 
-**Pattern:** two queues of original indices. The senator with the earlier index acts first; the surviving senator is re-enqueued at index + n for the next round. Time O(n) overall per round simulation; each senator is removed once. Space O(n).
+**Pattern:** two queues of original indices. The senator with the earlier index acts first; the surviving senator is re-enqueued at index + n for the next round. Time O(n): each round eliminates one senator, so there are at most n - 1 rounds. Space O(n).
 
 ~~~csharp
 public string PredictPartyVictory(string senate)
@@ -517,7 +517,7 @@ The input target is strictly increasing, as guaranteed by the problem.
 
 ## 44. Exclusive Time of Functions — LC 636
 
-**Pattern:** call stack + previous timestamp. When a function starts, charge elapsed time to the current top. When it ends, include the ending timestamp and resume at time + 1. Time O(logs), extra space O(n).
+**Pattern:** call stack + previous timestamp. When a function starts, charge elapsed time to the current top. When it ends, include the ending timestamp and resume at time + 1. Time O(L), where L is the number of log entries; extra space O(n) for the call stack and result.
 
 ~~~csharp
 public int[] ExclusiveTime(int n, IList<string> logs)
