@@ -1,38 +1,64 @@
-# Bit Manipulation — C# DSA Practice
+# Bit Manipulation — C# DSA Mastery
 
-## Operators
-AND &, OR |, XOR ^, NOT ~, shifts << and >>. XOR identities: x^x=0, x^0=x. x&(x-1) removes the lowest set bit. x&-x isolates it.
+A structured C# module for placement coding rounds, PRA/HackerRank-style assessments and interviews. Learn binary representation, master common bit tricks, then solve the curated questions.
 
-## P0
-[Single Number #136](https://leetcode.com/problems/single-number/), [Number of 1 Bits #191](https://leetcode.com/problems/number-of-1-bits/), [Counting Bits #338](https://leetcode.com/problems/counting-bits/), [Power of Two #231](https://leetcode.com/problems/power-of-two/), [Missing Number #268](https://leetcode.com/problems/missing-number/), [Reverse Bits #190](https://leetcode.com/problems/reverse-bits/).
+## Learning path
 
-## P1
-[Single Number II #137](https://leetcode.com/problems/single-number-ii/), [Single Number III #260](https://leetcode.com/problems/single-number-iii/), [Sum of Two Integers #371](https://leetcode.com/problems/sum-of-two-integers/), [Bitwise AND Range #201](https://leetcode.com/problems/bitwise-and-of-numbers-range/), [XOR Queries #1310](https://leetcode.com/problems/xor-queries-of-a-subarray/).
+1. [Binary representation and operators](01-Binary-Representation-and-Operators.md)
+2. [Essential bit tricks and patterns](02-Essential-Bit-Tricks.md)
+3. [XOR patterns](03-XOR-Patterns.md)
+4. [Bit masks and subset enumeration](04-Bit-Masks-and-Subset-Enumeration.md)
+5. [Bit counting and power-of-two patterns](05-Bit-Counting-and-Powers.md)
+6. [40 must-do questions](06-40-Must-Do-Bit-Manipulation-Questions.md)
+7. [P0 solutions](07-P0-Solutions.md)
+8. [P1 solutions](08-P1-Solutions.md)
+9. [P2 and advanced solutions](09-P2-Advanced-Solutions.md)
+10. [PRA / IPA-style exercises](10-PRA-IPA-Practice.md)
+11. [Mock tests and MCQs](11-Mock-Tests-and-MCQs.md)
+12. [Revision cheat sheet](12-Revision-Cheat-Sheet.md)
+13. [C# pitfalls and edge cases](13-CSharp-Pitfalls-and-Edge-Cases.md)
 
-## P2
-[Maximum XOR #421](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/), [Minimize XOR #2429](https://leetcode.com/problems/minimize-xor/), [Find Difference #389](https://leetcode.com/problems/find-the-difference/).
+## Recommended order
 
-## C# Single Number — O(n), O(1)
+- **Phase 1:** Learn binary, AND/OR/XOR/NOT, shifts and signed vs unsigned values.
+- **Phase 2:** Master checking, setting, clearing and toggling a bit.
+- **Phase 3:** Practise XOR, missing/repeated number and prefix-XOR patterns.
+- **Phase 4:** Learn masks and subset enumeration.
+- **Phase 5:** Solve P0 first, then P1. Attempt P2 after the basics are fluent.
+
+## Core C# syntax
+
 ~~~csharp
-public int SingleNumber(int[] nums)
-{
-    int answer = 0;
-    foreach (int x in nums) answer ^= x;
-    return answer;
-}
+// Check bit i
+bool isSet = (n & (1 << i)) != 0;
+
+// Set bit i
+n |= (1 << i);
+
+// Clear bit i
+n &= ~(1 << i);
+
+// Toggle bit i
+n ^= (1 << i);
+
+// Remove the lowest set bit
+n &= n - 1;
+
+// Isolate the lowest set bit
+int lowest = n & -n;
+
+// Check power of two (positive n only)
+bool powerOfTwo = n > 0 && (n & (n - 1)) == 0;
 ~~~
 
-## C# Count set bits — O(number of set bits)
-~~~csharp
-public int HammingWeight(uint n)
-{
-    int count = 0;
-    while (n != 0)
-    {
-        n &= n - 1;
-        count++;
-    }
-    return count;
-}
-~~~
-Use uint when unsigned 32-bit shift behavior is intended.
+## Assessment advice
+
+- Be able to explain every operator, not just reproduce code.
+- Check constraints before choosing `int`, `uint` or `long`.
+- Use `uint` for unsigned 32-bit bit patterns and logical right shifts.
+- Test zero, negative values and the highest bit.
+- Follow the exact method signature and input/output format supplied by HackerRank.
+
+## Scope note
+
+This is a curated placement-oriented practice module, not an official TCS question bank or a guarantee of exact assessment questions.
