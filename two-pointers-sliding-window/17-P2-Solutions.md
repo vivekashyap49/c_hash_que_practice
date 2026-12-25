@@ -267,7 +267,9 @@ public int MaxSatisfied(int[] customers, int[] grumpy, int minutes)
                 extra -= customers[outgoing];
         }
 
-        bestExtra = Math.Max(bestExtra, extra);
+        // Only evaluate complete windows of length 'minutes'.
+        if (right >= minutes - 1)
+            bestExtra = Math.Max(bestExtra, extra);
     }
 
     return baseline + bestExtra;
