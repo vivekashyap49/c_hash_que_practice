@@ -46,6 +46,8 @@ public class ListNode
 }
 ~~~
 
+Common namespaces used across snippets are **System**, **System.Collections.Generic** and, for the text-editor example, **System.Text**. Add only those required by your platform.
+
 HackerRank may use a different supplied node class (for example, **data** and **next**). Never redefine a platform-provided node class; use its exact property names and method signature.
 
 C# **LinkedList<T>** is a built-in doubly linked collection. LeetCode's **ListNode** is usually a custom singly linked structure. They are not interchangeable.

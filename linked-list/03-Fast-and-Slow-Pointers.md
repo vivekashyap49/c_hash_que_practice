@@ -79,3 +79,59 @@ Find the middle, reverse the second half, then compare both halves. Restore the 
 - Comparing values instead of references for cycle detection.
 - Returning the first middle when the task expects the second.
 - Off-by-one errors in K: kth from beginning vs kth from end.
+
+
+## 9. Kth node from the end — two-pointer gap
+
+Move fast exactly k steps ahead, then move both pointers until fast reaches the final node. Slow is then at the kth node from the end.
+
+~~~csharp
+public ListNode KthFromEnd(ListNode head, int k)
+{
+    if (k <= 0)
+        return null;
+
+    ListNode fast = head;
+    ListNode slow = head;
+
+    for (int i = 0; i < k; i++)
+    {
+        if (fast == null)
+            return null;
+
+        fast = fast.next;
+    }
+
+    while (fast != null)
+    {
+        fast = fast.next;
+        slow = slow.next;
+    }
+
+    return slow;
+}
+~~~
+
+Time O(n), extra space O(1). This returns null when k is invalid or larger than the list length.
+
+## 10. Find the end of the first half
+
+This version leaves slow at the last node of the first half. It is useful for palindrome checks and splitting even-length lists.
+
+~~~csharp
+public ListNode FirstHalfEnd(ListNode head)
+{
+    ListNode slow = head;
+    ListNode fast = head;
+
+    while (fast.next != null && fast.next.next != null)
+    {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+
+    return slow;
+}
+~~~
+
+Assumes head is non-null. For an empty list, handle null before calling this helper.

@@ -101,3 +101,56 @@ return dummy.next;
 - Do not redeclare a node class supplied by the platform.
 - A method may need to return the new head; a void method may mutate an existing head reference.
 - PriorityQueue<TElement,TPriority> is available in .NET 6+.
+
+
+## 10. Kth node from the end
+
+~~~csharp
+ListNode fast = head;
+ListNode slow = head;
+
+for (int i = 0; i < k; i++)
+{
+    if (fast == null) return null;
+    fast = fast.next;
+}
+
+while (fast != null)
+{
+    fast = fast.next;
+    slow = slow.next;
+}
+
+return slow;
+~~~
+
+## 11. Reverse a complete K-group
+
+~~~csharp
+ListNode groupNext = kth.next;
+ListNode previous = groupNext;
+ListNode current = groupPrevious.next;
+
+while (current != groupNext)
+{
+    ListNode next = current.next;
+    current.next = previous;
+    previous = current;
+    current = next;
+}
+
+ListNode oldGroupHead = groupPrevious.next;
+groupPrevious.next = kth;
+groupPrevious = oldGroupHead;
+~~~
+
+Find and validate kth before entering the reversal. If fewer than k nodes remain, leave that final group unchanged.
+
+## 12. Important C# reminders
+
+- For LeetCode, the supplied ListNode may use val and next.
+- HackerRank may use data and next; adapt field names exactly.
+- Use == between node references to test whether two references point to the same node.
+- Add using System.Collections.Generic for List<T>, Stack<T>, Dictionary<TKey,TValue> and HashSet<T>.
+- PriorityQueue<TElement,TPriority> requires .NET 6+.
+- If nullable reference types are enabled, use ListNode? for references that may be null and follow the platform's nullable annotations.

@@ -50,3 +50,28 @@
 - Correct head returned after modifications.
 - No lost nodes or accidental cycles.
 - Edge cases and complexity checked.
+
+
+## Additional design-pattern complexity
+
+| Problem / structure | Time | Extra space |
+|---|---:|---:|
+| Doubly linked list insert/remove at a known node | O(1) | O(1) per operation |
+| Circular singly list AddFirst / AddLast with tail | O(1) | O(1) per operation |
+| Circular queue operations | O(1) | O(K) total |
+| Circular deque operations | O(1) | O(K) total |
+| Browser History Visit | O(1) | O(number of pages retained) |
+| Browser History Back / Forward | O(min(steps, reachable history)) | O(1) |
+| Reservoir sampling GetRandom | O(N) per call | O(1) |
+| Linked List Components | Expected O(N+M) | O(M) |
+| Text Editor movement | O(min(K, available characters)) | O(total text) |
+
+N is the number of nodes, M is the size of the membership array, and K is the capacity or requested number of pointer moves as applicable.
+
+## Extra pitfalls
+
+- A circular list does not terminate at null; use a stopping condition based on returning to the start node.
+- A doubly linked list must maintain both forward and backward links.
+- A reservoir-sampling call traverses the full list; O(1) describes auxiliary memory, not time.
+- A browser-history visit must discard the old forward chain from the current node.
+- A linked-list sort should split the list so recursive calls operate on strictly smaller lists.

@@ -91,3 +91,61 @@ Create a gap of K nodes between fast and slow. Move both until fast reaches the 
 - Check null before dereferencing.
 - Draw the pointer diagram for complex rewiring.
 - Distinguish O(1) pointer rewiring from O(n) traversal.
+
+
+## Doubly linked list
+
+~~~csharp
+node.Prev.Next = node.Next;
+node.Next.Prev = node.Prev;
+~~~
+
+Always update both neighbouring links.
+
+## Circular singly linked list
+
+~~~csharp
+// For a non-empty circular list:
+tail.Next = head;
+
+// Remove head when more than one node exists:
+head = head.Next;
+tail.Next = head;
+~~~
+
+For a one-node list, removing the head makes both head and tail null.
+
+## Kth from end
+
+~~~csharp
+ListNode fast = head, slow = head;
+
+for (int i = 0; i < k; i++)
+{
+    if (fast == null) return null;
+    fast = fast.next;
+}
+
+while (fast != null)
+{
+    fast = fast.next;
+    slow = slow.next;
+}
+
+return slow;
+~~~
+
+## Reservoir sampling
+
+~~~csharp
+int chosen = 0, count = 0;
+
+for (ListNode node = head; node != null; node = node.next)
+{
+    count++;
+    if (random.Next(count) == 0)
+        chosen = node.val;
+}
+~~~
+
+Time O(N), auxiliary space O(1).

@@ -41,3 +41,21 @@ Always attach the smaller of the two current heads. No remaining node in either 
 - A node's next reference may form a cycle.
 - A platform may supply its own node class and field names.
 - O(1) pointer changes do not make finding the position O(1).
+
+
+## More design-pattern clues
+
+| Clue in question | Pattern |
+|---|---|
+| Remove every value that appears more than once | Dummy + skip duplicate run |
+| Reverse only even-sized groups | Count actual group length, then conditionally reverse |
+| Count connected runs of selected values | HashSet + previous-membership flag |
+| Uniform random node with O(1) memory | Reservoir sampling |
+| Back / Forward navigation | Doubly linked list with current pointer |
+| Fixed-size circular queue | Circular singly linked list + count |
+| Insert/delete at both deque ends | Doubly linked list + sentinels |
+| Delete the middle node | Slow / fast + previous |
+| Pair first and last nodes | Reverse second half |
+| Remove nodes smaller than a later value | Reverse + running maximum |
+| Cursor editor | Doubly linked list with cursor |
+| Add numbers stored most-significant first | Two stacks + carry |
