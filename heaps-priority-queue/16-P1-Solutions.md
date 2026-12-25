@@ -112,7 +112,7 @@ public string ReorganizeString(string s)
         heap.Enqueue(pair.Key, pair.Value);
 
     var result = new System.Text.StringBuilder();
-    char previous = '\\0';
+    char previous = '\0';
     int previousCount = 0;
 
     while (heap.Count > 0)
