@@ -102,7 +102,51 @@ These are also common in Indian placement preparation. Search by exact title on 
 6. Union of Two Sorted Arrays.
 7. Subarrays with Sum K / Count Subarrays with Given XOR.
 
-## E. Pattern-to-problem map
+## E. Additional high-value questions (61–83)
+
+The original 60-question list is retained. These 23 additions cover useful patterns that were missing from that first list. Complete the original P0 questions before spending significant time on the advanced additions.
+
+**Complete C# solutions:** [17 — Additional Array DSA Solutions](17-Additional-Array-DSA-Solutions.md)
+
+### Core additions — attempt early
+
+| # | Problem | Platform | Pattern | Difficulty |
+|---:|---|---|---|---|
+| 61 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) (128) | LeetCode | Hash set | Medium |
+| 62 | [Majority Element II](https://leetcode.com/problems/majority-element-ii/) (229) | LeetCode | Extended Boyer–Moore | Medium |
+| 63 | [Two Sum II — Sorted Input](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) (167) | LeetCode | Two pointers | Medium |
+| 68 | [Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/) (713) | LeetCode | Sliding window | Medium |
+| 69 | [Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/) (1004) | LeetCode | Variable sliding window | Medium |
+| 73 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) (739) | LeetCode | Monotonic stack | Medium |
+| 74 | [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/) (496) | LeetCode | Monotonic stack + map | Easy |
+
+### Extended / advanced additions
+
+| # | Problem | Platform | Pattern | Difficulty |
+|---:|---|---|---|---|
+| 64 | [3Sum Closest](https://leetcode.com/problems/3sum-closest/) (16) | LeetCode | Sorting + two pointers | Medium |
+| 65 | [4Sum](https://leetcode.com/problems/4sum/) (18) | LeetCode | Sorting + two pointers | Medium |
+| 66 | [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) (215) | LeetCode | Quickselect | Medium |
+| 67 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) (347) | LeetCode | Frequency map + sorting | Medium |
+| 70 | [Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/) (974) | LeetCode | Prefix remainder | Medium |
+| 71 | [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) (523) | LeetCode | Prefix remainder + earliest index | Medium |
+| 72 | [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) (918) | LeetCode | Kadane variants | Medium |
+| 75 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) (84) | LeetCode | Monotonic stack | Hard |
+| 76 | [Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/) (410) | LeetCode | Binary search on answer | Hard |
+| 77 | [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) (154) | LeetCode | Binary search with duplicates | Hard |
+| 78 | [Sort an Array](https://leetcode.com/problems/sort-an-array/) (912) | LeetCode | Merge sort | Medium |
+| 79 | [Range Sum Query — Immutable](https://leetcode.com/problems/range-sum-query-immutable/) (303) | LeetCode | Prefix sum / class design | Easy |
+
+### GFG placement additions
+
+| # | Problem | Pattern |
+|---:|---|---|
+| 80 | Chocolate Distribution Problem | Sorting + fixed window |
+| 81 | Allocate Minimum Number of Pages | Binary search on answer |
+| 82 | Maximum Sum Such That No Two Elements Are Adjacent | Dynamic programming |
+| 83 | Minimum Platforms | Sorting + two pointers |
+
+## F. Pattern-to-problem map
 
 | If the question says… | Think of… | Start with |
 |---|---|---|
