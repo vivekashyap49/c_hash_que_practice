@@ -1,6 +1,6 @@
 # 08 — Array Practice Questions
 
-Solve in C#. Do not look at [solutions](09-Solutions.md) until you have attempted each question. Write the method signature yourself unless the platform provides one.
+Solve in C#. Do not look at [solutions](09-Solutions.md) until you have attempted each question. Write the method signature yourself unless the platform provides one. For the 60-problem placement roadmap and its complete C# answer files, see [12 — DSA Roadmap](12-DSA-Must-Do-Questions.md), [P0 Solutions](14-P0-Array-DSA-Solutions.md), [P1 Solutions](15-P1-Array-DSA-Solutions.md), and [P2 + GFG Solutions](16-P2-and-GFG-Array-DSA-Solutions.md).
 
 ## Level 1 — Fundamentals
 1. Print all elements of an integer array.
