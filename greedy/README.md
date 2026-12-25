@@ -1,28 +1,74 @@
-# Greedy Algorithms — C# DSA Practice
+# Greedy Algorithms — C# DSA Mastery
 
-Greedy takes a locally optimal choice. A correct greedy algorithm needs a proof: exchange argument, stays-ahead argument or structural property. Passing examples is not proof.
+A structured Greedy module for C# placement preparation, PRA/HackerRank-style coding assessments and technical interviews.
 
-## P0
-[Assign Cookies #455](https://leetcode.com/problems/assign-cookies/), [Lemonade Change #860](https://leetcode.com/problems/lemonade-change/), [Jump Game #55](https://leetcode.com/problems/jump-game/), [Jump Game II #45](https://leetcode.com/problems/jump-game-ii/), [Gas Station #134](https://leetcode.com/problems/gas-station/), [Stock II #122](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/).
+## Learning path
 
-## P1
-[Non-overlapping Intervals #435](https://leetcode.com/problems/non-overlapping-intervals/), [Partition Labels #763](https://leetcode.com/problems/partition-labels/), [Boats #881](https://leetcode.com/problems/boats-to-save-people/), [Can Place Flowers #605](https://leetcode.com/problems/can-place-flowers/), [Minimum Arrows #452](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/), [Candy #135](https://leetcode.com/problems/candy/).
+1. [Greedy fundamentals](01-Greedy-Fundamentals.md)
+2. [Greedy proof techniques](02-Greedy-Proof-Techniques.md)
+3. [Sorting and two-pointer greedy](03-Sorting-and-Two-Pointer-Greedy.md)
+4. [Interval scheduling](04-Interval-Scheduling-and-Greedy.md)
+5. [Array reachability and resource greedy](05-Array-Reachability-and-Resource-Greedy.md)
+6. [Heap-based greedy](06-Heap-Based-Greedy.md)
+7. [45 must-do greedy questions](07-45-Must-Do-Greedy-Questions.md)
+8. [P0 solutions — questions 1–10](08-P0-Greedy-Solutions.md)
+9. [P1 solutions — questions 11–25](09-P1-Greedy-Solutions.md)
+10. [P2 heap solutions — questions 26–35](10-P2-Heap-Greedy-Solutions.md)
+11. [Advanced greedy solutions — questions 37–45](11-Advanced-Greedy-Solutions.md)
+12. [When greedy fails: DP contrast](12-When-Greedy-Fails-DP-Contrast.md)
+13. [PRA / IPA-style practice exercises](13-PRA-IPA-Greedy-Exercises.md)
+14. [Mock tests](14-Greedy-Mock-Tests.md)
+15. [Revision cheat sheet](15-Greedy-Revision-Cheat-Sheet.md)
+16. [Reusable C# templates](16-Reusable-Greedy-Templates.md)
+17. [Complexity and edge cases](17-Greedy-Complexity-and-Edge-Cases.md)
+18. [MCQs and interview revision](18-MCQs-and-Interview-Revision.md)
 
-## P2
-[Task Scheduler #621](https://leetcode.com/problems/task-scheduler/), [Huffman Coding — GFG](https://www.geeksforgeeks.org/huffman-coding-greedy-algo-3/), [Connect Sticks #1167](https://leetcode.com/problems/minimum-cost-to-connect-sticks/), [Course Schedule III #630](https://leetcode.com/problems/course-schedule-iii/).
+## Recommended study order
 
-## C# Jump Game — O(n)
+### Phase 1 — Basics
+Read fundamentals and proof techniques. Practise sorting, two pointers, resource allocation and reachability. Complete P0 questions 1–10.
+
+### Phase 2 — Intervals and frequency
+Study interval scheduling, partitioning, two passes and frequency allocation. Complete P1 questions 11–25.
+
+### Phase 3 — Heaps
+Learn min-heap/max-heap, deadlines, cooldowns and changing candidate sets. Complete P2 questions 26–35.
+
+### Phase 4 — Advanced patterns
+Study refueling, interval coverage, patching, monotonic stacks and greedy-vs-DP distinctions.
+
+## Core C# patterns
+
+### Sort by finish time
 ~~~csharp
-public bool CanJump(int[] nums)
+Array.Sort(intervals, (a, b) => a[1].CompareTo(b[1]));
+~~~
+
+### Max-heap using negative priority
+~~~csharp
+var maxHeap = new PriorityQueue<int, int>();
+maxHeap.Enqueue(value, -value);
+int largest = maxHeap.Dequeue();
+~~~
+
+### Farthest reach
+~~~csharp
+int farthest = 0;
+for (int i = 0; i < nums.Length; i++)
 {
-    int farthest = 0;
-    for (int i = 0; i < nums.Length; i++)
-    {
-        if (i > farthest) return false;
-        farthest = Math.Max(farthest, i + nums[i]);
-        if (farthest >= nums.Length - 1) return true;
-    }
-    return nums.Length <= 1;
+    if (i > farthest) return false;
+    farthest = Math.Max(farthest, i + nums[i]);
 }
 ~~~
-Before coding, state the greedy choice and explain why an optimal solution can include it.
+
+## Priority levels
+- **P0:** Essential greedy fundamentals.
+- **P1:** Common interval, two-pointer and frequency patterns.
+- **P2:** Heap-based and advanced greedy problems.
+- **Stretch:** Monotonic stacks, coverage and proof-heavy problems.
+
+## Runtime compatibility
+The built-in `PriorityQueue<TElement,TPriority>` requires .NET 6+. Confirm the assessment runtime before using it. Some advanced examples use tuples and local functions; adapt syntax if the target compiler is older.
+
+## Scope note
+This is a curated practice roadmap, not an official TCS question bank or a guarantee of exact assessment questions. The question list includes a DP contrast problem deliberately to train algorithm selection.
