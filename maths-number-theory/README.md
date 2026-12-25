@@ -63,6 +63,20 @@ A placement-oriented C# module covering mathematical reasoning, number theory, d
 4. Complete P0 questions before P1.
 5. Attempt P2 only after the core patterns are comfortable.
 
+## C# namespaces
+
+Depending on the chapter, the snippets may require:
+
+~~~csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using System.Text;
+~~~
+
+Use only the namespaces required by the selected method. Online judges often provide some imports automatically.
+
 ## Scope
 
 This is a curated learning module, not an official TCS question bank or a guarantee of exact assessment questions. All examples and practice solutions are intended to be implemented in C#.

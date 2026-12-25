@@ -1,6 +1,6 @@
 # 15 — P2 Advanced Maths Solutions (Questions 21–30)
 
-Complete the core GCD, sieve, modular arithmetic and binary-search chapters before attempting these.
+Complete the core GCD, sieve, modular arithmetic and binary-search chapters before attempting these. The DSU solution uses System.Linq for Max; several methods use System.Collections.Generic and System.Text.
 
 ## 21. Fraction to Recurring Decimal — #166
 
