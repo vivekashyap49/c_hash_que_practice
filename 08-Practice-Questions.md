@@ -45,6 +45,9 @@ Solve in C#. Do not look at [solutions](09-Solutions.md) until you have attempte
 34. Transpose a rectangular matrix.
 35. Search a target in a matrix whose rows and columns are sorted.
 
+## Additional placement-level DSA roadmap
+For the curated 60-problem LeetCode/GFG roadmap, pattern mapping and priority order, see [12 — Must-Do Array DSA Roadmap](12-DSA-Must-Do-Questions.md). Use [13 — C# Array DSA Pattern Templates](13-DSA-Pattern-Templates.md) only after attempting a problem yourself.
+
 ## Required test cases
 For each solution, test:
 - Empty array (if method contract permits it).
