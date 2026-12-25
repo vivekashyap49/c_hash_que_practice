@@ -99,3 +99,126 @@ For a maximum window, if a newer value is >= an older value, the older value can
 - Deque: insert/remove at both ends.
 - Priority queue: remove the element with highest/lowest priority, not necessarily the oldest.
 Do not substitute one for another unless its ordering matches the problem.
+
+
+## 10. Array-based stack implementation
+
+A fixed-capacity array stack uses top = -1 to represent an empty stack. This version throws a clear exception for overflow or underflow.
+
+~~~csharp
+using System;
+
+public class ArrayStack
+{
+    private readonly int[] data;
+    private int top = -1;
+
+    public ArrayStack(int capacity)
+    {
+        if (capacity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(capacity));
+
+        data = new int[capacity];
+    }
+
+    public int Count => top + 1;
+    public bool IsEmpty => top == -1;
+    public bool IsFull => top == data.Length - 1;
+
+    public void Push(int value)
+    {
+        if (IsFull)
+            throw new InvalidOperationException("Stack is full.");
+
+        data[++top] = value;
+    }
+
+    public int Pop()
+    {
+        if (IsEmpty)
+            throw new InvalidOperationException("Stack is empty.");
+
+        return data[top--];
+    }
+
+    public int Peek()
+    {
+        if (IsEmpty)
+            throw new InvalidOperationException("Stack is empty.");
+
+        return data[top];
+    }
+}
+~~~
+
+Push, Pop and Peek are O(1). Storage is O(capacity).
+
+## 11. Two stacks in one array
+
+The first stack grows from the beginning; the second grows from the end. They share unused capacity.
+
+~~~csharp
+using System;
+
+public class TwoStacks
+{
+    private readonly int[] data;
+    private int top1 = -1;
+    private int top2;
+
+    public TwoStacks(int capacity)
+    {
+        if (capacity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(capacity));
+
+        data = new int[capacity];
+        top2 = capacity;
+    }
+
+    public void Push1(int value)
+    {
+        if (top1 + 1 == top2)
+            throw new InvalidOperationException("No free space.");
+
+        data[++top1] = value;
+    }
+
+    public void Push2(int value)
+    {
+        if (top1 + 1 == top2)
+            throw new InvalidOperationException("No free space.");
+
+        data[--top2] = value;
+    }
+
+    public int Pop1()
+    {
+        if (top1 == -1)
+            throw new InvalidOperationException("Stack 1 is empty.");
+
+        return data[top1--];
+    }
+
+    public int Pop2()
+    {
+        if (top2 == data.Length)
+            throw new InvalidOperationException("Stack 2 is empty.");
+
+        return data[top2++];
+    }
+}
+~~~
+
+Each operation is O(1). Overflow occurs only when both stacks together occupy the entire array.
+
+## 12. Choose the correct implementation
+
+| Requirement | Suitable implementation |
+|---|---|
+| General-purpose LIFO | Stack<T> |
+| General-purpose FIFO | Queue<T> |
+| Fixed-capacity LIFO exercise | Array stack |
+| Two stacks sharing one buffer | Two stacks in one array |
+| Queue with both-end operations | LinkedList<T> as deque |
+| Fixed-capacity circular queue | Circular array |
+| Sliding-window max/min | Monotonic deque |

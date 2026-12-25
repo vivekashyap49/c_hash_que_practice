@@ -377,10 +377,15 @@ public class FrontMiddleBackQueue
 
     public void PushMiddle(int val)
     {
+        // Insert at index floor(currentCount / 2).
+        // If the left half is longer, move its last item right first.
         if (left.Count > right.Count)
-            right.AddFirst(val);
-        else
-            left.AddLast(val);
+        {
+            right.AddFirst(left.Last.Value);
+            left.RemoveLast();
+        }
+
+        left.AddLast(val);
     }
 
     public void PushBack(int val)
@@ -402,18 +407,12 @@ public class FrontMiddleBackQueue
     {
         if (left.Count == 0) return -1;
 
-        if (left.Count > right.Count)
-        {
-            int value = left.Last.Value;
-            left.RemoveLast();
-            return value;
-        }
-        else
-        {
-            int value = right.First.Value;
-            right.RemoveFirst();
-            return value;
-        }
+        // left stores the first ceil(count / 2) elements.
+        // Its last element is the front-most middle element.
+        int value = left.Last.Value;
+        left.RemoveLast();
+        Balance();
+        return value;
     }
 
     public int PopBack()

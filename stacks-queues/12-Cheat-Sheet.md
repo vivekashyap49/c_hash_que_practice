@@ -78,3 +78,33 @@ nextIndex = (index + 1) % capacity.
 - Store indices for distances and windows.
 - Decide strict vs non-strict comparison.
 - Prove the monotonic invariant.
+
+
+## Subarray minimum contribution
+
+For each index i:
+- left[i] = distance to previous strictly smaller element.
+- right[i] = distance to next smaller-or-equal element.
+- contribution = arr[i] × left[i] × right[i].
+- Sum contributions modulo 1,000,000,007.
+
+Use asymmetric comparisons to assign duplicate minimums exactly once.
+
+## 132 pattern
+
+Scan right to left. Maintain a decreasing stack and the best candidate for the middle value (the 2 in 1-3-2). If current value is smaller than that candidate, a 132 pattern exists.
+
+## Trapping rain water
+
+When a taller bar arrives:
+1. Pop the basin bottom.
+2. If no left boundary remains, stop.
+3. Width = current index - left boundary - 1.
+4. Bounded height = min(left height, right height) - bottom height.
+
+## Two-stack cursor
+
+- left: characters before cursor; top is immediately before cursor.
+- right: characters after cursor; top is immediately after cursor.
+- CursorLeft: move left.Pop() to right.Push().
+- CursorRight: move right.Pop() to left.Push().

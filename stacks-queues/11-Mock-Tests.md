@@ -67,3 +67,124 @@ Attempt each test before opening the solution notes.
 - Correct operand order.
 - No expired indices in the deque.
 - Complexity justified.
+
+
+## Test 4 — MCQs
+
+**1. Which C# collection follows LIFO?**
+- A. Queue<T>
+- B. Stack<T>
+- C. LinkedList<T>
+- D. Dictionary<TKey,TValue>
+
+**2. Which operation reads the stack top without removing it?**
+- A. Pop
+- B. Push
+- C. Peek
+- D. Enqueue
+
+**3. In a queue implemented using two stacks, when should input move to output?**
+- A. After every enqueue
+- B. After every dequeue
+- C. Only when output is empty
+- D. Only when input is empty
+
+**4. Daily Temperatures should store:**
+- A. Temperatures only
+- B. Indices of unresolved days
+- C. Sorted temperatures
+- D. Differences only
+
+**5. A monotonic stack is useful for:**
+- A. Next greater element
+- B. Binary search
+- C. Sorting every array
+- D. Hashing strings
+
+**6. Sliding Window Maximum is commonly solved with:**
+- A. A normal FIFO queue only
+- B. A monotonic deque of indices
+- C. A recursion tree
+- D. A min-heap only
+
+**7. Why does a circular queue use modulo?**
+- A. To sort values
+- B. To wrap indices around the array
+- C. To detect duplicates
+- D. To resize the array
+
+**8. In Reverse Polish Notation, which operand is popped first?**
+- A. Left operand
+- B. Right operand
+- C. Larger operand
+- D. Smaller operand
+
+**9. Which comparison finds the first later price less than or equal to the current price?**
+- A. Strictly greater
+- B. Greater than or equal
+- C. Less than or equal
+- D. Strictly less only
+
+**10. Sum of Subarray Minimums needs special handling for:**
+- A. Negative indices
+- B. Duplicate values and ownership
+- C. Sorted arrays only
+- D. Empty strings
+
+**11. The 132 pattern requires:**
+- A. i < j < k and nums[i] < nums[j] < nums[k]
+- B. i < j < k and nums[i] < nums[k] < nums[j]
+- C. i < j < k and nums[j] < nums[i] < nums[k]
+- D. Any three equal values
+
+**12. Maximal Rectangle can be reduced to repeated:**
+- A. Binary search
+- B. Largest Rectangle in Histogram
+- C. Merge sort
+- D. BFS
+
+**13. Dota2 Senate is efficiently simulated using:**
+- A. Two queues of indices
+- B. One min stack
+- C. A sorted dictionary
+- D. A linked list with random pointers
+
+**14. Exclusive Time of Functions uses:**
+- A. A call stack and timestamps
+- B. A monotonic deque
+- C. A priority queue
+- D. Binary search
+
+**15. A two-stack text editor represents:**
+- A. Sorted and unsorted text
+- B. Text before and after the cursor
+- C. Uppercase and lowercase text
+- D. Input and output tokens
+
+## Answer key — Test 4
+
+1. B
+2. C
+3. C
+4. B
+5. A
+6. B
+7. B
+8. B
+9. C
+10. B
+11. B
+12. B
+13. A
+14. A
+15. B
+
+## Timed mock evaluation
+
+- 1 mark: correct pattern identification.
+- 1 mark: correct edge-case handling.
+- 1 mark: correct C# implementation.
+- 1 mark: correct time complexity.
+- 1 mark: correct auxiliary-space complexity.
+
+Do not count a copied solution as a completed practice problem. Reproduce it independently after understanding the invariant.

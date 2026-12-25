@@ -77,3 +77,51 @@
 - [ ] Complexity is justified with push/pop accounting.
 - [ ] Test minimum and maximum allowed constraints.
 - [ ] Confirm .NET runtime support for APIs used.
+
+
+## Advanced P3 edge cases
+
+- Final Prices: equal later price must count as a discount.
+- Sum of Subarray Minimums: repeated equal minimums must be assigned to exactly one index.
+- Sum of Subarray Ranges: test all-equal and negative arrays.
+- 132 Pattern: strictly increasing, strictly decreasing and duplicate values.
+- Maximal Rectangle: empty matrix, all zeros, all ones, one row and one column.
+- Trapping Rain Water: monotonic heights, descending heights, equal-height walls and no trapped basin.
+- Visible People: strictly increasing/decreasing heights; the problem guarantees distinct heights.
+- Browser History: visit after going back must clear forward history.
+- Dota2 Senate: all Radiant, all Dire, alternating parties and a single senator.
+- Students and Lunch: no remaining student wants the top sandwich.
+- Time Needed to Buy Tickets: k = 0, k = n - 1 and tickets[k] = 1.
+- Reveal Cards: one card and even/odd deck sizes.
+- Build Array: target begins at 1, skips values, and contains n.
+- Exclusive Time: nested calls and inclusive end timestamps.
+- Text Editor: move cursor beyond either end, delete at start and return fewer than ten characters.
+
+## Additional dry-run examples
+
+| Problem | Input | Expected |
+|---|---|---|
+| Final Prices | [8,4,6,2,3] | [4,2,4,2,3] |
+| Sum Subarray Minimums | [3,1,2,4] | 17 |
+| Sum Subarray Ranges | [1,2,3] | 4 |
+| 132 Pattern | [3,1,4,2] | true |
+| Trapping Rain Water | [4,2,0,3,2,5] | 9 |
+| Visible People | [10,6,8,5,11,9] | [3,1,2,1,1,0] |
+| Time Needed to Buy Tickets | [2,3,2], k=2 | 6 |
+| Build Array | target=[1,3], n=3 | ["Push","Push","Pop","Push"] |
+
+## FrontMiddleBackQueue regression test
+
+Run this exact sequence after implementing LC 1670:
+
+- PushFront(1) → [1]
+- PushBack(2) → [1,2]
+- PushMiddle(3) → [1,3,2]
+- PushMiddle(4) → [1,4,3,2]
+- PopFront() → 1
+- PopMiddle() → 3
+- PopMiddle() → 4
+- PopBack() → 2
+- PopFront() → -1
+
+For the two-list implementation, keep left as the first ceil(count / 2) items and right as the remainder. The front-most middle is left.Last.

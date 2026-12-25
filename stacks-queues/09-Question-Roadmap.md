@@ -68,3 +68,4 @@ Priority is a study order, not a prediction of exact TCS assessment questions.
 - [P0 solutions](14-P0-Solutions.md)
 - [P1 solutions](15-P1-Solutions.md)
 - [P2 solutions](16-P2-Solutions.md)
+- [P3 solutions — questions 31–45](19-P3-Solutions.md)

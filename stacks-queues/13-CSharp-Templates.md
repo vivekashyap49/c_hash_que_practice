@@ -71,3 +71,42 @@ int previous = (index - 1 + capacity) % capacity;
 - Use indices when a result needs distance or window expiration.
 - Confirm the platform's runtime before using newer APIs.
 - Do not add a Main method if the platform expects only a class/method.
+
+
+## 8. Two-stack cursor editor
+
+~~~csharp
+private readonly Stack<char> left = new Stack<char>();
+private readonly Stack<char> right = new Stack<char>();
+
+// Move cursor left by one:
+if (left.Count > 0)
+    right.Push(left.Pop());
+
+// Move cursor right by one:
+if (right.Count > 0)
+    left.Push(right.Pop());
+~~~
+
+## 9. Subarray contribution boundaries
+
+~~~csharp
+// Previous strictly smaller:
+while (stack.Count > 0 && arr[stack.Peek()] >= arr[i])
+    stack.Pop();
+
+// Next smaller-or-equal:
+while (stack.Count > 0 && arr[stack.Peek()] > arr[i])
+    stack.Pop();
+~~~
+
+For maximum contributions, reverse the comparison directions. Use asymmetric strictness consistently so duplicate values are not counted twice.
+
+## 10. Circular queue index
+
+~~~csharp
+int rear = (front + count) % capacity;
+int nextFront = (front + 1) % capacity;
+~~~
+
+Maintain count to distinguish empty and full states.

@@ -21,6 +21,7 @@ Placement-oriented notes for C#, PRA, HackerRank and interviews.
 16. [P2 solutions — 21 to 30](16-P2-Solutions.md)
 17. [Advanced design patterns](17-Advanced-Design-Patterns.md)
 18. [Edge cases and test checklist](18-Edge-Cases.md)
+19. [P3 solutions — questions 31 to 45](19-P3-Solutions.md)
 
 ## Core patterns
 - Stack: last-in, first-out (LIFO).
@@ -29,7 +30,8 @@ Placement-oriented notes for C#, PRA, HackerRank and interviews.
 - Deque: sliding-window maximum/minimum.
 - Stack simulation: parentheses, strings, expression evaluation.
 - Queue simulation: recent calls, BFS and scheduling.
-- Design: Min Stack, queue using stacks, stack using queues, circular queue.
+- Design: Min Stack, queue using stacks, stack using queues, circular queue, browser history and text editor.
+- Advanced contributions: sum of subarray minimums/ranges, 132 pattern and maximal rectangle.
 
 ## C# essentials
 Use System.Collections.Generic for Stack<T>, Queue<T>, LinkedList<T> and other generic collections.
@@ -50,5 +52,7 @@ Check Count before calling Pop, Peek or Dequeue if the input does not guarantee 
 
 ## Important runtime note
 PriorityQueue<TElement,TPriority> is available in .NET 6+, but most stack and queue exercises can be solved with Stack<T>, Queue<T> and LinkedList<T>. Use the exact method signature and runtime supported by the assessment platform.
+
+All 45 roadmap problems have matching C# solution sections in P0, P1, P2 and P3 files.
 
 This is a curated placement roadmap, not an official TCS question bank or a guarantee of exact assessment questions.
