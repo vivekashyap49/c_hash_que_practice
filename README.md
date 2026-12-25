@@ -14,6 +14,8 @@ A focused, beginner-to-assessment guide for mastering arrays in C#.
 9. [Solutions](09-Solutions.md)
 10. [Mock tests](10-Mock-Tests.md)
 11. [Quick revision](11-Revision-Cheat-Sheet.md)
+12. [60 must-do DSA array problems](12-DSA-Must-Do-Questions.md)
+13. [C# DSA pattern templates](13-DSA-Pattern-Templates.md)
 
 ## How to use this repository
 - Study one concept file, then type every example yourself.
@@ -31,6 +33,8 @@ A focused, beginner-to-assessment guide for mastering arrays in C#.
 - [ ] Traverse matrices row-wise, column-wise and diagonally.
 - [ ] Handle null references, empty arrays and invalid indices safely.
 - [ ] State time and auxiliary-space complexity.
+- [ ] Complete P0 array DSA problems before attempting advanced patterns.
+- [ ] Recognize hashing, two pointers, prefix sum, sliding window, Kadane, binary search, greedy and monotonic-stack patterns.
 
 ## C# execution template
 ```csharp
