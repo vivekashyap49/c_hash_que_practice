@@ -1,53 +1,53 @@
-# Strings — C# DSA Roadmap
+# C# Strings Mastery — PRA, HackerRank and DSA
 
-## C# essentials
-Strings are immutable. Use s.Length, s[i], Substring, StringComparison.Ordinal, char.IsLetterOrDigit and StringBuilder. Use int[26] only when the input is guaranteed lowercase a-z. For Unicode/general characters, use Dictionary<char,int> or appropriate text-element handling.
+A topic-wise C# string preparation guide. Follow the files in order, solve the questions before opening solutions, and type every implementation yourself.
 
-## Patterns
-- Frequency map: anagram, ransom note, first unique character.
-- Two pointers: palindrome, reverse, compare ends.
-- Sliding window: longest unique substring, permutation, minimum window.
-- Expand around center: palindromic substring.
-- KMP: linear-time pattern matching.
-- Stack/recursion: decode nested strings.
-- DP: word break, edit distance, distinct subsequences.
+## Learning order
+1. [String fundamentals](01-String-Fundamentals.md)
+2. [C# string operations and StringBuilder](02-CSharp-String-Operations.md)
+3. [Frequency counting and hashing](03-Frequency-and-Hashing.md)
+4. [Two-pointer patterns](04-Two-Pointers.md)
+5. [Sliding-window patterns](05-Sliding-Window.md)
+6. [Palindrome patterns](06-Palindrome-Patterns.md)
+7. [KMP and string matching](07-String-Matching.md)
+8. [Parsing and conversions](08-Parsing-and-Conversion.md)
+9. [60 important string questions](09-String-DSA-Questions.md)
+10. [P0 solutions — Questions 1–25](10-P0-Solutions.md)
+11. [P1 solutions — Questions 26–40](11-P1-Solutions.md)
+12. [P2 solutions — Questions 41–50](12-P2-Solutions.md)
+13. [Mock tests and answer keys](13-Mock-Tests.md)
+14. [Revision cheat sheet](14-Revision-Cheat-Sheet.md)
+15. [Reusable C# templates](15-Pattern-Templates.md)
+16. [Complexity and edge cases](16-Complexity-and-Edge-Cases.md)
+17. [PRA/IPA beginner exercises](17-PRA-IPA-Exercises.md)
 
-## P0
-1. [Valid Anagram #242](https://leetcode.com/problems/valid-anagram/)
-2. [Valid Palindrome #125](https://leetcode.com/problems/valid-palindrome/)
-3. [Reverse String #344](https://leetcode.com/problems/reverse-string/)
-4. [Longest Common Prefix #14](https://leetcode.com/problems/longest-common-prefix/)
-5. [First Unique Character #387](https://leetcode.com/problems/first-unique-character-in-a-string/)
-6. [Ransom Note #383](https://leetcode.com/problems/ransom-note/)
-7. [Isomorphic Strings #205](https://leetcode.com/problems/isomorphic-strings/)
-8. [Group Anagrams #49](https://leetcode.com/problems/group-anagrams/)
-9. [Longest Substring Without Repeating #3](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
-10. [Longest Palindromic Substring #5](https://leetcode.com/problems/longest-palindromic-substring/)
-11. [Valid Parentheses #20](https://leetcode.com/problems/valid-parentheses/)
-12. [String Compression #443](https://leetcode.com/problems/string-compression/)
+## Recommended order
+- Learn immutability, indexing, loops and StringBuilder.
+- Complete frequency counting, two pointers and sliding windows.
+- Then study palindrome expansion and KMP.
+- Finish all P0 questions before P1 and P2.
+- Attempt the mock tests under a time limit.
 
-## P1
-13. [Reverse Words #151](https://leetcode.com/problems/reverse-words-in-a-string/)
-14. [Permutation in String #567](https://leetcode.com/problems/permutation-in-string/)
-15. [Find All Anagrams #438](https://leetcode.com/problems/find-all-anagrams-in-a-string/)
-16. [Longest Repeating Character Replacement #424](https://leetcode.com/problems/longest-repeating-character-replacement/)
-17. [Palindromic Substrings #647](https://leetcode.com/problems/palindromic-substrings/)
-18. [Find Index of First Occurrence #28](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/)
-19. [String to Integer #8](https://leetcode.com/problems/string-to-integer-atoi/)
-20. [Add Strings #415](https://leetcode.com/problems/add-strings/)
-21. [Decode String #394](https://leetcode.com/problems/decode-string/)
+## Priority
+- **P0:** Core placement patterns. Complete first.
+- **P1:** Strong interview coverage.
+- **P2:** Advanced/stretch questions.
 
-## P2
-22. [Minimum Window Substring #76](https://leetcode.com/problems/minimum-window-substring/)
-23. [Edit Distance #72](https://leetcode.com/problems/edit-distance/)
-24. [Word Break #139](https://leetcode.com/problems/word-break/)
-25. [Distinct Subsequences #115](https://leetcode.com/problems/distinct-subsequences/)
-26. [Regular Expression Matching #10](https://leetcode.com/problems/regular-expression-matching/)
-27. [Wildcard Matching #44](https://leetcode.com/problems/wildcard-matching/)
-28. [Text Justification #68](https://leetcode.com/problems/text-justification/)
-29. [Longest Happy Prefix #1392](https://leetcode.com/problems/longest-happy-prefix/)
+## C# submission template
+~~~csharp
+using System;
+using System.Collections.Generic;
+using System.Text;
 
-## Practice checklist
-For each problem, write brute force, optimized pattern, invariant, complexity and 3 edge cases. Check empty input, one char, repeated chars, case sensitivity, spaces and punctuation. Do not assume a sliding window works until you prove the left boundary moves monotonically.
+public class Solution
+{
+    public int Example(string s)
+    {
+        return s.Length;
+    }
+}
+~~~
 
-See [02-P0-Solutions.md](02-P0-Solutions.md) for C# implementations.
+LeetCode expects a method inside Solution. HackerRank may require a complete program or a method. Follow the exact signature and input/output format shown by the platform.
+
+**Scope note:** This is a curated preparation resource, not an official TCS question bank or a guarantee of exact assessment questions. Read each problem's constraints before reusing a solution.
