@@ -14,7 +14,7 @@ A structured Greedy module for C# placement preparation, PRA/HackerRank-style co
 8. [P0 solutions — questions 1–10](08-P0-Greedy-Solutions.md)
 9. [P1 solutions — questions 11–25](09-P1-Greedy-Solutions.md)
 10. [P2 heap solutions — questions 26–35](10-P2-Heap-Greedy-Solutions.md)
-11. [Advanced greedy solutions — questions 37–45](11-Advanced-Greedy-Solutions.md)
+11. [Advanced greedy solutions](11-Advanced-Greedy-Solutions.md)
 12. [When greedy fails: DP contrast](12-When-Greedy-Fails-DP-Contrast.md)
 13. [PRA / IPA-style practice exercises](13-PRA-IPA-Greedy-Exercises.md)
 14. [Mock tests](14-Greedy-Mock-Tests.md)

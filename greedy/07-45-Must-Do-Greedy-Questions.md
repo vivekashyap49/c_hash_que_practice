@@ -51,7 +51,7 @@ A pattern-oriented list for placement preparation and interviews. Priority is a 
 | 33 | [Furthest Building You Can Reach #1642](https://leetcode.com/problems/furthest-building-you-can-reach/) | Min-heap ladders |
 | 34 | [Total Cost to Hire K Workers #2462](https://leetcode.com/problems/total-cost-to-hire-k-workers/) | Two min-heaps |
 | 35 | [Maximum Bags With Full Capacity #2279](https://leetcode.com/problems/maximum-bags-with-full-capacity-of-rocks/) | Smallest deficit |
-| 36 | [Bag of Tokens #948 — alternate proof](https://leetcode.com/problems/bag-of-tokens/) | Power / score exchange |
+| 36 | [Maximum Length of Pair Chain #646](https://leetcode.com/problems/maximum-length-of-pair-chain/) | Sort by pair end |
 | 37 | [Minimum Number of Refueling Stops #871](https://leetcode.com/problems/minimum-number-of-refueling-stops/) | Max-heap fuel |
 | 38 | [Maximum Performance of a Team #1383](https://leetcode.com/problems/maximum-performance-of-a-team/) | Sort efficiency + heap |
 | 39 | [Maximum Subsequence Score #2542](https://leetcode.com/problems/maximum-subsequence-score/) | Sort minimum factor + heap |

@@ -2,6 +2,30 @@
 
 These problems combine heap selection, interval reach, coverage invariants and monotonic stacks.
 
+## 36. Maximum Length of Pair Chain — #646
+**Pattern:** sort pairs by their second value and greedily choose the pair that finishes earliest. The next pair must start strictly after the previous pair ends.
+~~~csharp
+public int FindLongestChain(int[][] pairs)
+{
+    Array.Sort(pairs, (a, b) => a[1].CompareTo(b[1]));
+
+    int count = 0;
+    int lastEnd = int.MinValue;
+
+    foreach (int[] pair in pairs)
+    {
+        if (pair[0] > lastEnd)
+        {
+            count++;
+            lastEnd = pair[1];
+        }
+    }
+
+    return count;
+}
+~~~
+Time O(n log n), extra space depends on sorting.
+
 ## 37. Minimum Number of Refueling Stops — #871
 **Pattern:** as the journey progresses, add every reachable station's fuel to a max-heap. When fuel is insufficient, refuel at the largest station already passed.
 ~~~csharp
@@ -102,7 +126,7 @@ public long MaxScore(int[] nums1, int[] nums2, int k)
 ~~~
 Time O(n log n), extra space O(n).
 
-## 40. Minimum Number of Taps to Open to Water a Garden — #1326
+## 41. Minimum Number of Taps to Open to Water a Garden — #1326
 **Pattern:** convert each tap into an interval. Greedily extend the farthest reachable point, just like Jump Game II.
 ~~~csharp
 public int MinTaps(int n, int[] ranges)
@@ -143,7 +167,7 @@ public int MinTaps(int n, int[] ranges)
 ~~~
 Time O(n), extra space O(n).
 
-## 41. Patching Array — #330
+## 42. Patching Array — #330
 **Pattern:** maintain the smallest positive value miss that cannot currently be formed. If the next number is <= miss, extend coverage; otherwise add a patch of value miss, doubling the covered range.
 ~~~csharp
 public int MinPatches(int[] nums, int n)
@@ -170,7 +194,7 @@ public int MinPatches(int[] nums, int n)
 ~~~
 Time O(n + patches), extra space O(1). Input nums must be sorted and positive.
 
-## 42. Create Maximum Number — #321
+## 43. Create Maximum Number — #321
 **Pattern:** choose the best subsequence from each array for every valid split, then merge by lexicographically comparing remaining suffixes.
 ~~~csharp
 public int[] MaxNumber(int[] nums1, int[] nums2, int k)
@@ -248,7 +272,7 @@ private bool Greater(int[] a, int i, int[] b, int j)
 ~~~
 Time is higher than the basic greedy patterns because every split builds and compares subsequences; this direct implementation is intended for the problem's moderate constraints. No LINQ dependency is required.
 
-## 43. Remove Duplicate Letters — #316
+## 44. Remove Duplicate Letters — #316
 **Pattern:** monotonic stack. Remove a larger previous character only if it appears again later, allowing a lexicographically smaller answer.
 ~~~csharp
 public string RemoveDuplicateLetters(string s)
@@ -286,7 +310,7 @@ public string RemoveDuplicateLetters(string s)
 ~~~
 Time O(n), extra space O(1) for the lowercase English alphabet.
 
-## 44. Maximum Number of Weeks for Which You Can Work — #1953
+## 45. Maximum Number of Weeks for Which You Can Work — #1953
 **Pattern:** compare the largest project count with all remaining projects.
 ~~~csharp
 public long NumberOfWeeks(int[] milestones)
