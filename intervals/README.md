@@ -1,36 +1,68 @@
-# Intervals — C# DSA Practice
+# Intervals — C# DSA Mastery
 
-An interval is often [start,end]. Sort by start for merging; sort by end for selecting maximum non-overlapping intervals. Confirm whether touching endpoints count as overlap.
+A structured guide to interval problems for C# placement preparation, PRA/HackerRank-style assessments and technical interviews.
 
-## P0
-[Merge Intervals #56](https://leetcode.com/problems/merge-intervals/), [Insert Interval #57](https://leetcode.com/problems/insert-interval/), [Non-overlapping Intervals #435](https://leetcode.com/problems/non-overlapping-intervals/), [Meeting Rooms #252](https://leetcode.com/problems/meeting-rooms/), [Meeting Rooms II #253](https://leetcode.com/problems/meeting-rooms-ii/).
+## Learning path
 
-## P1
-[Minimum Arrows #452](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/), [Interval Intersections #986](https://leetcode.com/problems/interval-list-intersections/), [Employee Free Time #759](https://leetcode.com/problems/employee-free-time/), [My Calendar I #729](https://leetcode.com/problems/my-calendar-i/).
+1. [Interval fundamentals](01-Interval-Fundamentals.md)
+2. [Overlap and endpoint semantics](02-Overlap-and-Endpoint-Semantics.md)
+3. [Sorting and merging](03-Sorting-and-Merging.md)
+4. [Insert, remove and cover intervals](04-Insert-and-Cover-Intervals.md)
+5. [Interval scheduling and greedy](05-Interval-Scheduling-and-Greedy.md)
+6. [Meeting Rooms and sweep line](06-Meeting-Rooms-and-Sweep-Line.md)
+7. [Interval intersections and two pointers](07-Interval-Intersections.md)
+8. [Calendar booking and disjoint intervals](08-Calendar-and-Disjoint-Intervals.md)
+9. [Heap-based interval queries](09-Heap-Based-Interval-Queries.md)
+10. [30 must-do interval questions](10-30-Must-Do-Interval-Questions.md)
+11. [P0 C# solutions](11-P0-Interval-Solutions.md)
+12. [P1 C# solutions](12-P1-Interval-Solutions.md)
+13. [P2 and advanced C# solutions](13-P2-Advanced-Interval-Solutions.md)
+14. [PRA / IPA-style practice](14-PRA-IPA-Interval-Practice.md)
+15. [Mock tests and MCQs](15-Interval-Mock-Tests.md)
+16. [Revision sheet and C# templates](16-Interval-Revision-and-Templates.md)
 
-## P2
-[My Calendar II #731](https://leetcode.com/problems/my-calendar-ii/), [Disjoint Intervals #352](https://leetcode.com/problems/data-stream-as-disjoint-intervals/), [Minimum Interval per Query #1851](https://leetcode.com/problems/minimum-interval-to-include-each-query/).
+## The five core patterns
 
-## C# Merge Intervals — O(n log n)
-~~~csharp
-public int[][] Merge(int[][] intervals)
-{
-    if (intervals.Length == 0) return Array.Empty<int[]>();
-    Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));
-    var answer = new List<int[]>();
-    int start = intervals[0][0], end = intervals[0][1];
+| Problem clue | First technique to consider |
+|---|---|
+| Combine overlapping ranges | Sort by start, then merge |
+| Keep maximum number of non-overlapping ranges | Sort by end, greedy |
+| Need minimum number of resources / rooms | Min-heap of end times or sweep line |
+| Find common portions of two sorted lists | Two pointers |
+| Answer many range queries | Sweep line, prefix counts, binary search or heap |
 
-    for (int i = 1; i < intervals.Length; i++)
-    {
-        if (intervals[i][0] <= end) end = Math.Max(end, intervals[i][1]);
-        else
-        {
-            answer.Add(new int[] { start, end });
-            start = intervals[i][0];
-            end = intervals[i][1];
-        }
-    }
-    answer.Add(new int[] { start, end });
-    return answer.ToArray();
-}
-~~~
+## Endpoint rule — do not skip this
+
+Always determine whether intervals are closed [start, end] or half-open [start, end).
+
+- For closed intervals, [1, 3] and [3, 5] share point 3 and overlap.
+- For half-open intervals, [1, 3) and [3, 5) do not overlap.
+- Meeting-room and calendar problems commonly use half-open time ranges.
+- Several LeetCode interval problems use inclusive endpoints.
+
+The correct less-than versus less-than-or-equal comparison depends on the problem statement.
+
+## Priority levels
+
+- **P0:** Core merge, insert, scheduling, meeting-room and intersection patterns.
+- **P1:** Calendars, heaps, weighted scheduling and event selection.
+- **P2:** Advanced sweep-line, query and geometry-style interval problems.
+
+## C# runtime note
+
+The built-in .NET PriorityQueue is available in .NET 6+. Confirm the HackerRank / assessment runtime before using it. If unavailable, implement a binary heap or use a sorted structure.
+
+## How to practise
+
+For every problem:
+1. Identify whether endpoints are inclusive or exclusive.
+2. Decide which ordering is useful: start, end, length or query value.
+3. State the invariant maintained by the scan or heap.
+4. Explain why the greedy choice is safe.
+5. Test touching intervals, nested intervals, duplicates and empty input.
+6. State time and auxiliary-space complexity.
+7. Implement in C# using the exact method signature.
+
+## Scope
+
+This is curated placement-oriented study material, not an official TCS question bank or a guarantee of exact assessment questions.
