@@ -1,6 +1,11 @@
 # 13 — C# Array DSA Pattern Templates
 
-Use these as reusable starting points, not as code to paste blindly. Match the exact method signature and constraints of each question.
+Use these as reusable starting points, not as code to paste blindly. Match the exact method signature and constraints of each question. Add these namespaces when compiling the snippets in a standalone program:
+
+~~~csharp
+using System;
+using System.Collections.Generic;
+~~~
 
 ## 1. Frequency map
 
@@ -264,7 +269,7 @@ static int[] NextGreaterToRight(int[] nums)
 {
     int n = nums.Length;
     int[] answer = new int[n];
-    Array.Fill(answer, -1);
+    for (int i = 0; i < n; i++) answer[i] = -1;
 
     var stack = new Stack<int>(); // indices
 
