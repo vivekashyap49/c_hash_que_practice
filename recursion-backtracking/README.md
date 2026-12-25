@@ -1,36 +1,55 @@
-# Recursion and Backtracking — C# DSA Practice
+# Recursion & Backtracking — C# DSA Mastery
 
-## Framework
-Define state, choices and base case. Make a choice, recurse, then undo the choice. Copy the current path when adding an answer. Sort first when duplicate-skip logic is required.
+Placement-focused notes for C#, PRA, HackerRank and coding interviews.
 
-## P0
-[Fibonacci #509](https://leetcode.com/problems/fibonacci-number/), [Subsets #78](https://leetcode.com/problems/subsets/), [Permutations #46](https://leetcode.com/problems/permutations/), [Combination Sum #39](https://leetcode.com/problems/combination-sum/), [Phone Letter Combinations #17](https://leetcode.com/problems/letter-combinations-of-a-phone-number/), [Generate Parentheses #22](https://leetcode.com/problems/generate-parentheses/).
+## Learning path
+1. [Recursion fundamentals](01-Recursion-Fundamentals.md)
+2. [Recursion trees and complexity](02-Recursion-Trees-and-Complexity.md)
+3. [Array and string recursion](03-Array-and-String-Recursion.md)
+4. [Subsets and subsequences](04-Subsets-and-Subsequences.md)
+5. [Permutations and combinations](05-Permutations-and-Combinations.md)
+6. [Combination Sum patterns](06-Combination-Sum-Patterns.md)
+7. [Palindrome partitioning and IP restoration](07-Partitioning-Patterns.md)
+8. [Grid and word-search backtracking](08-Grid-and-Word-Search.md)
+9. [Constraint-based backtracking](09-Constraint-Backtracking.md)
+10. [Pruning and optimization](10-Pruning-and-Optimization.md)
+11. [Pattern recognition](11-Pattern-Recognition.md)
+12. [Complexity and common mistakes](12-Complexity-and-Mistakes.md)
+13. [45-question roadmap](13-Question-Roadmap.md)
+14. [PRA/IPA exercises](14-PRA-IPA-Exercises.md)
+15. [Mock tests](15-Mock-Tests.md)
+16. [Cheat sheet](16-Cheat-Sheet.md)
+17. [Reusable C# templates](17-CSharp-Templates.md)
+18. [P0 solutions — 1 to 10](18-P0-Solutions.md)
+19. [P1 solutions — 11 to 20](19-P1-Solutions.md)
+20. [P2 solutions — 21 to 30](20-P2-Solutions.md)
+21. [Edge cases and final checklist](21-Edge-Cases.md)
 
-## P1
-[Subsets II #90](https://leetcode.com/problems/subsets-ii/), [Combination Sum II #40](https://leetcode.com/problems/combination-sum-ii/), [Palindrome Partitioning #131](https://leetcode.com/problems/palindrome-partitioning/), [Word Search #79](https://leetcode.com/problems/word-search/), [Permutations II #47](https://leetcode.com/problems/permutations-ii/), [Combinations #77](https://leetcode.com/problems/combinations/).
+## The one idea behind backtracking
+Choose → Explore → Undo.
 
-## P2
-[N-Queens #51](https://leetcode.com/problems/n-queens/), [Sudoku Solver #37](https://leetcode.com/problems/sudoku-solver/), [Word Search II #212](https://leetcode.com/problems/word-search-ii/), [Restore IP #93](https://leetcode.com/problems/restore-ip-addresses/), [Expression Add Operators #282](https://leetcode.com/problems/expression-add-operators/).
+At each recursive call:
+1. Check whether the current state is a complete answer.
+2. Try each valid next choice.
+3. Apply the choice.
+4. Recurse.
+5. Undo the choice before trying another branch.
 
-## C# subsets template — O(n*2^n)
-~~~csharp
-public IList<IList<int>> Subsets(int[] nums)
-{
-    var answer = new List<IList<int>>();
-    var path = new List<int>();
+## Core patterns
+- Pick / not-pick: subsets.
+- Used array: permutations.
+- Start index: combinations without reusing earlier choices.
+- Same index: unbounded Combination Sum.
+- Sort + skip duplicates: unique subsets/combinations.
+- Grid mark / unmark: word search and path search.
+- Constraint arrays / bitmasks: N-Queens and Sudoku.
+- Pruning: stop branches that cannot produce a valid answer.
 
-    void Dfs(int start)
-    {
-        answer.Add(new List<int>(path));
-        for (int i = start; i < nums.Length; i++)
-        {
-            path.Add(nums[i]);
-            Dfs(i + 1);
-            path.RemoveAt(path.Count - 1);
-        }
-    }
+## C# reminders
+- Use List<T> for the current path and copy it with `new List<T>(path)` when saving an answer.
+- Use StringBuilder for building strings where appropriate.
+- Restore modified arrays/boards before returning from a branch.
+- Use long for intermediate sums if constraints can exceed int.
+- Confirm the platform's exact method signature and target .NET runtime.
 
-    Dfs(0);
-    return answer;
-}
-~~~
+This is a curated learning roadmap, not an official TCS question bank or a guarantee of exact assessment questions.
