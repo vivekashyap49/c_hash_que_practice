@@ -170,110 +170,131 @@ public IList<IList<int>> GetSkyline(int[][] buildings)
 ~~~
 
 ## 25. Sliding Window Median — #480
-Two heaps with lazy deletion. A delayed dictionary marks values that should be removed when they reach a heap root.
+Two heaps with lazy deletion. The delayed dictionary records values that should be removed when they reach a heap root. This complete submission keeps the helper class inside Solution.
+
 ~~~csharp
-public class DualHeap
+public class Solution
 {
-    private readonly PriorityQueue<int, int> small =
-        new PriorityQueue<int, int>(
-            Comparer<int>.Create((a, b) => b.CompareTo(a)));
-    private readonly PriorityQueue<int, int> large =
-        new PriorityQueue<int, int>();
-    private readonly Dictionary<int, int> delayed = new Dictionary<int, int>();
-    private int smallSize, largeSize;
-
-    private void Prune(PriorityQueue<int, int> heap)
+    private class DualHeap
     {
-        while (heap.Count > 0 && delayed.TryGetValue(heap.Peek(), out int count))
+        private readonly PriorityQueue<int, int> small =
+            new PriorityQueue<int, int>(
+                Comparer<int>.Create((a, b) => b.CompareTo(a)));
+        private readonly PriorityQueue<int, int> large =
+            new PriorityQueue<int, int>();
+        private readonly Dictionary<int, int> delayed =
+            new Dictionary<int, int>();
+        private int smallSize, largeSize;
+
+        private void Prune(PriorityQueue<int, int> heap)
         {
-            int value = heap.Dequeue();
-            if (count == 1) delayed.Remove(value);
-            else delayed[value] = count - 1;
+            while (heap.Count > 0 &&
+                   delayed.TryGetValue(heap.Peek(), out int count))
+            {
+                int value = heap.Dequeue();
+                if (count == 1) delayed.Remove(value);
+                else delayed[value] = count - 1;
+            }
         }
-    }
 
-    private void Balance()
-    {
-        if (smallSize > largeSize + 1)
+        private void Balance()
+        {
+            if (smallSize > largeSize + 1)
+            {
+                Prune(small);
+                int value = small.Dequeue();
+                smallSize--;
+                largeSize++;
+                large.Enqueue(value, value);
+                Prune(small);
+            }
+            else if (smallSize < largeSize)
+            {
+                Prune(large);
+                int value = large.Dequeue();
+                largeSize--;
+                smallSize++;
+                small.Enqueue(value, value);
+                Prune(large);
+            }
+        }
+
+        public void Insert(int value)
         {
             Prune(small);
-            int value = small.Dequeue();
-            smallSize--;
-            largeSize++;
-            large.Enqueue(value, value);
+
+            if (smallSize == 0 || value <= small.Peek())
+            {
+                small.Enqueue(value, value);
+                smallSize++;
+            }
+            else
+            {
+                large.Enqueue(value, value);
+                largeSize++;
+            }
+
+            Balance();
+        }
+
+        public void Erase(int value)
+        {
             Prune(small);
-        }
-        else if (smallSize < largeSize)
-        {
             Prune(large);
-            int value = large.Dequeue();
-            largeSize--;
-            smallSize++;
-            small.Enqueue(value, value);
+
+            delayed[value] = delayed.TryGetValue(value, out int old)
+                ? old + 1 : 1;
+
+            if (smallSize > 0 && value <= small.Peek())
+            {
+                smallSize--;
+                if (value == small.Peek())
+                    Prune(small);
+            }
+            else
+            {
+                largeSize--;
+                if (large.Count > 0 && value == large.Peek())
+                    Prune(large);
+            }
+
+            Balance();
+        }
+
+        public double Median(int windowSize)
+        {
+            Prune(small);
             Prune(large);
+
+            if (windowSize % 2 == 1)
+                return small.Peek();
+
+            return ((double)small.Peek() + large.Peek()) / 2.0;
         }
     }
 
-    public void Insert(int value)
+    public double[] MedianSlidingWindow(int[] nums, int k)
     {
-        Prune(small);
-        if (smallSize == 0 || value <= small.Peek())
+        var result = new double[nums.Length - k + 1];
+        var dual = new DualHeap();
+
+        for (int i = 0; i < nums.Length; i++)
         {
-            small.Enqueue(value, value);
-            smallSize++;
+            dual.Insert(nums[i]);
+
+            if (i >= k - 1)
+            {
+                result[i - k + 1] = dual.Median(k);
+                dual.Erase(nums[i - k + 1]);
+            }
         }
-        else
-        {
-            large.Enqueue(value, value);
-            largeSize++;
-        }
-        Balance();
+
+        return result;
     }
-
-    public void Erase(int value)
-    {
-        Prune(small);
-        delayed[value] = delayed.TryGetValue(value, out int old) ? old + 1 : 1;
-
-        if (smallSize > 0 && value <= small.Peek())
-        {
-            smallSize--;
-            if (value == small.Peek()) Prune(small);
-        }
-        else
-        {
-            largeSize--;
-            if (large.Count > 0 && value == large.Peek()) Prune(large);
-        }
-        Balance();
-    }
-
-    public double Median(int windowSize)
-    {
-        Prune(small);
-        Prune(large);
-        if (windowSize % 2 == 1) return small.Peek();
-        return ((double)small.Peek() + large.Peek()) / 2.0;
-    }
-}
-
-public double[] MedianSlidingWindow(int[] nums, int k)
-{
-    var result = new double[nums.Length - k + 1];
-    var dual = new DualHeap();
-
-    for (int i = 0; i < nums.Length; i++)
-    {
-        dual.Insert(nums[i]);
-        if (i >= k - 1)
-        {
-            result[i - k + 1] = dual.Median(k);
-            dual.Erase(nums[i - k + 1]);
-        }
-    }
-    return result;
 }
 ~~~
+
+The two logical heap sizes exclude delayed items that remain physically stored. Each insert/erase is O(log n) amortized; space is O(n).
 
 ## 26. Maximum Performance of a Team — #1383
 Sort engineers by descending efficiency and retain the K largest speeds in a min-heap.
