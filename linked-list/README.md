@@ -1,11 +1,43 @@
-# Linked List — C# DSA Practice
+# Linked Lists — C# DSA Mastery
 
-## Node model
+A placement-focused linked-list guide for C#, PRA, HackerRank and interviews.
+
+## Learning path
+1. [Fundamentals and node structure](01-Fundamentals.md)
+2. [Traversal and basic operations](02-Traversal-and-Operations.md)
+3. [Fast and slow pointers](03-Fast-and-Slow-Pointers.md)
+4. [Reversal patterns](04-Reversal-Patterns.md)
+5. [Dummy node and pointer safety](05-Dummy-Node-and-Pointer-Safety.md)
+6. [Merging and sorted lists](06-Merging-Sorted-Lists.md)
+7. [Advanced linked-list patterns](07-Advanced-Patterns.md)
+8. [Pattern recognition](08-Recognition-and-Reasoning.md)
+9. [Complexity and common mistakes](09-Complexity-and-Mistakes.md)
+10. [45 must-do questions](10-Question-Roadmap.md)
+11. [PRA/IPA exercises](11-PRA-IPA-Exercises.md)
+12. [Mock tests](12-Mock-Tests.md)
+13. [Revision cheat sheet](13-Cheat-Sheet.md)
+14. [Reusable C# templates](14-CSharp-Templates.md)
+15. [P0 solutions — 1 to 10](15-P0-Solutions.md)
+16. [P1 solutions — 11 to 20](16-P1-Solutions.md)
+17. [P2 solutions — 21 to 30](17-P2-Solutions.md)
+18. [Edge cases and test checklist](18-Edge-Cases.md)
+
+## The most important patterns
+- Dummy node for building/removing nodes at the head.
+- Fast and slow pointers for middle/cycle problems.
+- Three-pointer reversal: previous, current, next.
+- Merge two sorted lists using a tail pointer.
+- Find the kth node from the end with a fixed gap.
+- Reverse a sublist or groups of K nodes.
+- Detect cycles and find the cycle entry.
+
+## C# node definition
 ~~~csharp
 public class ListNode
 {
     public int val;
     public ListNode next;
+
     public ListNode(int val = 0, ListNode next = null)
     {
         this.val = val;
@@ -14,43 +46,8 @@ public class ListNode
 }
 ~~~
 
-## P0
-[Reverse List #206](https://leetcode.com/problems/reverse-linked-list/), [Middle Node #876](https://leetcode.com/problems/middle-of-the-linked-list/), [Cycle #141](https://leetcode.com/problems/linked-list-cycle/), [Merge Two Sorted Lists #21](https://leetcode.com/problems/merge-two-sorted-lists/), [Remove Nth From End #19](https://leetcode.com/problems/remove-nth-node-from-end-of-list/), [Palindrome List #234](https://leetcode.com/problems/palindrome-linked-list/), [Intersection #160](https://leetcode.com/problems/intersection-of-two-linked-lists/).
+HackerRank may use a different supplied node class (for example, **data** and **next**). Never redefine a platform-provided node class; use its exact property names and method signature.
 
-## P1
-[Cycle II #142](https://leetcode.com/problems/linked-list-cycle-ii/), [Add Two Numbers #2](https://leetcode.com/problems/add-two-numbers/), [Reorder List #143](https://leetcode.com/problems/reorder-list/), [Swap Pairs #24](https://leetcode.com/problems/swap-nodes-in-pairs/), [Reverse Between #92](https://leetcode.com/problems/reverse-linked-list-ii/), [Rotate List #61](https://leetcode.com/problems/rotate-list/), [Sort List #148](https://leetcode.com/problems/sort-list/).
+C# **LinkedList<T>** is a built-in doubly linked collection. LeetCode's **ListNode** is usually a custom singly linked structure. They are not interchangeable.
 
-## P2
-[Reverse k-Group #25](https://leetcode.com/problems/reverse-nodes-in-k-group/), [Copy Random List #138](https://leetcode.com/problems/copy-list-with-random-pointer/), [LRU Cache #146](https://leetcode.com/problems/lru-cache/), [Merge k Lists #23](https://leetcode.com/problems/merge-k-sorted-lists/).
-
-## C# reverse linked list — O(n), O(1)
-~~~csharp
-public ListNode ReverseList(ListNode head)
-{
-    ListNode previous = null, current = head;
-    while (current != null)
-    {
-        ListNode next = current.next;
-        current.next = previous;
-        previous = current;
-        current = next;
-    }
-    return previous;
-}
-~~~
-
-## C# cycle detection — O(n), O(1)
-~~~csharp
-public bool HasCycle(ListNode head)
-{
-    ListNode slow = head, fast = head;
-    while (fast != null && fast.next != null)
-    {
-        slow = slow.next;
-        fast = fast.next.next;
-        if (slow == fast) return true;
-    }
-    return false;
-}
-~~~
-Draw pointer changes. Compare node references, not node values, for cycle/intersection.
+This is a curated study roadmap, not an official TCS question bank or a guarantee of exact assessment questions.
