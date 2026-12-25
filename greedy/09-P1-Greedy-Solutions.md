@@ -304,7 +304,7 @@ public bool IsNStraightHand(int[] hand, int groupSize)
     return true;
 }
 ~~~
-Time O(n log n + n * groupSize) in this straightforward implementation, space O(n). The first key is retrieved with foreach, so no LINQ dependency is needed.
+Time O(n log n) overall because each card is consumed once, with ordered-map operations costing O(log n); extra space O(n). The first key is retrieved with foreach, so no LINQ dependency is needed.
 
 ## 22. Minimum Deletions to Make Character Frequencies Unique — #1647
 **Pattern:** process frequencies and decrease a frequency until it is unused or zero.
