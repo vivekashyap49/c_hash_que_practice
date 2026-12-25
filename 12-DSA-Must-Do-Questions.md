@@ -9,6 +9,13 @@ This file extends the fundamentals in the repository into common interview and D
 
 Difficulty is the platform's usual label and can vary by experience. This is a curated preparation list, not an official TCS question bank.
 
+## Solutions for this roadmap
+- [P0 solutions — Questions 1–25](14-P0-Array-DSA-Solutions.md)
+- [P1 solutions — Questions 26–50](15-P1-Array-DSA-Solutions.md)
+- [P2 + GFG solutions — Questions 51–60 and 7 extras](16-P2-and-GFG-Array-DSA-Solutions.md)
+
+Try each problem independently before opening its solution. Each solution is a LeetCode-style C# method; use the exact signature expected by the platform.
+
 ## A. P0 — Must-do problems
 
 | # | Problem | Platform | Pattern | Difficulty |
