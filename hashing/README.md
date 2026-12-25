@@ -1,33 +1,48 @@
-# Hashing — C# DSA Practice
+# C# Hashing Mastery — PRA, HackerRank and DSA
 
-## Tools and patterns
-HashSet<T> for membership; Dictionary<TKey,TValue> for counts, indices and prefix states. Use TryGetValue. Keep the earliest index for longest-subarray problems; keep a frequency for count-subarray problems. Use long for prefix sums when constraints demand it.
+A complete topic-wise guide to HashSet, Dictionary, frequency counting, prefix-sum hashing and hash-based design problems.
 
-## P0
-[Two Sum #1](https://leetcode.com/problems/two-sum/), [Contains Duplicate #217](https://leetcode.com/problems/contains-duplicate/), [Valid Anagram #242](https://leetcode.com/problems/valid-anagram/), [Group Anagrams #49](https://leetcode.com/problems/group-anagrams/), [Intersection of Two Arrays #349](https://leetcode.com/problems/intersection-of-two-arrays/), [Majority Element #169](https://leetcode.com/problems/majority-element/), [Longest Consecutive Sequence #128](https://leetcode.com/problems/longest-consecutive-sequence/), [Subarray Sum Equals K #560](https://leetcode.com/problems/subarray-sum-equals-k/).
+## Learning order
+1. [Hashing fundamentals](01-Hashing-Fundamentals.md)
+2. [HashSet and Dictionary in C#](02-HashSet-and-Dictionary.md)
+3. [Frequency counting and anagrams](03-Frequency-Counting.md)
+4. [Membership and pair-sum patterns](04-Membership-and-Pair-Sum.md)
+5. [Prefix sum + hashing](05-Prefix-Sum-Hashing.md)
+6. [Subarray hashing patterns](06-Subarray-Patterns.md)
+7. [Mapping and bijections](07-Mapping-and-Bijection.md)
+8. [Buckets and frequency ranking](08-Buckets-and-Frequency-Ranking.md)
+9. [45 must-do questions](09-Hashing-DSA-Questions.md)
+10. [PRA/IPA beginner exercises](10-PRA-IPA-Exercises.md)
+11. [Mock tests](11-Mock-Tests.md)
+12. [Revision cheat sheet](12-Revision-Cheat-Sheet.md)
+13. [Reusable templates](13-Pattern-Templates.md)
+14. [P0 solutions — 1 to 15](14-P0-Solutions.md)
+15. [P1 solutions — 16 to 30](15-P1-Solutions.md)
+16. [P2 and design solutions — 31 to 38](16-P2-and-Design-Solutions.md)
+17. [Complexity and edge cases](17-Complexity-and-Edge-Cases.md)
 
-## P1
-[Top K Frequent #347](https://leetcode.com/problems/top-k-frequent-elements/), [4Sum II #454](https://leetcode.com/problems/4sum-ii/), [Contiguous Array #525](https://leetcode.com/problems/contiguous-array/), [Subarray Sums Divisible by K #974](https://leetcode.com/problems/subarray-sums-divisible-by-k/), [Isomorphic Strings #205](https://leetcode.com/problems/isomorphic-strings/), [Word Pattern #290](https://leetcode.com/problems/word-pattern/), [Longest Subarray Sum K — GFG](https://www.geeksforgeeks.org/problems/longest-sub-array-with-sum-k0809/1).
+## Recommended plan
+- First understand HashSet vs Dictionary and practise basic frequency counting.
+- Learn Two Sum and the prefix-sum frequency map carefully.
+- Complete P0 before P1. Attempt design problems only after the fundamentals are comfortable.
+- Type every solution yourself and test duplicates, negative numbers, empty input and boundary values.
 
-## P2
-[LRU Cache #146](https://leetcode.com/problems/lru-cache/), [Insert Delete GetRandom #380](https://leetcode.com/problems/insert-delete-getrandom-o1/), [Design HashMap #706](https://leetcode.com/problems/design-hashmap/).
-
-## Core C# example — prefix sum count
+## C# submission template
 ~~~csharp
-public int SubarraySum(int[] nums, int k)
+using System;
+using System.Collections.Generic;
+
+public class Solution
 {
-    var frequency = new Dictionary<long, int>();
-    frequency[0] = 1;
-    long prefix = 0;
-    int answer = 0;
-    foreach (int x in nums)
+    public int Example(int[] nums)
     {
-        prefix += x;
-        if (frequency.TryGetValue(prefix - k, out int count)) answer += count;
-        if (frequency.ContainsKey(prefix)) frequency[prefix]++;
-        else frequency[prefix] = 1;
+        var seen = new HashSet<int>();
+        foreach (int x in nums)
+            seen.Add(x);
+        return seen.Count;
     }
-    return answer;
 }
 ~~~
-Do not replace this with a shrinking window if negative numbers are allowed.
+
+## Important
+These are curated learning notes, not an official TCS question bank or a guarantee of exact assessment questions. Follow the exact method signature, constraints and input format on the platform.
