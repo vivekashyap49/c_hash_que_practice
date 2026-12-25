@@ -334,9 +334,6 @@ public long NumberOfWeeks(int[] milestones)
 ~~~
 Time O(n), extra space O(1).
 
-## 45. Maximum Bags With Full Capacity — #2279
-See the complete solution in [P2 Heap and Advanced Greedy Solutions](10-P2-Heap-Greedy-Solutions.md), question 35. Sort the deficits and fill the smallest first.
-
 ## Advanced review
 - Refueling: defer the choice until fuel is needed, then take the largest passed station.
 - Team performance: fix the minimum efficiency, maximize the speed sum.
