@@ -104,7 +104,7 @@ These are also common in Indian placement preparation. Search by exact title on 
 
 ## E. Additional high-value questions (61–83)
 
-The original 60-question list is retained. These 23 additions cover useful patterns that were missing from that first list. Complete the original P0 questions before spending significant time on the advanced additions.
+The original 60-question list is retained. These 25 additions cover useful patterns that were missing from that first list. Complete the original P0 questions before spending significant time on the advanced additions.
 
 **Complete C# solutions:** [17 — Additional Array DSA Solutions](17-Additional-Array-DSA-Solutions.md)
 
@@ -145,6 +145,8 @@ The original 60-question list is retained. These 23 additions cover useful patte
 | 81 | Allocate Minimum Number of Pages | Binary search on answer |
 | 82 | Maximum Sum Such That No Two Elements Are Adjacent | Dynamic programming |
 | 83 | Minimum Platforms | Sorting + two pointers |
+| 84 | Merge Two Sorted Arrays Without Extra Space | Gap method / Shell-sort idea |
+| 85 | Subarray with 0 Sum | Prefix sum + hash set |
 
 ## F. Pattern-to-problem map
 
