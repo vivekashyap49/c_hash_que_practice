@@ -1,52 +1,68 @@
-# Maths and Number Theory — C# DSA Practice
+# Maths & Number Theory — C# DSA Mastery
 
-## Core concepts
-GCD/LCM, prime checking, Sieve of Eratosthenes, modular arithmetic, fast exponentiation, digit extraction and combinatorics. Use long for intermediate products and handle int.MinValue carefully.
+A placement-oriented C# module covering mathematical reasoning, number theory, digit manipulation, modular arithmetic, combinatorics and geometry. Designed for coding rounds, PRA/HackerRank-style assessments and interviews.
 
-## P0
-[Palindrome Number #9](https://leetcode.com/problems/palindrome-number/), [Reverse Integer #7](https://leetcode.com/problems/reverse-integer/), [Sqrt(x) #69](https://leetcode.com/problems/sqrtx/), [Pow(x,n) #50](https://leetcode.com/problems/powx-n/), [Count Primes #204](https://leetcode.com/problems/count-primes/), [Happy Number #202](https://leetcode.com/problems/happy-number/), [Trailing Zeroes #172](https://leetcode.com/problems/factorial-trailing-zeroes/).
+## Learning path
 
-## P1
-[Integer to Roman #12](https://leetcode.com/problems/integer-to-roman/), [Roman to Integer #13](https://leetcode.com/problems/roman-to-integer/), [GCD of Strings #1071](https://leetcode.com/problems/greatest-common-divisor-of-strings/), [Multiply Strings #43](https://leetcode.com/problems/multiply-strings/), [Excel Column Number #171](https://leetcode.com/problems/excel-sheet-column-number/).
+1. [Math foundations and numeric safety](01-Math-Foundations.md)
+2. [GCD, LCM and Euclid's algorithm](02-GCD-LCM-and-Euclid.md)
+3. [Primes and prime factorization](03-Primes-and-Factorization.md)
+4. [Sieve of Eratosthenes](04-Sieve-and-Prime-Queries.md)
+5. [Modular arithmetic](05-Modular-Arithmetic.md)
+6. [Fast exponentiation](06-Fast-Exponentiation.md)
+7. [Digit manipulation](07-Digit-Manipulation.md)
+8. [Square root and numeric binary search](08-Square-Root-and-Numeric-Search.md)
+9. [Combinatorics and factorials](09-Combinatorics-and-Factorials.md)
+10. [Fractions and numeric conversions](10-Fractions-and-Numeric-Conversions.md)
+11. [Geometry and slope normalization](11-Geometry-and-Slopes.md)
+12. [30 must-do problems](12-30-Must-Do-Maths-Questions.md)
+13. [P0 C# solutions](13-P0-Maths-Solutions.md)
+14. [P1 C# solutions](14-P1-Maths-Solutions.md)
+15. [P2 and advanced C# solutions](15-P2-Advanced-Maths-Solutions.md)
+16. [PRA / IPA practice and mock tests](16-PRA-IPA-and-Mock-Tests.md)
+17. [Revision sheet and C# templates](17-Maths-Revision-and-Templates.md)
 
-## P2
-[Fraction to Recurring Decimal #166](https://leetcode.com/problems/fraction-to-recurring-decimal/), [Divide Two Integers #29](https://leetcode.com/problems/divide-two-integers/), [Max Points on a Line #149](https://leetcode.com/problems/max-points-on-a-line/).
+## Core patterns
 
-## C# GCD / LCM
-~~~csharp
-public long Gcd(long a, long b)
-{
-    a = Math.Abs(a);
-    b = Math.Abs(b);
-    while (b != 0)
-    {
-        long remainder = a % b;
-        a = b;
-        b = remainder;
-    }
-    return a;
-}
+| Problem clue | Technique |
+|---|---|
+| Common divisor / simplify a fraction | GCD |
+| Least common multiple / repeating cycles | LCM |
+| Prime check for one number | Trial division up to square root |
+| Many prime queries | Sieve / segmented sieve |
+| Huge exponent | Binary exponentiation |
+| Remainder under a large modulus | Modular arithmetic |
+| Count trailing zeroes in factorial | Repeated division by prime factors |
+| Reverse / inspect digits | Quotient and remainder |
+| Integer square root | Binary search with division-based comparison |
+| Number of ways / arrangements | Combinatorics / DP |
+| Fraction repeats in decimal | Remainder-to-position map |
+| Collinearity | Normalize slope using GCD |
 
-public long Lcm(long a, long b)
-{
-    if (a == 0 || b == 0) return 0;
-    return Math.Abs((a / Gcd(a, b)) * b);
-}
-~~~
+## Priority levels
 
-## C# Fast Power — O(log n)
-~~~csharp
-public double MyPow(double x, int n)
-{
-    long exponent = n;
-    if (exponent < 0) { x = 1 / x; exponent = -exponent; }
-    double answer = 1;
-    while (exponent > 0)
-    {
-        if ((exponent & 1) == 1) answer *= x;
-        x *= x;
-        exponent >>= 1;
-    }
-    return answer;
-}
-~~~
+- **P0:** Basic arithmetic, digits, GCD, primes, powers and square root.
+- **P1:** Roman numerals, conversions, factor queries, modular arithmetic and combinatorics.
+- **P2:** Recurring fractions, digit-count mathematics, advanced number theory and geometry.
+
+## C# runtime and safety
+
+- Prefer long for intermediate products and differences.
+- Use BigInteger when values can exceed Int64.
+- Avoid Math.Abs(int.MinValue); promote to long first.
+- Avoid mid * mid when checking square roots; use mid <= n / mid.
+- Use CompareTo instead of subtracting values in sort comparators.
+- Check whether a problem asks for a remainder, exact result or result modulo M.
+- Check the target .NET version before using newer APIs.
+
+## Recommended study sequence
+
+1. Read chapters 01–03 and implement GCD, LCM and prime checking yourself.
+2. Practise digit manipulation and integer square root.
+3. Learn modular arithmetic before fast modular exponentiation.
+4. Complete P0 questions before P1.
+5. Attempt P2 only after the core patterns are comfortable.
+
+## Scope
+
+This is a curated learning module, not an official TCS question bank or a guarantee of exact assessment questions. All examples and practice solutions are intended to be implemented in C#.
