@@ -1,51 +1,54 @@
-# Stacks and Queues — C# DSA Practice
+# Stacks & Queues — C# DSA Mastery
 
-## C# collections
-Stack<T>: Push/Pop/Peek. Queue<T>: Enqueue/Dequeue/Peek. LinkedList<T> can support deque operations. PriorityQueue requires .NET 6+.
+Placement-oriented notes for C#, PRA, HackerRank and interviews.
 
-## P0
-[Valid Parentheses #20](https://leetcode.com/problems/valid-parentheses/), [Queue using Stacks #232](https://leetcode.com/problems/implement-queue-using-stacks/), [Stack using Queues #225](https://leetcode.com/problems/implement-stack-using-queues/), [Min Stack #155](https://leetcode.com/problems/min-stack/), [Next Greater I #496](https://leetcode.com/problems/next-greater-element-i/), [Daily Temperatures #739](https://leetcode.com/problems/daily-temperatures/), [Evaluate RPN #150](https://leetcode.com/problems/evaluate-reverse-polish-notation/).
+## Learning path
+1. [Fundamentals](01-Fundamentals.md)
+2. [Stack operations and applications](02-Stack-Operations.md)
+3. [Queue and circular queue](03-Queue-and-Circular-Queue.md)
+4. [Monotonic stack](04-Monotonic-Stack.md)
+5. [Deque and monotonic queue](05-Deque-and-Monotonic-Queue.md)
+6. [Expression evaluation](06-Expression-Evaluation.md)
+7. [Pattern recognition](07-Pattern-Recognition.md)
+8. [Complexity and mistakes](08-Complexity-and-Mistakes.md)
+9. [45-question roadmap](09-Question-Roadmap.md)
+10. [PRA/IPA exercises](10-PRA-IPA-Exercises.md)
+11. [Mock tests](11-Mock-Tests.md)
+12. [Cheat sheet](12-Cheat-Sheet.md)
+13. [C# templates](13-CSharp-Templates.md)
+14. [P0 solutions — 1 to 10](14-P0-Solutions.md)
+15. [P1 solutions — 11 to 20](15-P1-Solutions.md)
+16. [P2 solutions — 21 to 30](16-P2-Solutions.md)
+17. [Advanced design patterns](17-Advanced-Design-Patterns.md)
+18. [Edge cases and test checklist](18-Edge-Cases.md)
 
-## P1
-[Next Greater II #503](https://leetcode.com/problems/next-greater-element-ii/), [Asteroid Collision #735](https://leetcode.com/problems/asteroid-collision/), [Stock Span #901](https://leetcode.com/problems/online-stock-span/), [Decode String #394](https://leetcode.com/problems/decode-string/), [Simplify Path #71](https://leetcode.com/problems/simplify-path/), [Sliding Window Maximum #239](https://leetcode.com/problems/sliding-window-maximum/).
+## Core patterns
+- Stack: last-in, first-out (LIFO).
+- Queue: first-in, first-out (FIFO).
+- Monotonic stack: next greater/smaller element, histogram.
+- Deque: sliding-window maximum/minimum.
+- Stack simulation: parentheses, strings, expression evaluation.
+- Queue simulation: recent calls, BFS and scheduling.
+- Design: Min Stack, queue using stacks, stack using queues, circular queue.
 
-## P2
-[Largest Rectangle #84](https://leetcode.com/problems/largest-rectangle-in-histogram/), [Maximal Rectangle #85](https://leetcode.com/problems/maximal-rectangle/), [Basic Calculator #224](https://leetcode.com/problems/basic-calculator/), [Circular Queue #622](https://leetcode.com/problems/design-circular-queue/), [Median from Stream #295](https://leetcode.com/problems/find-median-from-data-stream/).
+## C# essentials
+Use System.Collections.Generic for Stack<T>, Queue<T>, LinkedList<T> and other generic collections.
 
-## C# valid parentheses — O(n)
 ~~~csharp
-public bool IsValid(string s)
-{
-    var stack = new Stack<char>();
-    foreach (char c in s)
-    {
-        if (c == '(' || c == '[' || c == '{') stack.Push(c);
-        else
-        {
-            if (stack.Count == 0) return false;
-            char open = stack.Pop();
-            if ((c == ')' && open != '(') ||
-                (c == ']' && open != '[') ||
-                (c == '}' && open != '{')) return false;
-        }
-    }
-    return stack.Count == 0;
-}
+Stack<int> stack = new Stack<int>();
+stack.Push(10);
+int top = stack.Peek();
+int removed = stack.Pop();
+
+Queue<int> queue = new Queue<int>();
+queue.Enqueue(10);
+int front = queue.Peek();
+int served = queue.Dequeue();
 ~~~
 
-## C# next greater element pattern — O(n)
-~~~csharp
-public int[] NextGreaterToRight(int[] nums)
-{
-    int[] answer = new int[nums.Length];
-    Array.Fill(answer, -1);
-    var stack = new Stack<int>();
-    for (int i = 0; i < nums.Length; i++)
-    {
-        while (stack.Count > 0 && nums[stack.Peek()] < nums[i])
-            answer[stack.Pop()] = nums[i];
-        stack.Push(i);
-    }
-    return answer;
-}
-~~~
+Check Count before calling Pop, Peek or Dequeue if the input does not guarantee a non-empty collection.
+
+## Important runtime note
+PriorityQueue<TElement,TPriority> is available in .NET 6+, but most stack and queue exercises can be solved with Stack<T>, Queue<T> and LinkedList<T>. Use the exact method signature and runtime supported by the assessment platform.
+
+This is a curated placement roadmap, not an official TCS question bank or a guarantee of exact assessment questions.
