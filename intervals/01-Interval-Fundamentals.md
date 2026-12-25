@@ -62,7 +62,7 @@ Useful when:
 
 ~~~csharp
 Array.Sort(intervals, (a, b) =>
-    (a[1] - a[0]).CompareTo(b[1] - b[0]));
+    ((long)a[1] - a[0]).CompareTo((long)b[1] - b[0]));
 ~~~
 
 For potentially large endpoint values, prefer CompareTo over subtraction in comparators to avoid integer overflow.
