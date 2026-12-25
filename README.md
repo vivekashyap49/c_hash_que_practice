@@ -1,59 +1,61 @@
-# C# Arrays Mastery — PRA & HackerRank
+# C# DSA Preparation — Master Index
 
-A focused, beginner-to-assessment guide for mastering arrays in C#.
+Topic-wise C# DSA notes for placement coding rounds, PRA/HackerRank-style assessments and interviews. The repository name can be renamed later without changing this folder structure.
 
-## Learning order
-1. [Fundamentals](01-Array-Fundamentals.md)
-2. [Traversal and patterns](02-Traversal-and-Patterns.md)
-3. [Core operations](03-Array-Operations.md)
-4. [Searching and sorting](04-Searching-and-Sorting.md)
-5. [2D arrays](05-Two-Dimensional-Arrays.md)
-6. [C# syntax and pitfalls](06-CSharp-Syntax-and-Pitfalls.md)
-7. [Complexity](07-Time-Space-Complexity.md)
-8. [Practice set](08-Practice-Questions.md)
-9. [Solutions](09-Solutions.md)
-10. [Mock tests](10-Mock-Tests.md)
-11. [Quick revision](11-Revision-Cheat-Sheet.md)
-12. [85 curated DSA array problems](12-DSA-Must-Do-Questions.md)
-13. [C# DSA pattern templates](13-DSA-Pattern-Templates.md)
-14. [P0 solutions — questions 1–25](14-P0-Array-DSA-Solutions.md)
-15. [P1 solutions — questions 26–50](15-P1-Array-DSA-Solutions.md)
-16. [P2 + GFG solutions — questions 51–60](16-P2-and-GFG-Array-DSA-Solutions.md)
-17. [Additional solutions — questions 61–83](17-Additional-Array-DSA-Solutions.md)
+## Topics
 
-## How to use this repository
-- Study one concept file, then type every example yourself.
-- Solve the practice questions without opening solutions.
-- For every problem, test an empty/small input, duplicates, negative values, and boundary indices where relevant.
-- Explain your approach and Big-O before coding.
-- Use C# for every submission; do not translate Java mechanically.
+| Topic | Notes |
+|---|---|
+| [Arrays](arrays/README.md) | Existing fundamentals, 85 curated questions, patterns and C# solutions |
+| [Strings](strings/README.md) | Frequency, two pointers, sliding window, palindrome and pattern matching |
+| [Hashing](hashing/README.md) | HashSet, Dictionary, prefix-state counting |
+| [Two Pointers & Sliding Window](two-pointers-sliding-window/README.md) | Sorted pointers, fixed and variable windows |
+| [Sorting & Searching](sorting-searching/README.md) | Sorting, binary search and answer-space search |
+| [Linked Lists](linked-list/README.md) | Reversal, fast/slow pointers, merge and cycles |
+| [Stacks & Queues](stacks-queues/README.md) | Monotonic stack, queue, deque and expression evaluation |
+| [Recursion & Backtracking](recursion-backtracking/README.md) | Subsets, permutations, combinations and constraint search |
+| [Trees & BST](trees-bst/README.md) | DFS, BFS, traversal and BST invariants |
+| [Heaps & Priority Queue](heaps-priority-queue/README.md) | Top K, streaming and merge-k patterns |
+| [Graphs](graphs/README.md) | BFS, DFS, topological sort, shortest paths and DSU |
+| [Greedy](greedy/README.md) | Scheduling, reachability and interval choices |
+| [Dynamic Programming](dynamic-programming/README.md) | 1D, knapsack, grid, subsequence and string DP |
+| [Bit Manipulation](bit-manipulation/README.md) | XOR, masks, shifts and bit counting |
+| [Trie](trie/README.md) | Prefix tree and dictionary search |
+| [Intervals](intervals/README.md) | Merge, insert, scheduling and overlap |
+| [Maths & Number Theory](maths-number-theory/README.md) | GCD, primes, exponentiation and digit maths |
 
-## Assessment-oriented checklist
-- [ ] Declare, initialize, read and update arrays.
-- [ ] Use `for`, `foreach`, and reverse traversal correctly.
-- [ ] Find min/max, sum, average, count and frequency.
-- [ ] Search, reverse, rotate, merge and copy arrays.
-- [ ] Understand sorting and binary-search preconditions.
-- [ ] Traverse matrices row-wise, column-wise and diagonally.
-- [ ] Handle null references, empty arrays and invalid indices safely.
-- [ ] State time and auxiliary-space complexity.
-- [ ] Complete P0 array DSA problems before attempting advanced patterns.
-- [ ] Review the matching P0/P1/P2/additional solution file only after attempting each question.
-- [ ] Recognize hashing, two pointers, prefix sum, sliding window, Kadane, binary search, greedy, monotonic-stack, quickselect and interval patterns.
+## Recommended study order
 
-## C# execution template
-```csharp
-using System;
+1. Arrays and Strings.
+2. Hashing, Two Pointers and Sliding Window.
+3. Sorting and Binary Search.
+4. Linked Lists, Stacks and Queues.
+5. Recursion and Backtracking.
+6. Trees, BST and Heaps.
+7. Graphs and Greedy.
+8. Dynamic Programming.
+9. Bit Manipulation, Trie, Intervals and Maths.
 
-class Program
-{
-    static void Main()
-    {
-        int[] numbers = { 4, 1, 7, 2 };
-        Console.WriteLine(numbers.Length);
-    }
-}
-```
+## Priority levels
 
-## Important
-These notes are independent study material, not an official TCS/PRA syllabus or a guarantee of specific exam questions. Match your trainer's instructions and the actual assessment environment.
+- **P0:** Complete first. Core patterns and common placement-level problems.
+- **P1:** Strong coverage after P0.
+- **P2:** Advanced/stretch. Do not let these delay fundamentals.
+
+## How to practice each problem
+
+1. Restate input, output and constraints.
+2. Write a brute-force approach.
+3. Identify the pattern and optimize.
+4. Explain the invariant or correctness argument.
+5. State time and auxiliary-space complexity.
+6. Test edge cases and boundary constraints.
+7. Implement in C# without copying the editorial.
+
+## C# assessment reminder
+
+Check the target runtime before using newer APIs such as PriorityQueue (.NET 6+) or newer language syntax. Prefer clear loops, explicit types and the exact method signature supplied by HackerRank.
+
+## Scope note
+
+This is a curated placement-oriented roadmap, not an official TCS question bank or a guarantee of exact assessment questions. It prioritizes transferable problem-solving patterns over collecting every problem available online.
