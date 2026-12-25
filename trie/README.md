@@ -1,59 +1,55 @@
-# Trie — C# DSA Practice
+# Trie — C# DSA Mastery
 
-A trie stores words by shared prefixes. Each edge represents a character; terminal nodes mark complete words.
+A complete topic-wise module for learning prefix trees in C#. It covers ordinary word tries, prefix counts, wildcard search, autocomplete, binary tries for XOR, problem patterns and assessment practice.
 
-## P0
-[Implement Trie #208](https://leetcode.com/problems/implement-trie-prefix-tree/), [Design Add/Search Words #211](https://leetcode.com/problems/design-add-and-search-words-data-structure/), [Replace Words #648](https://leetcode.com/problems/replace-words/).
+## Learning path
 
-## P1
-[Longest Word #720](https://leetcode.com/problems/longest-word-in-dictionary/), [Map Sum #677](https://leetcode.com/problems/map-sum-pairs/), [Search Suggestions #1268](https://leetcode.com/problems/search-suggestions-system/).
+1. [Trie fundamentals and terminology](01-Trie-Fundamentals.md)
+2. [C# node design and implementations](02-CSharp-Trie-Implementations.md)
+3. [Insert, search, prefix search and complexity](03-Core-Operations-and-Complexity.md)
+4. [Delete, duplicate words and prefix counts](04-Delete-and-Prefix-Counts.md)
+5. [Wildcard search and dictionary matching](05-Wildcard-and-Magic-Dictionary.md)
+6. [Autocomplete and search suggestions](06-Autocomplete-and-Suggestions.md)
+7. [Binary Trie and maximum XOR](07-Binary-Trie-and-XOR.md)
+8. [35 must-do Trie questions](08-35-Must-Do-Trie-Questions.md)
+9. [P0 C# solutions](09-P0-Solutions.md)
+10. [P1 C# solutions](10-P1-Solutions.md)
+11. [P2 and advanced C# solutions](11-P2-Advanced-Solutions.md)
+12. [PRA / IPA-style practice](12-PRA-IPA-Practice.md)
+13. [Mock tests and MCQs](13-Mock-Tests-and-MCQs.md)
+14. [Revision cheat sheet and C# pitfalls](14-Revision-and-Pitfalls.md)
 
-## P2
-[Word Search II #212](https://leetcode.com/problems/word-search-ii/), [Maximum XOR #421](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/), [Prefix/Suffix Search #745](https://leetcode.com/problems/prefix-and-suffix-search/).
+## What to learn first
 
-## C# Trie core
-~~~csharp
-public class Trie
-{
-    private class Node
-    {
-        public Dictionary<char, Node> Children = new Dictionary<char, Node>();
-        public bool IsWord;
-    }
-    private readonly Node root = new Node();
+- Understand why a trie shares common prefixes.
+- Implement a node using a `Dictionary<char, TrieNode>` first.
+- Master `Insert`, `Search` and `StartsWith`.
+- Learn terminal markers: a path existing does not necessarily mean a complete word exists.
+- Practise prefix counts, deletion and wildcard search.
+- Learn binary tries only after ordinary tries are clear.
 
-    public void Insert(string word)
-    {
-        Node node = root;
-        foreach (char c in word)
-        {
-            if (!node.Children.ContainsKey(c)) node.Children[c] = new Node();
-            node = node.Children[c];
-        }
-        node.IsWord = true;
-    }
+## Complexity notation
 
-    public bool Search(string word)
-    {
-        Node node = root;
-        foreach (char c in word)
-        {
-            if (!node.Children.TryGetValue(c, out Node next)) return false;
-            node = next;
-        }
-        return node.IsWord;
-    }
+Let L be the queried word length, A the alphabet size, N the number of inserted words and B the fixed number of bits in an integer.
 
-    public bool StartsWith(string prefix)
-    {
-        Node node = root;
-        foreach (char c in prefix)
-        {
-            if (!node.Children.TryGetValue(c, out Node next)) return false;
-            node = next;
-        }
-        return true;
-    }
-}
-~~~
-For alphabet size A and word length L, insert/search is O(L).
+| Operation | Typical complexity |
+|---|---:|
+| Insert / search / prefix search | O(L) expected with dictionary children |
+| Search with one wildcard | O(A^L) worst case; usually pruned by existing edges |
+| Delete | O(L) expected |
+| Prefix score query | O(L) |
+| Binary trie insert / query | O(B) |
+| Trie storage | O(total number of inserted characters) nodes worst case |
+
+## C# assessment reminder
+
+- Match the exact class and method signatures in the question.
+- Use `Dictionary<char, TrieNode>` for a flexible character set.
+- Use `TrieNode[26]` only when the input is guaranteed to be lowercase English letters.
+- Set `IsWord = true` only at the end of a complete word.
+- Handle empty strings and duplicate insertions according to the problem statement.
+- Check the target .NET runtime before using newer APIs.
+
+## Scope
+
+This is a curated placement-oriented learning module, not an official TCS question bank or a guarantee of exact assessment questions.
