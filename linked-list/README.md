@@ -21,6 +21,8 @@ A placement-focused linked-list guide for C#, PRA, HackerRank and interviews.
 16. [P1 solutions — 11 to 20](16-P1-Solutions.md)
 17. [P2 solutions — 21 to 30](17-P2-Solutions.md)
 18. [Edge cases and test checklist](18-Edge-Cases.md)
+19. [Doubly and circular linked lists in C#](19-Doubly-and-Circular-Linked-Lists.md)
+20. [Additional solutions — questions 31 to 45](20-Additional-Solutions-31-45.md)
 
 ## The most important patterns
 - Dummy node for building/removing nodes at the head.
@@ -28,8 +30,10 @@ A placement-focused linked-list guide for C#, PRA, HackerRank and interviews.
 - Three-pointer reversal: previous, current, next.
 - Merge two sorted lists using a tail pointer.
 - Find the kth node from the end with a fixed gap.
-- Reverse a sublist or groups of K nodes.
+- Reverse a sublist, complete K-groups or even-length groups.
 - Detect cycles and find the cycle entry.
+- Use doubly linked lists for LRU, browser history, deque and cursor problems.
+- Use circular singly linked lists for fixed-capacity circular queues.
 
 ## C# node definition
 ~~~csharp
@@ -51,5 +55,7 @@ Common namespaces used across snippets are **System**, **System.Collections.Gene
 HackerRank may use a different supplied node class (for example, **data** and **next**). Never redefine a platform-provided node class; use its exact property names and method signature.
 
 C# **LinkedList<T>** is a built-in doubly linked collection. LeetCode's **ListNode** is usually a custom singly linked structure. They are not interchangeable.
+
+The 45-question roadmap now has a matching solution section for every problem: P0 (1–10), P1 (11–20), P2 (21–30) and P3 (31–45). See the additional-solution chapter for the final 15.
 
 This is a curated study roadmap, not an official TCS question bank or a guarantee of exact assessment questions.
