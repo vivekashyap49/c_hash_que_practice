@@ -54,7 +54,7 @@ Priority is a study order, not a prediction of exact TCS assessment questions.
 34. [132 Pattern](https://leetcode.com/problems/132-pattern/) — reverse monotonic stack.
 35. [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) — histogram per row.
 36. [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) — two pointers or stack.
-37. [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/) — revisit greedy proof and lexicographic order.
+37. [Number of Visible People in a Queue](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) — monotonic stack of heights.
 38. [Design Browser History](https://leetcode.com/problems/design-browser-history/) — stack or doubly linked list.
 39. [Dota2 Senate](https://leetcode.com/problems/dota2-senate/) — two queues.
 40. [Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/) — queue simulation.
