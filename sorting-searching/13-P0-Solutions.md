@@ -267,3 +267,144 @@ public int FindKthPositive(int[] arr, int k)
 ~~~
 
 Time O(log N), space O(1).
+
+
+## 11. Intersection of Two Arrays — #349
+
+Return each common value once.
+
+~~~csharp
+public int[] Intersection(int[] nums1, int[] nums2)
+{
+    var values = new HashSet<int>(nums1);
+    var answer = new HashSet<int>();
+
+    foreach (int value in nums2)
+    {
+        if (values.Contains(value))
+            answer.Add(value);
+    }
+
+    return answer.ToArray();
+}
+~~~
+
+Expected time O(N + M), extra space O(N + M).
+
+## 12. Intersection of Two Arrays II — #350
+
+Preserve duplicate counts by storing frequencies.
+
+~~~csharp
+public int[] Intersect(int[] nums1, int[] nums2)
+{
+    var frequency = new Dictionary<int, int>();
+
+    foreach (int value in nums1)
+    {
+        if (!frequency.ContainsKey(value))
+            frequency[value] = 0;
+
+        frequency[value]++;
+    }
+
+    var answer = new List<int>();
+
+    foreach (int value in nums2)
+    {
+        if (frequency.TryGetValue(value, out int count) &&
+            count > 0)
+        {
+            answer.Add(value);
+            frequency[value] = count - 1;
+        }
+    }
+
+    return answer.ToArray();
+}
+~~~
+
+Expected time O(N + M), extra space O(N).
+
+## 13. Peak Index in a Mountain Array — #852
+
+~~~csharp
+public int PeakIndexInMountainArray(int[] arr)
+{
+    int left = 0;
+    int right = arr.Length - 1;
+
+    while (left < right)
+    {
+        int mid = left + (right - left) / 2;
+
+        if (arr[mid] < arr[mid + 1])
+            left = mid + 1;
+        else
+            right = mid;
+    }
+
+    return left;
+}
+~~~
+
+Time O(log N), space O(1).
+
+## 14. First Bad Version — #278
+
+The platform supplies IsBadVersion(version). Find the first version for which it returns true.
+
+~~~csharp
+public int FirstBadVersion(int n)
+{
+    int left = 1;
+    int right = n;
+
+    while (left < right)
+    {
+        int mid = left + (right - left) / 2;
+
+        if (IsBadVersion(mid))
+            right = mid;
+        else
+            left = mid + 1;
+    }
+
+    return left;
+}
+~~~
+
+Time O(log N), space O(1). Do not implement IsBadVersion yourself when the platform provides it.
+
+## 15. Count Negative Numbers in a Sorted Matrix — #1351
+
+Rows and columns are sorted in non-increasing order. Start at the bottom-left.
+
+~~~csharp
+public int CountNegatives(int[][] grid)
+{
+    int rows = grid.Length;
+    int cols = grid[0].Length;
+
+    int row = rows - 1;
+    int col = 0;
+    int count = 0;
+
+    while (row >= 0 && col < cols)
+    {
+        if (grid[row][col] < 0)
+        {
+            count += cols - col;
+            row--;
+        }
+        else
+        {
+            col++;
+        }
+    }
+
+    return count;
+}
+~~~
+
+Time O(R + C), space O(1). Assumes a non-empty rectangular matrix as specified by the problem.
