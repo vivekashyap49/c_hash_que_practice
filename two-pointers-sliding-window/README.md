@@ -1,45 +1,44 @@
-# Two Pointers and Sliding Window — C# DSA Practice
+# Two Pointers & Sliding Window — C# DSA Mastery
 
-## Two-pointer P0
-[Two Sum II #167](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/), [Valid Palindrome #125](https://leetcode.com/problems/valid-palindrome/), [Move Zeroes #283](https://leetcode.com/problems/move-zeroes/), [Remove Duplicates #26](https://leetcode.com/problems/remove-duplicates-from-sorted-array/), [Container With Most Water #11](https://leetcode.com/problems/container-with-most-water/), [3Sum #15](https://leetcode.com/problems/3sum/), [Merge Sorted Array #88](https://leetcode.com/problems/merge-sorted-array/).
+A practical guide to recognizing and solving two-pointer and sliding-window problems in C#.
 
-## Sliding-window P0
-[Maximum Average Subarray #643](https://leetcode.com/problems/maximum-average-subarray-i/), [Minimum Size Subarray Sum #209](https://leetcode.com/problems/minimum-size-subarray-sum/), [Longest Substring Without Repeating #3](https://leetcode.com/problems/longest-substring-without-repeating-characters/), [Max Consecutive Ones III #1004](https://leetcode.com/problems/max-consecutive-ones-iii/).
+## Learning path
+1. [Foundations](01-Foundations.md)
+2. [Two-pointer patterns](02-Two-Pointer-Patterns.md)
+3. [Fixed-size sliding window](03-Fixed-Size-Window.md)
+4. [Variable-size sliding window](04-Variable-Size-Window.md)
+5. [Frequency maps and character windows](05-Frequency-Maps.md)
+6. [Monotonic deque](06-Monotonic-Deque.md)
+7. [Sorted arrays and pair patterns](07-Sorted-Array-Patterns.md)
+8. [Pattern recognition and reasoning](08-Recognition-and-Reasoning.md)
+9. [Complexity and common mistakes](09-Complexity-and-Mistakes.md)
+10. [45 must-do questions](10-Question-Roadmap.md)
+11. [PRA/IPA beginner exercises](11-PRA-IPA-Exercises.md)
+12. [Mock tests](12-Mock-Tests.md)
+13. [Revision cheat sheet](13-Cheat-Sheet.md)
+14. [Reusable C# templates](14-CSharp-Templates.md)
+15. [P0 solutions — 1 to 10](15-P0-Solutions.md)
+16. [P1 solutions — 11 to 20](16-P1-Solutions.md)
+17. [P2 solutions — 21 to 30](17-P2-Solutions.md)
+18. [Edge cases and test checklist](18-Edge-Cases.md)
 
-## P1/P2
-[3Sum Closest #16](https://leetcode.com/problems/3sum-closest/), [4Sum #18](https://leetcode.com/problems/4sum/), [Trapping Rain Water #42](https://leetcode.com/problems/trapping-rain-water/), [Permutation in String #567](https://leetcode.com/problems/permutation-in-string/), [Find All Anagrams #438](https://leetcode.com/problems/find-all-anagrams-in-a-string/), [Character Replacement #424](https://leetcode.com/problems/longest-repeating-character-replacement/), [Product Less Than K #713](https://leetcode.com/problems/subarray-product-less-than-k/), [Fruit Into Baskets #904](https://leetcode.com/problems/fruit-into-baskets/), [Minimum Window #76](https://leetcode.com/problems/minimum-window-substring/), [Sliding Window Maximum #239](https://leetcode.com/problems/sliding-window-maximum/).
+## Four patterns to master first
+- **Opposite-direction pointers:** start at both ends; move one pointer based on a comparison.
+- **Fixed window:** keep exactly K elements in the current window.
+- **Variable window:** expand right, then shrink left while a condition is satisfied.
+- **Monotonic deque:** maintain candidates in increasing or decreasing order for window minimum/maximum.
 
-## C# core — two sum on sorted array
+## 80/20 priority
+Start with P0 questions 1–10. Then complete P1 questions 11–20. P2 introduces advanced frequency counting, prefix sums and monotonic deques.
+
+## Important warning
+A normal variable-size sliding window generally requires non-negative/positive values so that extending or shrinking the window changes the sum predictably. For arrays containing negative numbers, a sliding window may fail; consider prefix sums and a monotonic deque instead.
+
+## C# basics
 ~~~csharp
-public int[] TwoSum(int[] numbers, int target)
-{
-    int left = 0, right = numbers.Length - 1;
-    while (left < right)
-    {
-        long sum = (long)numbers[left] + numbers[right];
-        if (sum == target) return new int[] { left + 1, right + 1 };
-        if (sum < target) left++;
-        else right--;
-    }
-    return Array.Empty<int>();
-}
+using System;
+using System.Collections.Generic;
 ~~~
+All solutions are written for common LeetCode-style method signatures. Confirm the exact signature and constraints before submitting to HackerRank, PRA or IPA.
 
-## C# core — variable window (positive values)
-~~~csharp
-public int MinSubArrayLen(int target, int[] nums)
-{
-    int left = 0, best = nums.Length + 1, sum = 0;
-    for (int right = 0; right < nums.Length; right++)
-    {
-        sum += nums[right];
-        while (sum >= target)
-        {
-            best = Math.Min(best, right - left + 1);
-            sum -= nums[left++];
-        }
-    }
-    return best == nums.Length + 1 ? 0 : best;
-}
-~~~
-Important: this shrinking-window solution requires positive values. For arbitrary negatives, use prefix sums / a monotonic deque as appropriate.
+This is a curated DSA roadmap, not an official TCS question bank or a guarantee of exact assessment questions.
