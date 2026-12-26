@@ -64,3 +64,50 @@ A node is good if no ancestor has a greater value. Pass the maximum value seen a
 
 ## 7. Negative values
 Do not initialize maximum path sum to zero; an all-negative tree would incorrectly return zero. Initialize to int.MinValue or an equivalent safe value.
+
+
+## 8. Do not confuse three path definitions
+
+| Problem type | Start | End |
+|---|---|---|
+| Root-to-leaf | Must be root | Must be leaf |
+| Any downward path | May start at any node | Must move only to descendants |
+| Any tree path | Any node | Any node; may turn once at an LCA |
+
+LC 112 and LC 113 require root-to-leaf paths. LC 437 counts downward paths that may start below the root. LC 124 allows a path to start and end anywhere.
+
+## 9. Sum Root to Leaf Numbers — LC 129
+
+Each root-to-leaf path represents a number. If the current prefix is x and current node value is d, the next prefix is 10*x + d. Add the number only when a leaf is reached. See the complete C# implementation in the P3 solution file.
+
+## 10. Path Sum III — LC 437
+
+A prefix-sum dictionary counts how many earlier prefixes produce the target difference:
+- currentPrefix = previousPrefix + node.val
+- wantedPrefix = currentPrefix - target
+- number of valid paths ending here = frequency[wantedPrefix]
+
+Add the current prefix before visiting children and remove it after both children return. This ensures the dictionary describes only the current root-to-node path.
+
+## 11. Maximum Path Sum — LC 124
+
+A path cannot branch. A node may use both left and right gains to update the global answer, but when returning to its parent it can return only one side. Negative child gains are ignored with max(0, gain). Initialize the global best to int.MinValue so an all-negative tree is handled.
+
+## 12. Path list and StringBuilder state
+
+For a List<int> path:
+- Add current value.
+- Explore children.
+- Remove the last value.
+
+For StringBuilder:
+- Save old Length.
+- Append current segment.
+- Explore.
+- Restore Length to old value.
+
+When saving a completed answer, copy the list or convert the builder to a string. Do not store a mutable object that will be changed by later recursion.
+
+## 13. Overflow
+
+Use long for accumulated path sums if node values and tree depth can make an int overflow. Check the exact problem constraints before choosing a return type.

@@ -1,6 +1,6 @@
 # 13 — 45 Must-Do Trees & BST Questions
 
-Priority order is a study plan, not a prediction of exact TCS assessment questions. The first 30 questions have full solutions in the three solution files.
+Priority order is a study plan, not a prediction of exact TCS assessment questions. All 45 questions have C# solutions in four priority-wise files.
 
 ## P0 — Core placement patterns (1–10)
 
@@ -32,7 +32,7 @@ Priority order is a study plan, not a prediction of exact TCS assessment questio
 | 19 | [Construct from Preorder and Inorder](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | 105 | Traversal ranges | Medium |
 | 20 | [Construct from Inorder and Postorder](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) | 106 | Reverse postorder | Medium |
 
-## P2 — BST and advanced tree practice (21–45)
+## P2 — BST core and advanced tree practice (21–30)
 
 | # | Problem | LC | Pattern | Difficulty |
 |---:|---|---:|---|---|
@@ -46,6 +46,8 @@ Priority order is a study plan, not a prediction of exact TCS assessment questio
 | 28 | [Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/) | 99 | Inorder inversions | Medium |
 | 29 | [Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | 114 | In-place tree rewiring | Medium |
 | 30 | [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) | 297 | BFS / DFS encoding | Hard |
+## P3 — Advanced tree patterns (31–45)
+
 | 31 | [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | 111 | BFS / leaf depth | Easy |
 | 32 | [Find Bottom Left Tree Value](https://leetcode.com/problems/find-bottom-left-tree-value/) | 513 | Left-to-right BFS | Medium |
 | 33 | [Sum Root to Leaf Numbers](https://leetcode.com/problems/sum-root-to-leaf-numbers/) | 129 | Prefix number DFS | Medium |
@@ -66,5 +68,6 @@ Priority order is a study plan, not a prediction of exact TCS assessment questio
 - [P0 solutions — questions 1 to 10](18-P0-Solutions.md)
 - [P1 solutions — questions 11 to 20](19-P1-Solutions.md)
 - [P2 solutions — questions 21 to 30](20-P2-Solutions.md)
+- [P3 solutions — questions 31 to 45](22-P3-Solutions.md)
 
-Questions 31–45 are advanced stretch practice; solve them after the first 30 patterns are comfortable.
+Solve P0 and P1 first, then P2. Treat P3 as advanced stretch practice.

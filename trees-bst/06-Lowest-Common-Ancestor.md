@@ -57,3 +57,43 @@ Some problems identify nodes by reference, not merely by value. Follow the state
 ## 5. Complexity
 General binary-tree LCA: O(n) time, O(h) recursion stack.
 BST LCA: O(h) time; O(1) auxiliary space in the iterative version.
+
+
+## 6. Why the recursive LCA algorithm works
+
+The recursive function returns one of three useful outcomes:
+- null: neither target has been found in this subtree.
+- p or q: this subtree contains one target.
+- current node: both targets are found in separate branches, or current node is one target and the other is below it.
+
+If left and right are both non-null, current node is the lowest split point. If only one side is non-null, propagate that result upward.
+
+## 7. Important assumption: do both nodes exist?
+
+The short LC 236 solution assumes p and q are guaranteed to exist. If a custom problem does not guarantee this, the returned non-null node may be only one target, not a true LCA. In that version, track whether both targets were found or perform a presence check.
+
+## 8. LCA when parent pointers are given
+
+If each node has a parent reference:
+1. Walk from p to root and add every ancestor to a HashSet.
+2. Walk from q to root.
+3. The first node from q's path found in the set is the LCA.
+
+Time O(h), auxiliary space O(h).
+
+## 9. LCA in a BST vs general binary tree
+
+| General binary tree | BST |
+|---|---|
+| No ordering guarantee | Ordering invariant |
+| May need to search both subtrees | Can discard one side |
+| O(n) time | O(h) time |
+| Reference identity may matter | Unique values often permit value comparison |
+
+## 10. Common mistakes
+
+- Returning the first matching value when the task asks for a node reference.
+- Comparing values when duplicates exist and node identity matters.
+- Assuming targets are present when the prompt does not guarantee it.
+- Using BST ordering on a general binary tree.
+- Confusing LCA with the parent of one of the targets in every case.

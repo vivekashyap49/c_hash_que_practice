@@ -55,3 +55,73 @@ BFS time is O(n). Queue space is O(w), where w is maximum width of the tree; wor
 
 ## 9. Common bug
 Do not use `for (i = 0; i < queue.Count; i++)` when queue.Count changes as children are enqueued. Store `levelSize` first.
+
+
+## 10. Zigzag traversal
+
+BFS still visits nodes in the same queue order. Only the output position changes.
+
+~~~csharp
+int[] level = new int[size];
+
+for (int i = 0; i < size; i++)
+{
+    TreeNode node = queue.Dequeue();
+    int index = leftToRight ? i : size - 1 - i;
+    level[index] = node.val;
+
+    if (node.left != null) queue.Enqueue(node.left);
+    if (node.right != null) queue.Enqueue(node.right);
+}
+leftToRight = !leftToRight;
+~~~
+
+This avoids reversing the list after every alternate level.
+
+## 11. Left and right side views
+
+For left-side view, take the first node processed at each level. For right-side view, take the last node. This assumes the queue enqueues left before right. If the enqueue order changes, the selected boundary changes too.
+
+## 12. Minimum depth: BFS vs DFS
+
+BFS can stop as soon as it sees a leaf because levels are processed in increasing depth. A DFS solution must correctly handle a node with only one child:
+
+~~~csharp
+int MinDepth(TreeNode node)
+{
+    if (node == null) return 0;
+
+    if (node.left == null)
+        return 1 + MinDepth(node.right);
+
+    if (node.right == null)
+        return 1 + MinDepth(node.left);
+
+    return 1 + Math.Min(
+        MinDepth(node.left),
+        MinDepth(node.right));
+}
+~~~
+
+Do not use 1 + Min(leftDepth, rightDepth) without handling a missing child; null depth zero would incorrectly make a one-child path appear shortest.
+
+## 13. BFS applications
+
+- Shortest number of edges in an unweighted tree.
+- Nodes at distance K after parent links are added.
+- Minimum depth.
+- Level order, zigzag, left/right view.
+- Maximum width using positional indices.
+- Bottom-left or last node at a level.
+
+## 14. Common C# queue methods
+
+~~~csharp
+var queue = new Queue<TreeNode>();
+queue.Enqueue(root);
+TreeNode current = queue.Dequeue();
+TreeNode first = queue.Peek();
+int count = queue.Count;
+~~~
+
+Check that the queue is non-empty before calling Dequeue or Peek.

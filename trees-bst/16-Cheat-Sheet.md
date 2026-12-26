@@ -59,3 +59,43 @@ Return -1 if either child is unbalanced or height difference > 1.
 - Maximum path sum can be negative.
 - Freeze BFS level size.
 - Use long bounds to validate int-valued BST nodes.
+
+## Advanced path patterns
+
+- Root-to-leaf number: next = current * 10 + node.val.
+- Path Sum III: prefix frequency map; add before children, remove after.
+- Maximum Path Sum: global candidate uses left + node + right; return one side only.
+- Ancestor difference: carry path minimum and maximum.
+- Distance K: parent map + BFS + visited.
+- Minimum depth: first leaf in BFS; do not treat a missing child as a leaf.
+
+## Tree DP patterns
+
+- House Robber III: return (take, skip).
+- Binary Tree Cameras: return states (needs camera, has camera, covered).
+- Longest ZigZag: return (start-left, start-right).
+- Diameter: return height and update global best.
+
+## BST extensions
+
+- Minimum: leftmost node.
+- Maximum: rightmost node.
+- Successor: minimum in right subtree when it exists.
+- Predecessor: maximum in left subtree when it exists.
+- Greater Tree: reverse inorder.
+- Trim: discard the impossible side using BST ordering.
+- Balance: inorder sorted values + choose middle recursively.
+
+## Construction and structure
+
+- Preorder + inorder: root first; build left then right.
+- Inorder + postorder: root last; when reading backwards, build right then left.
+- Serialization: include null markers.
+- Duplicate subtrees: key = (value, leftId, rightId).
+
+## Complexity reminder
+
+- DFS O(n) time, O(h) stack.
+- BFS O(n) time, O(w) queue.
+- BST operation O(h), not automatically O(log n).
+- Skewed tree can have h = n.

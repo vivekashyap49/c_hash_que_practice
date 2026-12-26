@@ -91,3 +91,111 @@ Use a dictionary from node value to its inorder index, plus recursive left/right
 - Use long for sums/bounds when necessary.
 - Do not assume unique values unless the statement says so.
 - Do not use BST pruning on a general binary tree.
+
+## 9. Parent map + BFS from target
+
+~~~csharp
+var parent = new Dictionary<TreeNode, TreeNode>();
+
+void BuildParent(TreeNode node, TreeNode par)
+{
+    if (node == null) return;
+    if (par != null) parent[node] = par;
+
+    BuildParent(node.left, node);
+    BuildParent(node.right, node);
+}
+
+var queue = new Queue<TreeNode>();
+var visited = new HashSet<TreeNode>();
+queue.Enqueue(target);
+visited.Add(target);
+
+// For each node, consider left, right and parent.
+// Add a neighbor only if visited.Add(neighbor) returns true.
+~~~
+
+## 10. Prefix-sum path counting
+
+~~~csharp
+var frequency = new Dictionary<long, int> { [0] = 1 };
+
+int Dfs(TreeNode node, long prefix)
+{
+    if (node == null) return 0;
+
+    prefix += node.val;
+    int count = frequency.TryGetValue(prefix - target, out int found)
+        ? found : 0;
+
+    frequency.TryGetValue(prefix, out int oldCount);
+    frequency[prefix] = oldCount + 1;
+
+    count += Dfs(node.left, prefix);
+    count += Dfs(node.right, prefix);
+
+    frequency[prefix]--;
+    if (frequency[prefix] == 0) frequency.Remove(prefix);
+
+    return count;
+}
+~~~
+
+## 11. Two-state tree DP
+
+~~~csharp
+(int take, int skip) Dfs(TreeNode node)
+{
+    if (node == null) return (0, 0);
+
+    var left = Dfs(node.left);
+    var right = Dfs(node.right);
+
+    int take = node.val + left.skip + right.skip;
+    int skip = Math.Max(left.take, left.skip) +
+               Math.Max(right.take, right.skip);
+
+    return (take, skip);
+}
+~~~
+
+## 12. Reverse inorder
+
+~~~csharp
+void ReverseInorder(TreeNode node)
+{
+    if (node == null) return;
+
+    ReverseInorder(node.right);
+    // Process current node.
+    ReverseInorder(node.left);
+}
+~~~
+
+## 13. Build balanced tree from sorted values
+
+~~~csharp
+TreeNode Build(int[] values, int left, int right)
+{
+    if (left > right) return null;
+
+    int mid = left + (right - left) / 2;
+    var node = new TreeNode(values[mid]);
+
+    node.left = Build(values, left, mid - 1);
+    node.right = Build(values, mid + 1, right);
+
+    return node;
+}
+~~~
+
+## 14. Tree coding checklist
+
+- Confirm TreeNode vs special Node type.
+- Handle null root.
+- Clarify height in nodes or edges.
+- Freeze BFS level size.
+- Distinguish returned subtree value from global answer.
+- Restore path or prefix state after recursion.
+- Use global BST bounds.
+- Check overflow and worst-case height.

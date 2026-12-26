@@ -107,3 +107,34 @@ Use this tree:
 - [ ] int overflow considered for sums.
 - [ ] Complexity states O(n), O(h) or O(w) appropriately.
 - [ ] Target C# version supports the APIs and syntax.
+
+## Advanced P3 edge cases
+
+- Minimum Depth: root has only a left child; do not treat the missing right child as a leaf.
+- Bottom Left Value: last level contains only a right child; BFS left-to-right still identifies the first node on that level.
+- Sum Root to Leaf Numbers: a path contains zero digits; preserve leading zero positions in the path calculation.
+- Binary Tree Cameras: empty tree and a single-node tree.
+- House Robber III: root is better to skip; two adjacent high-value nodes must not both be selected.
+- Distance K: k = 0, target is root, target is a leaf, or k exceeds every reachable distance.
+- Path Sum III: negative values, target zero, repeated prefix sums and sibling-subtree prefix restoration.
+- Maximum Width: sparse levels with large gaps; width is positional span, not just node count.
+- Longest ZigZag: single node, only-left chain, only-right chain and alternating chain.
+- Maximum Ancestor Difference: root is the minimum or maximum; all values equal.
+- Binary Tree Pruning: entire tree contains no 1; only one subtree contains a 1.
+- Duplicate Subtrees: the same structure occurs three or more times; return one representative for that duplicate structure.
+- Greater Tree: right subtree is processed before current node; do not accidentally use ordinary inorder.
+- Trim BST: all nodes are below low, all are above high, or the root itself is removed.
+- Balance BST: empty tree, one node and a highly skewed input BST.
+
+## Additional dry-run examples
+
+| Problem | Input / condition | Expected |
+|---|---|---|
+| Minimum Depth | root 1 with only left child 2 | 2 nodes |
+| Cameras | one node | 1 camera |
+| House Robber III | root 3; left child 2 has right child 3; right child 3 has right child 1 | 7 |
+| Path Sum III | root 1, left 1, target 1 | 2 paths |
+| Longest ZigZag | one node | 0 edges |
+| Prune Tree | root 0, left 0, right 0 | null |
+| Trim BST | all values below low | null |
+| Balance BST | empty input | null |

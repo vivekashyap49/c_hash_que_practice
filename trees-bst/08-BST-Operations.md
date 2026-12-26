@@ -89,3 +89,71 @@ Choose the middle element as root, then recursively build left and right halves.
 
 ## 6. Common BST warning
 Do not apply BST shortcuts to an arbitrary binary tree. Searching only one side is valid only when the BST invariant is guaranteed.
+
+
+## 7. BST insertion: iterative version
+
+~~~csharp
+public TreeNode InsertIterative(TreeNode root, int value)
+{
+    if (root == null)
+        return new TreeNode(value);
+
+    TreeNode current = root;
+
+    while (true)
+    {
+        if (value < current.val)
+        {
+            if (current.left == null)
+            {
+                current.left = new TreeNode(value);
+                break;
+            }
+            current = current.left;
+        }
+        else if (value > current.val)
+        {
+            if (current.right == null)
+            {
+                current.right = new TreeNode(value);
+                break;
+            }
+            current = current.right;
+        }
+        else
+        {
+            break; // Unique-key policy: ignore duplicate.
+        }
+    }
+
+    return root;
+}
+~~~
+
+## 8. Find inorder successor and predecessor
+
+For a node with a right subtree, its inorder successor is the minimum node in that right subtree. For a node with a left subtree, its inorder predecessor is the maximum node in that left subtree.
+
+If the required subtree does not exist, the successor/predecessor may need to be found by tracking the last ancestor where the search direction changed.
+
+## 9. Delete: understand the two-child case
+
+Suppose the node to delete has two children:
+1. Find the minimum node in its right subtree (inorder successor).
+2. Copy the successor's value into the current node.
+3. Delete the successor from the right subtree.
+
+Why is this safe? The successor is the smallest value greater than the current node, so it preserves the BST ordering. The successor has no left child, making its deletion simpler.
+
+You may use the inorder predecessor (maximum in the left subtree) instead.
+
+## 10. Kth smallest: iterative inorder
+
+An inorder traversal visits keys in sorted order. A stack lets you stop immediately after visiting k nodes, without traversing the rest of the tree.
+
+Time is O(h + k) for the usual early-stopping traversal; worst-case O(n). Auxiliary stack is O(h).
+
+## 11. Complexity depends on height
+
+A plain BST is not guaranteed to remain balanced. Inserting already sorted values can create a chain. Search, insert and delete are O(h), not automatically O(log n). AVL and Red-Black trees maintain balancing guarantees; a standard unbalanced BST does not.
