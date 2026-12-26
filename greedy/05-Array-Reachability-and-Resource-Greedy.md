@@ -67,11 +67,12 @@ If total gas is less than total cost, no complete circuit exists. Otherwise, sca
 ~~~csharp
 public int CanCompleteCircuit(int[] gas, int[] cost)
 {
-    int total = 0, tank = 0, start = 0;
+    long total = 0, tank = 0;
+    int start = 0;
 
     for (int i = 0; i < gas.Length; i++)
     {
-        int diff = gas[i] - cost[i];
+        long diff = (long)gas[i] - cost[i];
         total += diff;
         tank += diff;
 
@@ -86,7 +87,7 @@ public int CanCompleteCircuit(int[] gas, int[] cost)
 }
 ~~~
 
-Time O(n), extra space O(1). The arrays are assumed to have equal non-zero length.
+Time O(n), extra space O(1). Uses long for accumulated balances. The arrays are assumed to have equal non-zero length.
 
 ## 4. Stock II — collect every positive rise
 If unlimited transactions are allowed and there is no fee/cooldown, sum every positive day-to-day price increase.

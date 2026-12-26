@@ -37,7 +37,7 @@ A pattern-oriented list for placement preparation and interviews. Priority is a 
 | 24 | [Maximum Score From Removing Substrings #1717](https://leetcode.com/problems/maximum-score-from-removing-substrings/) | Higher-value removal first |
 | 25 | [Merge Intervals #56](https://leetcode.com/problems/merge-intervals/) | Sort + sweep |
 
-## P2 — Heap and advanced greedy (26–45)
+## P2 — Heap and advanced patterns (26–45; #40 is a DP contrast)
 
 | # | Problem | Pattern |
 |---:|---|---|
@@ -66,7 +66,7 @@ A pattern-oriented list for placement preparation and interviews. Priority is a 
 - Week 1: 1–10. Learn sorting, resource allocation and reachability.
 - Week 2: 11–20. Learn intervals, two pointers and frequency greedy.
 - Week 3: 21–35. Learn ordered maps and heap-based choices.
-- Stretch: 37–45. Learn advanced greedy, heaps and monotonic structures.
+- Stretch: 36–45. Learn advanced greedy, heaps and monotonic structures; treat #40 as a DP + binary-search contrast, not a greedy problem.
 
 ## Important distinction
 Question 40 is primarily a dynamic-programming problem; it is included to teach when a tempting greedy scheduling rule is insufficient. Greedy is a technique, not a label to force onto every problem.

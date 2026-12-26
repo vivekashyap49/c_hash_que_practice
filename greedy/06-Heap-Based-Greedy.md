@@ -25,28 +25,29 @@ Repeatedly combine the two shortest sticks. The new combined stick participates 
 ~~~csharp
 public int ConnectSticks(int[] sticks)
 {
-    var pq = new PriorityQueue<int, int>();
+    var pq = new PriorityQueue<long, long>();
 
     foreach (int stick in sticks)
         pq.Enqueue(stick, stick);
 
-    int total = 0;
+    long total = 0;
 
     while (pq.Count > 1)
     {
-        int a = pq.Dequeue();
-        int b = pq.Dequeue();
-        int sum = a + b;
+        long a = pq.Dequeue();
+        long b = pq.Dequeue();
+        long combined = a + b;
 
-        total += sum;
-        pq.Enqueue(sum, sum);
+        total += combined;
+        pq.Enqueue(combined, combined);
     }
 
-    return total;
+    // LeetCode #1167 guarantees the final answer fits in int.
+    return (int)total;
 }
 ~~~
 
-Use long if the constraints allow the sum to exceed int. This is the same repeated-minimum structure used in Huffman coding.
+Use long for intermediate sums; the standard LeetCode #1167 constraints guarantee that the final int result fits. This is the same repeated-minimum structure used in Huffman coding.
 
 ## 3. Course Schedule III
 Sort by deadline, push selected durations into a max-heap, and remove the longest duration whenever total time exceeds the current deadline.

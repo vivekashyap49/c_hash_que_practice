@@ -14,7 +14,7 @@ A structured Greedy module for C# placement preparation, PRA/HackerRank-style co
 8. [P0 solutions — questions 1–10](08-P0-Greedy-Solutions.md)
 9. [P1 solutions — questions 11–25](09-P1-Greedy-Solutions.md)
 10. [P2 heap solutions — questions 26–35](10-P2-Heap-Greedy-Solutions.md)
-11. [Advanced greedy solutions](11-Advanced-Greedy-Solutions.md)
+11. [Advanced greedy + DP contrast solutions (questions 36–45)](11-Advanced-Greedy-Solutions.md)
 12. [When greedy fails: DP contrast](12-When-Greedy-Fails-DP-Contrast.md)
 13. [PRA / IPA-style practice exercises](13-PRA-IPA-Greedy-Exercises.md)
 14. [Mock tests](14-Greedy-Mock-Tests.md)
@@ -35,7 +35,7 @@ Study interval scheduling, partitioning, two passes and frequency allocation. Co
 Learn min-heap/max-heap, deadlines, cooldowns and changing candidate sets. Complete P2 questions 26–35.
 
 ### Phase 4 — Advanced patterns
-Study refueling, interval coverage, patching, monotonic stacks and greedy-vs-DP distinctions.
+Study questions 36–45: refueling, interval coverage, patching, monotonic stacks and greedy-vs-DP distinctions. Question 40 is intentionally solved with DP + binary search.
 
 ## Core C# patterns
 

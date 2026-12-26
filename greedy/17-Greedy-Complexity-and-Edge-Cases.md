@@ -14,6 +14,7 @@
 | Monotonic stack | O(n) amortized | O(n) |
 | Last occurrence partition | O(n + A) | O(A) |
 | Coverage / patching | O(n + patches) | O(1) |
+| Weighted event selection (#1751): sort + binary search + DP | O(n log n + kn) | O(kn + n) |
 
 ## 2. Correctness invariants
 
@@ -87,3 +88,13 @@
 - Walk through one small example.
 - State time and space complexity.
 - Mention the edge cases that affect the implementation.
+
+
+## 7. DP contrast edge cases — Maximum Events II
+
+- Event intervals are inclusive: the next event must start strictly after the current event ends.
+- No events or k = 0 returns 0.
+- k greater than the number of events can be capped at n.
+- Multiple events may share a start or end date.
+- The next-index binary search must begin after the current sorted index.
+- The DP must compare taking and skipping each event; selecting earliest finish alone is not sufficient.

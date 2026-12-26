@@ -1,6 +1,6 @@
 # 11 — Advanced Greedy Solutions in C#
 
-These problems combine heap selection, interval reach, coverage invariants and monotonic stacks.
+These problems combine heap selection, interval reach, coverage invariants and monotonic stacks. Methods are intended for LeetCode-style Solution classes; add using System; and using System.Collections.Generic; as needed.
 
 ## 36. Maximum Length of Pair Chain — #646
 **Pattern:** sort pairs by their second value and greedily choose the pair that finishes earliest. The next pair must start strictly after the previous pair ends.
@@ -125,6 +125,80 @@ public long MaxScore(int[] nums1, int[] nums2, int k)
 }
 ~~~
 Time O(n log n), extra space O(n).
+
+## 40. Maximum Number of Events That Can Be Attended II — #1751 (DP + Binary Search)
+
+**Important:** this is deliberately included in the greedy roadmap as a contrast problem. A greedy earliest-finish choice is not enough because every event has a value and at most k events may be selected.
+
+**Pattern:** sort events by start day. Precompute the first event whose start is strictly greater than the current event's end. Then use DP.
+
+~~~csharp
+public int MaxValue(int[][] events, int k)
+{
+    Array.Sort(events, (a, b) => a[0].CompareTo(b[0]));
+
+    int n = events.Length;
+    if (n == 0 || k == 0)
+        return 0;
+
+    k = Math.Min(k, n);
+
+    // Find the first non-overlapping event after each event.
+    // Event intervals are inclusive, so nextStart must be > currentEnd.
+    int[] nextIndex = new int[n];
+
+    for (int i = 0; i < n; i++)
+    {
+        int low = i + 1;
+        int high = n;
+
+        while (low < high)
+        {
+            int mid = low + (high - low) / 2;
+
+            if (events[mid][0] > events[i][1])
+                high = mid;
+            else
+                low = mid + 1;
+        }
+
+        nextIndex[i] = low;
+    }
+
+    // dp[count, i] = best value using at most count events
+    // from sorted index i onward.
+    int[,] dp = new int[k + 1, n + 1];
+
+    for (int count = 1; count <= k; count++)
+    {
+        for (int i = n - 1; i >= 0; i--)
+        {
+            int skip = dp[count, i + 1];
+            int take = events[i][2] +
+                       dp[count - 1, nextIndex[i]];
+
+            dp[count, i] = Math.Max(skip, take);
+        }
+    }
+
+    return dp[k, 0];
+}
+~~~
+
+**DP recurrence:**
+
+\[
+dp[c][i] = \max\left(dp[c][i+1],\ value_i + dp[c-1][next(i)]\right)
+\]
+
+- skip: do not attend event i.
+- take: attend event i, then continue from the first non-overlapping event.
+- Base case: dp[0, i] = 0 and dp[count, n] = 0.
+
+**Complexity:** O(n log n + kn) time and O(kn + n) space. Sorting is O(n log n), next-event positions are found by binary search, and each DP state takes O(1).
+
+**Example:** events = [[1,2,4],[3,4,3],[2,3,10]], k = 2 returns 10. Events with inclusive intervals that meet at day 2 or 3 overlap, so the value-10 event is the best single choice.
+
 
 ## 41. Minimum Number of Taps to Open to Water a Garden — #1326
 **Pattern:** convert each tap into an interval. Greedily extend the farthest reachable point, just like Jump Game II.

@@ -17,7 +17,7 @@ Choosing the earliest finishing interval maximizes the number of compatible inte
 Sort by deadline and use a max-heap of durations. The heap is essential because an earlier selected long course may need to be replaced by a shorter later course.
 
 ## 5. Maximum Number of Events II — #1751
-This asks for at most k non-overlapping events with maximum total value. A pure earliest-end greedy rule ignores event values and the limited event count. Use sorting + binary search + DP.
+This asks for at most k non-overlapping events with maximum total value. A pure earliest-end greedy rule ignores event values and the limited event count. Use sorting + binary search + DP. The complete C# implementation, recurrence, inclusive-endpoint handling and complexity are in [Question 40 in the advanced solutions](11-Advanced-Greedy-Solutions.md).
 
 ## 6. Fractional vs 0/1 Knapsack
 - Fractional knapsack: items can be divided, so value/weight ratio sorting is optimal.

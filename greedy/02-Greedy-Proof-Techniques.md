@@ -40,7 +40,7 @@ Before trusting a rule, try to break it.
 
 **Wrong rule:** for interval scheduling, choose the interval with the shortest duration.
 
-Example: [1, 10], [2, 3], [4, 5], [6, 7]. The shortest-first choice can be useful here, but in general duration alone does not ensure the maximum compatible count. Earliest finish is the proven rule.
+Counterexample (touching endpoints are compatible): [0, 4], [3, 5], [4, 8]. Shortest-duration-first selects [3, 5], which overlaps both other intervals, so it keeps only one. The optimal schedule selects [0, 4] and [4, 8], keeping two. Sorting by earliest finish selects the optimal pair.
 
 **Wrong rule:** for Jump Game II, always jump to the farthest immediate index. A locally farthest jump can land in a region with poor future reach. The correct linear algorithm evaluates the best reach among the current jump range.
 
