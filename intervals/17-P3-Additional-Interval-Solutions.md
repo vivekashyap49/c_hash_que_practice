@@ -9,7 +9,7 @@ These are independent LeetCode-style C# solutions. Add the namespaces required b
 ~~~csharp
 public IList<IList<int>> RemoveInterval(
     IList<IList<int>> intervals,
-    IList<int> toBeRemoved)
+    int[] toBeRemoved)
 {
     int removeStart = toBeRemoved[0];
     int removeEnd = toBeRemoved[1];
