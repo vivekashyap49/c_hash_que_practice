@@ -129,7 +129,7 @@
 |---|---|---|
 | Beautiful Subsets | nums=[2,4,6], k=2 | 4 |
 | Construct Distanced Sequence | n=3 | [3,1,2,3,2] |
-| Maximum Compatibility | students=[[1,1,0],[1,0,1]], mentors=[[1,0,1],[1,1,0]] | 4 |
+| Maximum Compatibility | students=[[1,1,0],[1,0,1]], mentors=[[1,0,1],[1,1,0]] | 6 |
 | Transfer Requests | n=3, requests=[[0,0],[1,2],[2,1]] | 3 |
 | Binary Watch | turnedOn=1 | 0:01, 0:02, 0:04, 0:08, 0:16, 0:32, 1:00, 2:00, 4:00, 8:00 |
 | Lexicographical Numbers | n=13 | [1,10,11,12,13,2,3,4,5,6,7,8,9] |
