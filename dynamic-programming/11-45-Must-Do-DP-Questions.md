@@ -1,6 +1,6 @@
-# 11 — 45 Must-Do Dynamic Programming Questions
+# 11 — 60 Must-Do Dynamic Programming Questions
 
-Curated for C# placement preparation and technical interviews. Priority levels are study order, not a claim that a specific company will ask these exact questions.
+Curated for C# placement preparation and technical interviews. Questions 46–60 are additional P3/stretch practice, not prerequisites for mastering the core patterns. Priority levels are study order, not a claim that a specific company will ask these exact questions.
 
 ## P0 — DP foundations (1–12)
 
@@ -70,3 +70,34 @@ Curated for C# placement preparation and technical interviews. Priority levels a
 
 ## Important contrast
 Maximum Length of Pair Chain can be solved greedily by sorting on pair end. It is included to reinforce algorithm selection: not every sequence optimization requires DP.
+
+
+## P3 — Additional important DP practice (46–60)
+
+| # | Problem | Pattern |
+|---:|---|---|
+| 46 | [Perfect Squares #279](https://leetcode.com/problems/perfect-squares/) | Unbounded minimum-count DP |
+| 47 | [Integer Break #343](https://leetcode.com/problems/integer-break/) | Integer partition / product DP |
+| 48 | [Maximum Product Subarray #152](https://leetcode.com/problems/maximum-product-subarray/) | Track maximum and minimum ending products |
+| 49 | [Minimum Falling Path Sum #931](https://leetcode.com/problems/minimum-falling-path-sum/) | Rolling-row grid DP |
+| 50 | [Dungeon Game #174](https://leetcode.com/problems/dungeon-game/) | Reverse grid / resource DP |
+| 51 | [Frog Jump #403](https://leetcode.com/problems/frog-jump/) | Position + previous jump state |
+| 52 | [Arithmetic Slices #413](https://leetcode.com/problems/arithmetic-slices/) | Counting subarrays ending at i |
+| 53 | [Longest Arithmetic Subsequence #1027](https://leetcode.com/problems/longest-arithmetic-subsequence/) | Difference-indexed sequence DP |
+| 54 | [Russian Doll Envelopes #354](https://leetcode.com/problems/russian-doll-envelopes/) | Sorting + LIS |
+| 55 | [Paint House #256](https://leetcode.com/problems/paint-house/) | Small finite-state DP |
+| 56 | [Number of Dice Rolls With Target Sum #1155](https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/) | Counting DP + modulo |
+| 57 | [Count Square Submatrices with All Ones #1277](https://leetcode.com/problems/count-square-submatrices-with-all-ones/) | Grid counting DP |
+| 58 | [Super Egg Drop #887](https://leetcode.com/problems/super-egg-drop/) | Moves-based resource DP |
+| 59 | [Minimum Cost Tree From Leaf Values #1130](https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/) | Interval partition DP |
+| 60 | [Maximum Score from Performing Multiplication Operations #1770](https://leetcode.com/problems/maximum-score-from-performing-multiplication-operations/) | Two-ended choice DP |
+
+**P3 solutions:** see [20-P3-Additional-DP-Solutions.md](20-P3-Additional-DP-Solutions.md).
+
+## Updated recommended order
+
+- Week 1: 1–12. Master 1D, take/skip and grid foundations.
+- Week 2: 13–24. Master knapsack, counting, sequence and prefix DP.
+- Week 3: 25–34. Master string DP and stock state machines.
+- Week 4: 35–45. Learn interval, multidimensional, game and bitmask DP.
+- Stretch: 46–60. Practise additional grid, resource, sequence, interval and state-space patterns.

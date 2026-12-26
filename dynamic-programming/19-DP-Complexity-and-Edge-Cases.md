@@ -82,3 +82,35 @@
 - Order: why are dependencies ready?
 - Complexity: number of states × transitions per state.
 - Optimization: which previous states are actually required?
+
+
+## 6. P3 complexity reference
+
+| Problem / pattern | Time | Auxiliary space |
+|---|---:|---:|
+| Perfect Squares | O(n√n) | O(n) |
+| Integer Break | O(n²) | O(n) |
+| Maximum Product Subarray | O(n) | O(1) |
+| Minimum Falling Path Sum | O(n²) | O(n) |
+| Dungeon Game | O(RC) | O(RC) |
+| Frog Jump | O(n²) expected | O(n²) |
+| Arithmetic Slices | O(n) | O(1) |
+| Longest Arithmetic Subsequence | O(n²) expected | O(n²) |
+| Russian Doll Envelopes | O(n log n) | O(n) |
+| Paint House (3 colors) | O(n) | O(1) |
+| Dice Roll Target | O(n × target × k) | O(target) |
+| Count Square Submatrices | O(RC) | O(RC) |
+| Super Egg Drop | O(k × moves) | O(k) |
+| Minimum Cost Tree (interval DP) | O(n³) | O(n²) |
+| Maximum Score from Multiplication | O(m²) | O(m²) |
+
+## 7. P3-specific edge cases
+
+- Frog Jump: one stone, second stone not at position 1, and multiple possible jump lengths at one stone.
+- Russian Doll Envelopes: equal widths and equal heights.
+- Dungeon Game: all-positive, all-negative and one-cell grids.
+- Super Egg Drop: one egg, one floor, zero floors and many eggs.
+- Dice Roll Target: target below n or above n × k.
+- Maximum Product Subarray: zeroes, one negative and two negatives.
+- Arithmetic Slices: repeated equal differences and a break in the run.
+- Interval DP: one item, two items and every possible split.

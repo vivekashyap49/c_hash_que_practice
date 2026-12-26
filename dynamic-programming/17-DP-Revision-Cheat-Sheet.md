@@ -90,3 +90,19 @@ Count subsets with sum `(total + target) / 2` after range and parity checks.
 
 ## Final warning
 Never memorize only the recurrence. Memorize what the state means and why the loop direction preserves the intended choices.
+
+
+## Additional P3 pattern reminders
+
+| Problem | Key idea |
+|---|---|
+| Perfect Squares | Unbounded minimum-count transition |
+| Maximum Product Subarray | Track max and min ending products |
+| Frog Jump | Position plus previous jump |
+| Russian Doll Envelopes | Width ascending, equal-width height descending, then LIS |
+| Dungeon Game | Reverse DP; health must remain at least 1 |
+| Super Egg Drop | dp[e] = floors testable after current moves |
+| Arithmetic Slices | Add the number of valid slices ending here |
+| Dice Rolls | New row per die; apply modulo |
+| Count Square Submatrices | Cell value is largest square ending there |
+| Minimum Cost Tree | Try every split of an interval |

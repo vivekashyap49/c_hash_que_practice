@@ -141,3 +141,96 @@ Attempt each question before checking the answer key.
 - Stock problems require clearly defined holding states.
 - Interval DP often fills by increasing interval length.
 - Bitmask DP is for small n.
+
+
+## Mock Test 4 — Advanced pattern recognition
+
+**1. Why does Maximum Product Subarray track both maximum and minimum products ending at an index?**
+- A. The array is sorted
+- B. A negative value can turn the minimum product into the maximum
+- C. To count duplicates
+- D. To avoid using a loop
+
+**2. In Frog Jump, what information belongs in the state?**
+- A. Stone position only
+- B. Previous jump length only
+- C. Stone position and previous jump length
+- D. Total number of stones only
+
+**3. Why are equal-width envelopes sorted by descending height in Russian Doll Envelopes?**
+- A. To make sorting stable
+- B. To prevent equal-width envelopes from both entering a strictly increasing height subsequence
+- C. To sort by area
+- D. To remove duplicates
+
+**4. Dungeon Game is usually computed from:**
+- A. Top-left to bottom-right
+- B. Bottom-right toward top-left
+- C. Left to right only
+- D. A BFS queue
+
+**5. What does dp[e] represent in the moves-based Super Egg Drop solution after a fixed number of moves?**
+- A. Minimum eggs required
+- B. Maximum floors testable with e eggs
+- C. The floor where the egg breaks
+- D. Total eggs already broken
+
+**6. In Longest Arithmetic Subsequence, what is a natural key for each ending-index DP map?**
+- A. Sum
+- B. Difference between adjacent selected values
+- C. Product
+- D. Array index parity
+
+**7. In dice-roll counting DP, why is modulo applied during each addition?**
+- A. To sort outcomes
+- B. To keep intermediate values bounded
+- C. To change combinations into permutations
+- D. To remove zero sums
+
+**8. In Minimum Cost Tree From Leaf Values interval DP, what does a split represent?**
+- A. The last balloon to burst
+- B. The boundary between the left and right subtrees
+- C. A graph edge
+- D. A stock transaction
+
+**9. In Paint House with three colors, why compute all next color costs before overwriting old costs?**
+- A. To preserve the previous-house states
+- B. To sort the colors
+- C. To avoid recursion
+- D. To count all colorings twice
+
+**10. In Maximum Score from Performing Multiplication Operations, why can the right index be derived from operation count and left choices?**
+- A. Every step removes exactly one number from either end
+- B. The array is sorted
+- C. Multipliers are positive
+- D. The right side is always fixed
+
+### Mock Test 4 answer key
+1. B
+2. C
+3. B
+4. B
+5. B
+6. B
+7. B
+8. B
+9. A
+10. A
+
+## Coding mini-mock — attempt before opening solutions
+
+### Task A — Perfect Squares
+Input: n = 12  
+Expected output: 3  
+Reason: 12 = 4 + 4 + 4.  
+Reference: Question 46 in [P3 solutions](20-P3-Additional-DP-Solutions.md).
+
+### Task B — Minimum Falling Path Sum
+Input: matrix = [[2,1,3],[6,5,4],[7,8,9]]  
+Expected output: 13  
+Reference: Question 49 in [P3 solutions](20-P3-Additional-DP-Solutions.md).
+
+### Task C — Frog Jump
+Input: stones = [0,1,3,5,6,8,12,17]  
+Expected output: true  
+Reference: Question 51 in [P3 solutions](20-P3-Additional-DP-Solutions.md).

@@ -60,3 +60,30 @@ These are original assessment-style practice prompts, not verified questions fro
 - P1: 25–35 minutes per problem.
 - P2: 35–50 minutes per problem.
 - If stuck for 10 minutes, derive a small recursive solution first and then memoize it.
+
+
+## P3 — Additional stretch practice
+
+25. **Perfect Squares:** minimum number of square numbers that sum to n.
+26. **Maximum Product Subarray:** return the maximum product of a non-empty contiguous subarray.
+27. **Minimum Falling Path Sum:** choose one cell per row, moving down-left, down or down-right.
+28. **Dungeon Game:** find the minimum initial health needed to reach the destination.
+29. **Frog Jump:** determine whether the last stone can be reached while tracking the previous jump.
+30. **Russian Doll Envelopes:** maximize the number of strictly nested envelopes.
+31. **Super Egg Drop:** minimize the worst-case number of moves.
+32. **Dice Roll Target:** count outcomes for n dice that sum to target, modulo 1,000,000,007.
+33. **Count Square Submatrices:** count all square submatrices containing only ones.
+34. **Maximum Score from Multiplication:** choose from either end for each multiplier.
+
+Solutions for exercises 25–34 are in [20-P3-Additional-DP-Solutions.md](20-P3-Additional-DP-Solutions.md).
+
+## PRA/HackerRank priority
+
+If preparation time is limited, prioritize P0 and P1:
+1. Climbing Stairs, House Robber and Maximum Subarray.
+2. Coin Change, subset sum and loop direction.
+3. Unique Paths and Minimum Path Sum.
+4. Decode Ways, LIS and LCS.
+5. Explain state, transition, base cases and complexity clearly.
+
+Treat P2/P3 as stretch practice. This is a preparation recommendation, not a claim about the exact contents of a future assessment.

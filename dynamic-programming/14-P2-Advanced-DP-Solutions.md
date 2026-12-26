@@ -1,5 +1,7 @@
 # 14 — P2 Advanced Dynamic Programming Solutions (Questions 31–45)
 
+LeetCode-style methods; add `using System;` and `using System.Collections.Generic;` as needed. Each method is a separate solution, not one class to paste together.
+
 These problems use state machines, interval DP, multidimensional states, game DP and bitmasks.
 
 ## 31. Stock with Cooldown — #309
@@ -555,3 +557,4 @@ Time O(2^n × n), space O(2^n). The problem constrains maxChoosableInteger to a 
 - Cherry Pickup II: both robot positions belong in the state.
 - Profitable Schemes: cap profit and iterate item capacity downward.
 - Can I Win: memoize the subset mask, not just the remaining target.
+- Longest Increasing Path: DFS memoization has recursion depth up to the number of cells; if the runtime stack is restrictive, use a topological-layer approach on the increasing-value DAG.

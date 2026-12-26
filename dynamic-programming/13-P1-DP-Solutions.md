@@ -1,5 +1,7 @@
 # 13 — P1 Dynamic Programming Solutions (Questions 13–30)
 
+LeetCode-style methods; add `using System;` and `using System.Collections.Generic;` as needed. Each method is a separate solution, not one class to paste together.
+
 ## 13. House Robber II — #213
 The first and last houses are adjacent. Solve two linear ranges: exclude the last house or exclude the first.
 ~~~csharp
