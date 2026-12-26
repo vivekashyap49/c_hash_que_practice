@@ -1,6 +1,6 @@
 # Dynamic Programming — C# DSA Mastery
 
-A structured DP module for C# placement preparation, PRA/HackerRank-style coding assessments and interviews. It now contains **60 curated questions with C# solution sections**, plus theory, templates, exercises and mock tests.
+A structured DP module for C# placement preparation, PRA/HackerRank-style coding assessments and interviews. It now contains **70 curated questions with C# solution sections**, plus theory, templates, exercises and mock tests.
 
 ## Start here
 
@@ -18,11 +18,12 @@ A structured DP module for C# placement preparation, PRA/HackerRank-style coding
 
 ## Question roadmap and solutions
 
-12. [60 must-do DP questions](11-45-Must-Do-DP-Questions.md)
+12. [70 must-do DP questions](11-70-Must-Do-DP-Questions.md)
 13. [P0 solutions — questions 1–12](12-P0-DP-Solutions.md)
 14. [P1 solutions — questions 13–30](13-P1-DP-Solutions.md)
 15. [P2 solutions — questions 31–45](14-P2-Advanced-DP-Solutions.md)
 16. [P3 additional solutions — questions 46–60](20-P3-Additional-DP-Solutions.md)
+17. [P4 additional solutions — questions 61–70](21-P4-Additional-DP-Solutions.md)
 
 ## Assessment and revision
 
@@ -38,6 +39,7 @@ A structured DP module for C# placement preparation, PRA/HackerRank-style coding
 - **Phase 2:** P1 — knapsack, counting, strings and subsequences.
 - **Phase 3:** P2 — stock, interval, multidimensional, tree and bitmask DP.
 - **Phase 4:** P3 — additional state, resource, grid, sequence and partition patterns.
+- **Phase 5:** P4 — tree DP, interval partitioning, job scheduling, bitmask and string-cost DP.
 
 ## C# notes
 

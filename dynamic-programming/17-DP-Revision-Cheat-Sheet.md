@@ -106,3 +106,19 @@ Never memorize only the recurrence. Memorize what the state means and why the lo
 | Dice Rolls | New row per die; apply modulo |
 | Count Square Submatrices | Cell value is largest square ending there |
 | Minimum Cost Tree | Try every split of an interval |
+
+
+## P4 pattern reminders
+
+| Problem | State / key idea |
+|---|---|
+| House Robber III | Return [rob, skip] from each tree node |
+| Binary Tree Maximum Path Sum | Return one-side gain; update global with both sides |
+| Minimum Cost to Cut a Stick | Interval boundaries; choose the first cut |
+| Job Schedule Difficulty | dp[day][prefix]; choose the final day's block |
+| Number of Ways to Stay | Rolling position DP for each step |
+| Unique Paths III | Current cell + visited-cell bitmask |
+| Longest String Chain | Sort by length; delete one character |
+| Largest Divisible Subset | LIS-style length + parent reconstruction |
+| Minimum ASCII Delete Sum | Suffix DP; delete from either string |
+| Maximize Score After N Operations | Pairing DP over used-number masks |

@@ -1,6 +1,6 @@
 # 00 — Complete Dynamic Programming Study Guide (C#)
 
-A practical guide for learning DP from zero to advanced placement/interview level. Read this before attempting the 60-question roadmap.
+A practical guide for learning DP from zero to advanced placement/interview level. Read this before attempting the 70-question roadmap.
 
 ## 1. What is Dynamic Programming?
 
@@ -96,6 +96,15 @@ return dp[n];
 | State depends on a small selected subset | Bitmask DP |
 | Small choices, alternating players | Game DP / minimax |
 | Increasing moves on a matrix | DAG + DFS memoization or topological DP |
+| Binary-tree choices depend on child outcomes | Postorder tree DP |
+| A path may pass through a node and both children | Tree DP with a global path maximum |
+| Cut a stick / choose a first cut | Interval partition DP |
+| Split jobs into exactly d groups | Day × prefix partition DP |
+| Limited moves with stay/left/right choices | Bounded 1D rolling DP |
+| Visit every open grid cell exactly once | Grid DFS + visited bitmask |
+| Words form predecessor chains | Sort by length + sequence DP |
+| Delete characters to make two strings equal | 2D suffix DP |
+| Pair elements and maximize score by operation | Bitmask DP over used elements |
 
 ## 5. Loop direction — one of the most important DP skills
 
@@ -214,8 +223,13 @@ LIS, LCS, Word Break, Decode Ways, Edit Distance, palindrome DP.
 ### Phase 4 — State machines and advanced DP
 Stock DP, interval DP, multidimensional grid DP, tree DP, game DP and bitmask DP.
 
-### Phase 5 — Stretch problems
+### Phase 5 — P3 stretch problems
 Frog Jump, Egg Drop, Russian Doll Envelopes, Dungeon Game and other P3 questions.
+
+### Phase 6 — P4 advanced coverage
+House Robber III, Binary Tree Maximum Path Sum, Minimum Cost to Cut a Stick, Job Schedule Difficulty, Unique Paths III, Longest String Chain, Largest Divisible Subset, Minimum ASCII Delete Sum and pairing bitmask DP.
+
+Study the P4 solutions only after the state and recurrence patterns in P0–P2 are comfortable.
 
 ## 12. How to practise for PRA / HackerRank
 

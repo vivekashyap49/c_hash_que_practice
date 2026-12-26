@@ -87,3 +87,21 @@ If preparation time is limited, prioritize P0 and P1:
 5. Explain state, transition, base cases and complexity clearly.
 
 Treat P2/P3 as stretch practice. This is a preparation recommendation, not a claim about the exact contents of a future assessment.
+
+
+## P4 — Additional assessment practice (35–44)
+
+35. **House Robber III:** maximize the sum of selected tree nodes without selecting a node and its direct child.
+36. **Binary Tree Maximum Path Sum:** find the maximum-sum path; it may start and end at any nodes.
+37. **Minimum Cost to Cut a Stick:** choose cut order to minimize the sum of segment lengths paid.
+38. **Minimum Difficulty of a Job Schedule:** split jobs in their original order across exactly d non-empty days.
+39. **Number of Ways to Stay in the Same Place:** count sequences of stay/left/right moves that finish at index zero.
+40. **Unique Paths III:** visit every non-obstacle grid cell exactly once, from start to end.
+41. **Longest String Chain:** build the longest chain where each next word is formed by inserting one character.
+42. **Largest Divisible Subset:** return a largest subset where every pair is divisible in one direction.
+43. **Minimum ASCII Delete Sum:** delete characters from two strings to make them equal at minimum ASCII cost.
+44. **Maximize Score After N Operations:** pair all numbers and maximize operation-index times pair GCD.
+
+Complete C# implementations: [P4 additional solutions, questions 61–70](21-P4-Additional-DP-Solutions.md).
+
+P4 is advanced practice. For a short assessment window, master the P0/P1 patterns first; use these problems to deepen state design and partition/bitmask reasoning.

@@ -1,6 +1,6 @@
-# 11 — 60 Must-Do Dynamic Programming Questions
+# 11 — 70 Must-Do Dynamic Programming Questions
 
-Curated for C# placement preparation and technical interviews. Questions 46–60 are additional P3/stretch practice, not prerequisites for mastering the core patterns. Priority levels are study order, not a claim that a specific company will ask these exact questions.
+Curated for C# placement preparation and technical interviews. Questions 46–60 are P3 stretch practice; questions 61–70 add P4 tree, partition, bounded-state and bitmask patterns. These are not prerequisites for mastering the core patterns. Priority levels are study order, not a claim that a specific company will ask these exact questions.
 
 ## P0 — DP foundations (1–12)
 
@@ -94,10 +94,27 @@ Maximum Length of Pair Chain can be solved greedily by sorting on pair end. It i
 
 **P3 solutions:** see [20-P3-Additional-DP-Solutions.md](20-P3-Additional-DP-Solutions.md).
 
+## P4 — Tree, partition and state-space DP (61–70)
+
+| # | Problem | Pattern |
+|---:|---|---|
+| 61 | [House Robber III #337](https://leetcode.com/problems/house-robber-iii/) | Tree DP: rob / skip |
+| 62 | [Binary Tree Maximum Path Sum #124](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | Postorder tree DP |
+| 63 | [Minimum Cost to Cut a Stick #1547](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/) | Interval partition DP |
+| 64 | [Minimum Difficulty of a Job Schedule #1335](https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/) | Day / prefix partition DP |
+| 65 | [Number of Ways to Stay in the Same Place #1269](https://leetcode.com/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/) | Bounded 1D counting DP |
+| 66 | [Unique Paths III #980](https://leetcode.com/problems/unique-paths-iii/) | Grid + visited bitmask |
+| 67 | [Longest String Chain #1048](https://leetcode.com/problems/longest-string-chain/) | Sorting + sequence DP |
+| 68 | [Largest Divisible Subset #368](https://leetcode.com/problems/largest-divisible-subset/) | LIS-style DP + reconstruction |
+| 69 | [Minimum ASCII Delete Sum #712](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/) | 2D string DP |
+| 70 | [Maximize Score After N Operations #1799](https://leetcode.com/problems/maximize-score-after-n-operations/) | Pairing bitmask DP |
+
+**P4 solutions:** see [21-P4-Additional-DP-Solutions.md](21-P4-Additional-DP-Solutions.md).
+
 ## Updated recommended order
 
 - Week 1: 1–12. Master 1D, take/skip and grid foundations.
 - Week 2: 13–24. Master knapsack, counting, sequence and prefix DP.
 - Week 3: 25–34. Master string DP and stock state machines.
 - Week 4: 35–45. Learn interval, multidimensional, game and bitmask DP.
-- Stretch: 46–60. Practise additional grid, resource, sequence, interval and state-space patterns.
+- Stretch: 46–60. Practise additional grid, resource, sequence, interval and state-space patterns. P4: 61–70. Add tree DP, cut/schedule partitioning, grid bitmasks, string deletion cost and pairing DP.

@@ -234,3 +234,96 @@ Reference: Question 49 in [P3 solutions](20-P3-Additional-DP-Solutions.md).
 Input: stones = [0,1,3,5,6,8,12,17]  
 Expected output: true  
 Reference: Question 51 in [P3 solutions](20-P3-Additional-DP-Solutions.md).
+
+
+## Mock Test 5 — Tree, partition and bitmask DP
+
+**1. In House Robber III, what should a subtree return?**
+- A. Only the maximum value of one node
+- B. Two values: best if the node is robbed and best if it is skipped
+- C. The tree height only
+- D. A sorted list of node values
+
+**2. In Binary Tree Maximum Path Sum, what is returned from a node to its parent?**
+- A. A path using both children
+- B. The best one-sided gain through the node
+- C. The global maximum path
+- D. The sum of the whole subtree
+
+**3. In Minimum Cost to Cut a Stick, why is the cost of the current cut the full interval length?**
+- A. The cut is made while that entire segment still exists
+- B. Every cut costs one
+- C. The smaller intervals are ignored
+- D. The stick length is fixed to one
+
+**4. If the number of jobs is smaller than the number of required days, the answer is:**
+- A. 0
+- B. -1
+- C. The largest job difficulty
+- D. The sum of all jobs
+
+**5. In Number of Ways to Stay in the Same Place, which previous positions can reach position p in one move?**
+- A. Only p
+- B. p-1, p and p+1
+- C. Only p+1
+- D. Every position
+
+**6. What information must Unique Paths III memoize?**
+- A. Current cell only
+- B. Visited mask only
+- C. Current cell and visited mask
+- D. Number of rows only
+
+**7. How is a predecessor of a word found in Longest String Chain?**
+- A. Sort its letters
+- B. Delete one character and check the shorter word
+- C. Reverse the word
+- D. Remove the first and last characters together
+
+**8. In Largest Divisible Subset, after sorting, when can nums[i] extend a subset ending at nums[j]?**
+- A. nums[j] % nums[i] == 0
+- B. nums[i] % nums[j] == 0
+- C. nums[i] == nums[j] only
+- D. nums[i] + nums[j] is even
+
+**9. If two current characters are equal in Minimum ASCII Delete Sum, what is the transition?**
+- A. Delete both
+- B. Delete the larger character
+- C. Move diagonally without deletion cost
+- D. Add both ASCII values
+
+**10. In Maximize Score After N Operations, how is the current operation number derived?**
+- A. Number of set bits divided by two, plus one
+- B. Number of zero bits
+- C. Current recursion depth plus two
+- D. Number of unpaired values
+
+### Mock Test 5 — Answer key
+1. B
+2. B
+3. A
+4. B
+5. B
+6. C
+7. B
+8. B
+9. C
+10. A
+
+## P4 coding mini-mock
+
+### Task D — House Robber III
+Tree level order: [3,2,3,null,3,null,1]  
+Expected output: 7.
+
+### Task E — Minimum Cost to Cut a Stick
+n = 7, cuts = [1,3,4,5]  
+Expected output: 16.
+
+### Task F — Minimum Difficulty of a Job Schedule
+jobDifficulty = [6,5,4,3,2,1], d = 2  
+Expected output: 7.
+
+### Task G — Unique Paths III
+grid = [[1,0,0,0],[0,0,0,0],[0,0,2,-1]]  
+Expected output: 2.

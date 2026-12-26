@@ -114,3 +114,34 @@
 - Maximum Product Subarray: zeroes, one negative and two negatives.
 - Arithmetic Slices: repeated equal differences and a break in the run.
 - Interval DP: one item, two items and every possible split.
+
+
+## 8. P4 complexity reference
+
+| Problem / pattern | Time | Auxiliary space |
+|---|---:|---:|
+| House Robber III | O(n) | O(height) recursion |
+| Binary Tree Maximum Path Sum | O(n) | O(height) recursion |
+| Minimum Cost to Cut a Stick | O(m³) | O(m²) |
+| Minimum Difficulty of a Job Schedule | O(d × n²) | O(d × n) |
+| Number of Ways to Stay | O(steps × min(arrLen, steps)) | O(min(arrLen, steps)) |
+| Unique Paths III | O(K × 2^K) | O(K × 2^K) worst case |
+| Longest String Chain | O(N × L²) | O(N × L) |
+| Largest Divisible Subset | O(n²) | O(n) |
+| Minimum ASCII Delete Sum | O(mn) | O(mn) |
+| Maximize Score After N Operations | O(n² × 2^n) | O(2^n) |
+
+Here m is the number of cut positions, K is the number of non-obstacle grid cells, N is the number of words, L is maximum word length, and n is the input size.
+
+## 9. P4-specific edge cases
+
+- House Robber III: null root, one node, all-negative values, and a tree where grandchildren are better than children.
+- Binary Tree Maximum Path Sum: all-negative tree, one node, and a best path that does not include the root.
+- Minimum Cost to Cut a Stick: no cuts, one cut, unsorted cuts, and cuts near either boundary.
+- Job Schedule Difficulty: n < d, n = d, one day, and a final-day block of one job.
+- Number of Ways to Stay: arrLen = 1, steps = 0, and a very short array.
+- Unique Paths III: start next to end but other cells remain unvisited; isolated cells; one valid route.
+- Longest String Chain: words of equal length, repeated words if input permits, and no predecessor.
+- Largest Divisible Subset: one element, duplicates, and a chain where each value divides the next.
+- Minimum ASCII Delete Sum: one or both strings empty, identical strings, and no common characters.
+- Maximize Score After N Operations: small even input, repeated values, and checking that each number is paired exactly once.

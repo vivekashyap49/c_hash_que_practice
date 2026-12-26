@@ -71,3 +71,47 @@ Tree DP relies on acyclic parent-child structure. General graphs may contain cyc
 - Memory O(n × 2^n) grows quickly.
 - Recursion may revisit states unless memoized.
 - The current player's turn is often derivable from the number of set bits; avoid storing redundant state.
+
+
+## 8. Binary Tree Maximum Path Sum — #124
+
+This is another postorder tree DP, but its return value and global answer have different meanings.
+
+For each node:
+- Return to the parent: node value plus the larger non-negative gain from one child.
+- Update the global answer: node value plus non-negative gains from both children.
+
+The path returned to a parent cannot branch into two children. The global path can pass through the current node and include both sides.
+
+~~~csharp
+public int MaxPathSum(TreeNode root)
+{
+    if (root == null)
+        return 0;
+
+    int best = int.MinValue;
+
+    int Dfs(TreeNode node)
+    {
+        if (node == null)
+            return 0;
+
+        int left = Math.Max(0, Dfs(node.left));
+        int right = Math.Max(0, Dfs(node.right));
+
+        best = Math.Max(best, node.val + left + right);
+
+        return node.val + Math.Max(left, right);
+    }
+
+    Dfs(root);
+    return best;
+}
+~~~
+
+Time O(n), recursion stack O(height). Initializing best to int.MinValue is important when every node is negative.
+
+More worked examples:
+- [House Robber III and Binary Tree Maximum Path Sum](21-P4-Additional-DP-Solutions.md), questions 61–62.
+- [Unique Paths III](21-P4-Additional-DP-Solutions.md), question 66: a grid state is (current cell, visited mask).
+- [Maximize Score After N Operations](21-P4-Additional-DP-Solutions.md), question 70: a mask records which numbers have already been paired.

@@ -28,3 +28,28 @@ A state [l,r] depends on shorter intervals inside it. Fill by increasing length 
 
 ## 7. Complexity
 A typical interval DP has O(n²) states and O(n) possible split points, giving O(n³) time and O(n²) space. Optimize only when constraints demand it.
+
+
+## 8. Minimum Cost to Cut a Stick — #1547
+
+Sort the cut positions and add the two boundaries 0 and n. Define **dp[i][j]** as the minimum cost to perform all required cuts strictly between boundary positions i and j.
+
+If k is the first cut made in that interval:
+
+**dp[i][j] = points[j] - points[i] + dp[i][k] + dp[k][j]**
+
+Try every k between i and j. The smaller intervals must already be solved, so process increasing boundary gaps.
+
+The complete C# implementation, including the no-cut case, is in [P4 solution 63](21-P4-Additional-DP-Solutions.md).
+
+## 9. Minimum Difficulty of a Job Schedule — #1335
+
+This is prefix partition DP rather than classic two-dimensional interval DP.
+
+Define **dp[day][i]** as the minimum total difficulty for scheduling the first i jobs across exactly day days. Choose where the final day's block begins, maintain the maximum difficulty in that block, and combine it with dp[day - 1][start].
+
+- If n < d, return -1 because every day needs at least one job.
+- The final-day block must be non-empty.
+- Time: O(d × n²); space: O(d × n).
+
+See [P4 solution 64](21-P4-Additional-DP-Solutions.md) for the complete C# implementation.
