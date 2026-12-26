@@ -20,10 +20,11 @@ Placement-focused notes for C#, PRA, HackerRank and coding interviews.
 15. [Mock tests](15-Mock-Tests.md)
 16. [Cheat sheet](16-Cheat-Sheet.md)
 17. [Reusable C# templates](17-CSharp-Templates.md)
-18. [P0 solutions — 1 to 10](18-P0-Solutions.md)
-19. [P1 solutions — 11 to 20](19-P1-Solutions.md)
+18. [P0 solutions — 1 to 15](18-P0-Solutions.md)
+19. [P1 solutions — 16 to 20](19-P1-Solutions.md)
 20. [P2 solutions — 21 to 30](20-P2-Solutions.md)
 21. [Edge cases and final checklist](21-Edge-Cases.md)
+22. [P3 solutions — 31 to 45](22-P3-Solutions.md)
 
 ## The one idea behind backtracking
 Choose → Explore → Undo.
@@ -42,7 +43,9 @@ At each recursive call:
 - Same index: unbounded Combination Sum.
 - Sort + skip duplicates: unique subsets/combinations.
 - Grid mark / unmark: word search and path search.
-- Constraint arrays / bitmasks: N-Queens and Sudoku.
+- Constraint arrays / bitmasks: N-Queens, Sudoku and assignment problems.
+- Prefix lookup / Trie: Word Squares and Word Search II.
+- Memoization / bitmask DP: reuse results for repeated states.
 - Pruning: stop branches that cannot produce a valid answer.
 
 ## C# reminders
@@ -51,5 +54,6 @@ At each recursive call:
 - Restore modified arrays/boards before returning from a branch.
 - Use long for intermediate sums if constraints can exceed int.
 - Confirm the platform's exact method signature and target .NET runtime.
+- These solution files are aligned to the roadmap: P0 (1–15), P1 (16–20), P2 (21–30), P3 (31–45).
 
 This is a curated learning roadmap, not an official TCS question bank or a guarantee of exact assessment questions.

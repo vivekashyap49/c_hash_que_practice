@@ -61,9 +61,10 @@ Priority order is a study plan, not a prediction of exact TCS assessment questio
 45. [Find Unique Binary String](https://leetcode.com/problems/find-unique-binary-string/) — constructive diagonalization / search.
 
 ## Solution files
-- [P0 solutions](18-P0-Solutions.md)
-- [P1 solutions](19-P1-Solutions.md)
-- [P2 solutions](20-P2-Solutions.md)
+- [P0 solutions — questions 1–15](18-P0-Solutions.md)
+- [P1 solutions — questions 16–20](19-P1-Solutions.md)
+- [P2 solutions — questions 21–30](20-P2-Solutions.md)
+- [P3 solutions — questions 31–45](22-P3-Solutions.md)
 
 ## Suggested completion order
 Finish P0 first. Then do P1 problems 16–25. Treat P2 as stretch practice after the core patterns are comfortable.

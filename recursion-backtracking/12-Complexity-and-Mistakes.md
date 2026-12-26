@@ -13,6 +13,10 @@
 | Word Search | O(R·C·4^L) upper bound | O(L) |
 | N-Queens | Exponential search, commonly bounded by O(n!) candidates | O(n) state/stack |
 | Sudoku | Exponential worst case | O(1) board dimensions plus recursion depth |
+| Word Squares | Output-sensitive; prefix pruning reduces branches | O(n × word length) path/prefix state |
+| Assignment permutations | O(n!) | O(n) used state / recursion |
+| Request selection | O(2^m) | O(n + m) balance and recursion |
+| Bitmask assignment DP | O(resources × 2^n × n) | O(2^n) |
 
 Output memory is often excluded from auxiliary-space complexity.
 

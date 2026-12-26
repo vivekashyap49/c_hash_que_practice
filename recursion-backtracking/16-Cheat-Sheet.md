@@ -59,6 +59,17 @@ if (i > 0 && nums[i] == nums[i - 1] && !used[i - 1])
     continue;
 ~~~
 
+## Advanced patterns
+
+- Resource allocation: keep a frequency array; choose/skip each word or customer; restore counts after recursion.
+- Bucket assignment: sort demands descending and skip buckets with identical remaining capacity.
+- Word Pattern II: maintain a character-to-substring dictionary plus a set of already-used substrings.
+- Word Squares: prefix map / Trie narrows the next word candidates.
+- Assignment problems: used[] or bitmask tracks which mentors/items are assigned.
+- Lexicographic construction: try choices in descending order when seeking the largest sequence; ascending order when seeking the k-th smallest.
+- Number generation: recursive prefix tree for lexicographical numbers; append the next digit for sequential digits.
+- Cantor diagonalization: flip nums[i][i] to construct a binary string absent from the input list.
+
 ## Must remember
 - Save copies of mutable paths.
 - Undo every state change.

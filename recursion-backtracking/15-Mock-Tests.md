@@ -64,3 +64,114 @@ Attempt before checking the answer key.
 - Correct reuse / single-use behavior.
 - Safe pruning.
 - Complexity explanation.
+
+
+## Test 4 — MCQs
+
+**1. What is the purpose of a base case?**
+- A. Increase recursion depth
+- B. Stop recursion
+- C. Sort the input
+- D. Store all answers
+
+**2. Why must a saved path be copied?**
+- A. List<T> cannot store integers
+- B. The path is mutable and will change
+- C. Copying makes DFS faster
+- D. It avoids the base case
+
+**3. Which structure is most suitable for generating permutations?**
+- A. used[] array
+- B. start index only
+- C. Queue<T>
+- D. Prefix sum
+
+**4. In Combination Sum (LC 39), why recurse with i?**
+- A. To skip the current candidate
+- B. To allow reusing the current candidate
+- C. To sort the array
+- D. To prevent recursion
+
+**5. In Combination Sum II (LC 40), why recurse with i + 1?**
+- A. Each input position can be used once
+- B. Every value must be repeated
+- C. To reverse the path
+- D. To memoize the answer
+
+**6. When should duplicate candidates be skipped in a loop-based subset solution?**
+- A. At every recursion level unconditionally
+- B. Only when equal to the previous candidate at the same depth
+- C. Only after the loop
+- D. Never
+
+**7. What does backtracking mean?**
+- A. Sort, then search
+- B. Choose, explore, undo
+- C. Use binary search
+- D. Convert recursion to iteration
+
+**8. What is the usual time complexity of generating all subsets of n distinct elements, excluding output-copy cost?**
+- A. O(log n)
+- B. O(n)
+- C. O(2^n)
+- D. O(n!)
+
+**9. In Word Search, why mark a cell as visited?**
+- A. To sort adjacent cells
+- B. To prevent reusing the same cell in one path
+- C. To skip the first character
+- D. To count rows
+
+**10. Which diagonal index is used for one N-Queens diagonal family?**
+- A. row + col
+- B. row - col + n - 1
+- C. row * col
+- D. row / col
+
+**11. What is a safe pruning rule?**
+- A. A branch looks unlikely
+- B. A branch is known unable to produce a valid answer
+- C. A branch is long
+- D. A branch contains a duplicate index
+
+**12. When is memoization useful?**
+- A. When the same complete state is solved repeatedly
+- B. Whenever recursion is used
+- C. Only for permutations
+- D. Only for sorting
+
+**13. What is required to solve N-Queens II?**
+- A. Count valid placements instead of storing boards
+- B. Sort each board
+- C. Use a queue
+- D. Use prefix sums
+
+**14. Which technique is effective for Word Search II?**
+- A. Trie + DFS
+- B. Binary search only
+- C. Merge sort
+- D. Sliding window
+
+**15. What does a bitmask represent in assignment DP?**
+- A. A set of selected/assigned items
+- B. A sorted array
+- C. A recursion stack
+- D. A linked list
+
+## Answer key — Test 4
+
+1. B
+2. B
+3. A
+4. B
+5. A
+6. B
+7. B
+8. C
+9. B
+10. B
+11. B
+12. A
+13. A
+14. A
+15. A

@@ -1,60 +1,9 @@
 # 20 — P2 Solutions: Questions 21–30
 
-These problems combine backtracking with buckets, tries, grids, bitmasks and memoization.
+**Namespace note:** Include the namespaces needed by your submission: System, System.Collections.Generic, System.Linq and System.Text. The snippets omit repeated using directives for readability. Follow the exact judge signature and do not add Main when the platform expects only a class or method.
+These combine grid DFS, memoized recursion, bitmasks and string partitioning. Each snippet uses a common LeetCode C# method signature.
 
-## 21. Partition to K Equal Sum Subsets — LC 698
-**Pattern:** sort descending and place each value into one of k equal-sum buckets. Time exponential; n is small in the original problem.
-~~~csharp
-public bool CanPartitionKSubsets(int[] nums, int k)
-{
-    if (k <= 0 || nums.Length < k) return false;
-
-    int total = nums.Sum();
-    if (total % k != 0) return false;
-
-    int target = total / k;
-    Array.Sort(nums);
-    Array.Reverse(nums);
-
-    if (nums[0] > target) return false;
-
-    int[] buckets = new int[k];
-
-    bool Dfs(int index)
-    {
-        if (index == nums.Length)
-            return true;
-
-        int value = nums[index];
-
-        for (int i = 0; i < k; i++)
-        {
-            if (buckets[i] + value > target)
-                continue;
-
-            if (i > 0 && buckets[i] == buckets[i - 1])
-                continue;
-
-            buckets[i] += value;
-
-            if (Dfs(index + 1))
-                return true;
-
-            buckets[i] -= value;
-
-            if (buckets[i] == 0)
-                break;
-        }
-
-        return false;
-    }
-
-    return Dfs(0);
-}
-~~~
-The standard problem uses positive values and small n. For generalized large sums, use long for total, target and bucket sums.
-
-## 22. Word Search II — LC 212
+## 21. Word Search II — LC 212
 **Pattern:** Trie + board DFS. A Trie prevents searching prefixes that cannot lead to any dictionary word.
 ~~~csharp
 private class TrieNode
@@ -124,7 +73,7 @@ public IList<string> FindWords(char[][] board, string[] words)
 ~~~
 The original problem uses lowercase English letters, so '#' is safe as a visited marker. This method restores the board before returning.
 
-## 23. Unique Paths III — LC 980
+## 22. Unique Paths III — LC 980
 **Pattern:** visit every non-obstacle cell exactly once. The end is valid only when no walkable cell remains unvisited.
 ~~~csharp
 public int UniquePathsIII(int[][] grid)
@@ -173,7 +122,7 @@ public int UniquePathsIII(int[][] grid)
 }
 ~~~
 
-## 24. Path with Maximum Gold — LC 1219
+## 23. Path with Maximum Gold — LC 1219
 **Pattern:** start DFS from every positive cell; mark a cell while exploring and restore it afterward.
 ~~~csharp
 public int GetMaximumGold(int[][] grid)
@@ -207,7 +156,7 @@ public int GetMaximumGold(int[][] grid)
 }
 ~~~
 
-## 25. Maximum Length of a Concatenated String with Unique Characters — LC 1239
+## 24. Maximum Length of a Concatenated String with Unique Characters — LC 1239
 **Pattern:** convert each valid word to a bitmask, then choose or skip each word. Time O(2^n) after preprocessing.
 ~~~csharp
 public int MaxLength(IList<string> arr)
@@ -255,7 +204,121 @@ public int MaxLength(IList<string> arr)
 }
 ~~~
 
-## 26. Remove Invalid Parentheses — LC 301
+## 25. Beautiful Arrangement — LC 526
+**Pattern:** fill positions in order; a value is valid when either divides the position or is divisible by it.
+~~~csharp
+public int CountArrangement(int n)
+{
+    bool[] used = new bool[n + 1];
+
+    int Dfs(int position)
+    {
+        if (position > n) return 1;
+
+        int count = 0;
+
+        for (int value = 1; value <= n; value++)
+        {
+            if (used[value]) continue;
+
+            if (value % position != 0 &&
+                position % value != 0)
+                continue;
+
+            used[value] = true;
+            count += Dfs(position + 1);
+            used[value] = false;
+        }
+
+        return count;
+    }
+
+    return Dfs(1);
+}
+~~~
+
+## 26. Combination Sum IV — LC 377
+**Pattern:** memoized recursion; order matters. Time O(target × number of candidates), space O(target).
+~~~csharp
+public int CombinationSum4(int[] nums, int target)
+{
+    var memo = new int[target + 1];
+    Array.Fill(memo, -1);
+    memo[0] = 1;
+
+    int Dfs(int remaining)
+    {
+        if (memo[remaining] != -1)
+            return memo[remaining];
+
+        int ways = 0;
+        foreach (int num in nums)
+        {
+            if (num <= remaining)
+                ways += Dfs(remaining - num);
+        }
+
+        memo[remaining] = ways;
+        return ways;
+    }
+
+    return Dfs(target);
+}
+~~~
+The standard problem constraints keep the answer within a 32-bit signed integer. For larger custom constraints, use long.
+
+## 27. Split Array into Fibonacci Sequence — LC 842
+**Pattern:** parse candidate numbers, enforce int range and Fibonacci sum, and backtrack on failure.
+~~~csharp
+public IList<int> SplitIntoFibonacci(string num)
+{
+    var sequence = new List<int>();
+
+    bool Dfs(int index)
+    {
+        if (index == num.Length)
+            return sequence.Count >= 3;
+
+        long value = 0;
+
+        for (int end = index; end < num.Length; end++)
+        {
+            if (end > index && num[index] == '0')
+                break;
+
+            value = value * 10 + (num[end] - '0');
+            if (value > int.MaxValue)
+                break;
+
+            if (sequence.Count >= 2)
+            {
+                long expected =
+                    (long)sequence[sequence.Count - 1] +
+                    sequence[sequence.Count - 2];
+
+                if (value < expected) continue;
+                if (value > expected) break;
+            }
+
+            sequence.Add((int)value);
+
+            if (Dfs(end + 1))
+                return true;
+
+            sequence.RemoveAt(sequence.Count - 1);
+        }
+
+        return false;
+    }
+
+    if (Dfs(0))
+        return sequence;
+
+    return new List<int>();
+}
+~~~
+
+## 28. Remove Invalid Parentheses — LC 301
 **Pattern:** first calculate the minimum number of left/right removals, then DFS while removing exactly those counts. A HashSet avoids duplicate answers.
 ~~~csharp
 public IList<string> RemoveInvalidParentheses(string s)
@@ -327,115 +390,6 @@ public IList<string> RemoveInvalidParentheses(string s)
 }
 ~~~
 
-## 27. Expression Add Operators — LC 282
-**Pattern:** build expressions recursively; track evaluated value and the last operand so multiplication can override the previous addition/subtraction.
-~~~csharp
-public IList<string> AddOperators(string num, int target)
-{
-    var answer = new List<string>();
-    var path = new System.Text.StringBuilder();
-
-    void Dfs(int index, long value, long lastOperand)
-    {
-        if (index == num.Length)
-        {
-            if (value == target)
-                answer.Add(path.ToString());
-            return;
-        }
-
-        long current = 0;
-
-        for (int end = index; end < num.Length; end++)
-        {
-            if (end > index && num[index] == '0')
-                break;
-
-            current = current * 10 + (num[end] - '0');
-            int oldLength = path.Length;
-
-            if (index == 0)
-            {
-                path.Append(current);
-                Dfs(end + 1, current, current);
-                path.Length = oldLength;
-            }
-            else
-            {
-                path.Append('+').Append(current);
-                Dfs(end + 1, value + current, current);
-                path.Length = oldLength;
-
-                path.Append('-').Append(current);
-                Dfs(end + 1, value - current, -current);
-                path.Length = oldLength;
-
-                path.Append('*').Append(current);
-                Dfs(end + 1,
-                    value - lastOperand + lastOperand * current,
-                    lastOperand * current);
-                path.Length = oldLength;
-            }
-        }
-    }
-
-    Dfs(0, 0, 0);
-    return answer;
-}
-~~~
-The original problem's input length and target constraints fit 64-bit intermediate arithmetic. For more general inputs, add explicit overflow checks.
-
-## 28. Split Array into Fibonacci Sequence — LC 842
-**Pattern:** parse candidate numbers, enforce int range and Fibonacci sum, and backtrack on failure.
-~~~csharp
-public IList<int> SplitIntoFibonacci(string num)
-{
-    var sequence = new List<int>();
-
-    bool Dfs(int index)
-    {
-        if (index == num.Length)
-            return sequence.Count >= 3;
-
-        long value = 0;
-
-        for (int end = index; end < num.Length; end++)
-        {
-            if (end > index && num[index] == '0')
-                break;
-
-            value = value * 10 + (num[end] - '0');
-            if (value > int.MaxValue)
-                break;
-
-            if (sequence.Count >= 2)
-            {
-                long expected =
-                    (long)sequence[sequence.Count - 1] +
-                    sequence[sequence.Count - 2];
-
-                if (value < expected) continue;
-                if (value > expected) break;
-            }
-
-            sequence.Add((int)value);
-
-            if (Dfs(end + 1))
-                return true;
-
-            sequence.RemoveAt(sequence.Count - 1);
-        }
-
-        return false;
-    }
-
-    if (Dfs(0))
-        return sequence;
-
-    return new List<int>();
-}
-~~~
-
 ## 29. Word Break II — LC 140
 **Pattern:** memoize all valid sentences from each start index. The suffix position completely describes the remaining subproblem.
 ~~~csharp
@@ -485,43 +439,45 @@ public IList<string> WordBreak(string s, IList<string> wordDict)
 ~~~
 The output itself can be exponential; memoization avoids recomputing the same suffix states.
 
-## 30. Beautiful Arrangement — LC 526
-**Pattern:** fill positions in order; a value is valid when either divides the position or is divisible by it.
+## 30. Letter Tile Possibilities — LC 1079
+
+**Pattern:** frequency-based backtracking. At each step, choose any character with a remaining count. Every non-empty prefix is one valid sequence. Time is proportional to the number of distinct sequences times the alphabet size; auxiliary space O(26).
+
 ~~~csharp
-public int CountArrangement(int n)
+public int NumTilePossibilities(string tiles)
 {
-    bool[] used = new bool[n + 1];
+    int[] frequency = new int[26];
 
-    int Dfs(int position)
+    foreach (char ch in tiles)
+        frequency[ch - 'A']++;
+
+    int Dfs()
     {
-        if (position > n) return 1;
-
         int count = 0;
 
-        for (int value = 1; value <= n; value++)
+        for (int i = 0; i < 26; i++)
         {
-            if (used[value]) continue;
-
-            if (value % position != 0 &&
-                position % value != 0)
+            if (frequency[i] == 0)
                 continue;
 
-            used[value] = true;
-            count += Dfs(position + 1);
-            used[value] = false;
+            count++;
+            frequency[i]--;
+
+            count += Dfs();
+
+            frequency[i]++;
         }
 
         return count;
     }
 
-    return Dfs(1);
+    return Dfs();
 }
 ~~~
 
 ## P2 mastery checklist
-- Can explain bucket symmetry pruning.
-- Can build and traverse a Trie.
-- Can track remaining unvisited grid cells.
-- Can use bitmasks for fixed alphabets.
-- Can memoize by a complete state.
-- Can handle operator precedence using the last operand.
+- [ ] Build and prune a Trie during grid DFS.
+- [ ] Track remaining cells in a constrained path.
+- [ ] Use bitmasks when the alphabet/state is small.
+- [ ] Memoize by a complete future-relevant state.
+- [ ] Handle numeric parsing and leading zeros safely.

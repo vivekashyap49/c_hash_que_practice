@@ -109,3 +109,58 @@ path.Length--;
 - If early return is possible, restore state before returning.
 - Check integer overflow.
 - Match the exact judge method signature.
+
+
+## 9. Frequency-based choose / skip
+
+~~~csharp
+int Dfs(int index)
+{
+    if (index == items.Length)
+        return 0;
+
+    int best = Dfs(index + 1); // Skip current item.
+
+    if (CanTake(items[index], available))
+    {
+        Apply(items[index], available);
+        best = Math.Max(best, Score(items[index]) + Dfs(index + 1));
+        Undo(items[index], available);
+    }
+
+    return best;
+}
+~~~
+
+## 10. Bijective pattern mapping
+
+~~~csharp
+var mapping = new Dictionary<char, string>();
+var used = new HashSet<string>();
+
+// When assigning a new mapping:
+// mapping[ch] = candidate;
+// used.Add(candidate);
+// Recurse;
+// mapping.Remove(ch);
+// used.Remove(candidate);
+~~~
+
+## 11. Bitmask assignment DP
+
+~~~csharp
+int[] dp = new int[1 << people];
+dp[0] = 1;
+
+// A bit set in mask means that person/item is already assigned.
+// For each resource, build next from dp so one resource is not reused.
+int[] next = (int[])dp.Clone();
+~~~
+
+## 12. Prefix dictionary
+
+~~~csharp
+var prefixes = new Dictionary<string, List<string>>();
+// Add each word under every prefix, including the empty prefix.
+// During DFS, build the required prefix and inspect only its candidates.
+~~~

@@ -75,3 +75,33 @@ public IList<string> Subsequences(string s)
 - 10 minutes: subsets and permutations.
 - 10 minutes: Combination Sum and duplicate pruning.
 - 12 minutes: Word Search or Generate Parentheses.
+
+
+## Intermediate / advanced PRA-style prompts
+
+### Exercise F — Generate Parentheses
+Given n pairs of parentheses, generate every valid balanced string. Use open/close counters; never add a closing bracket when close == open.
+
+### Exercise G — Restore IP Addresses
+Given a digit string, return every valid IPv4 address that can be formed by splitting it into exactly four segments.
+
+### Exercise H — N-Queens
+Place n queens on an n × n board so that no two queens share a row, column or diagonal. Return all valid boards.
+
+### Exercise I — Combination Sum II
+Given candidates that may contain duplicates, return unique combinations that sum to target. Each input position can be used once.
+
+### Exercise J — Beautiful Subsets
+Count non-empty subsets where no two selected values differ by exactly k.
+
+## Seven-day practice plan
+
+- Day 1: Base cases, recursion tree, factorial, array/string recursion.
+- Day 2: Subsets, subsequences and duplicate pruning.
+- Day 3: Permutations, combinations and used[].
+- Day 4: Combination Sum I/II/III and Generate Parentheses.
+- Day 5: Palindrome partitioning, Restore IP and string branching.
+- Day 6: Word Search, N-Queens and bucket partitioning.
+- Day 7: Timed mock; review state restoration, pruning and complexity.
+
+Attempt each prompt in C# before reading the matching solution. For a PRA-style assessment, prioritize subsets, permutations, combinations, parentheses and simple grid DFS before the advanced P2/P3 problems.

@@ -75,6 +75,24 @@
 - Word Break dictionary contains no empty word.
 - Memoization key must represent the complete future state.
 
+## Advanced P3 edge cases
+
+- Expression Add Operators: leading zeros, multiplication precedence, subtraction and no valid expression.
+- Maximum Score Words: insufficient letter frequency, repeated letters and negative/zero word scores in generalized variants.
+- Beautiful Subsets: duplicate values and k = 0 in generalized constraints.
+- Construct Distanced Sequence: n = 1, occupied second position and failed placement rollback.
+- Distribute Repeating Integers: one value frequency serves multiple customers; identical bucket capacities.
+- Word Pattern II: one pattern character reused, two characters mapping to same word, and too-short remaining string.
+- Word Squares: missing required prefix and repeated valid candidates.
+- Compatibility assignment: mentors with equal scores and all-zero compatibility.
+- Transfer Requests: self-loop requests, no balanced non-empty subset and all requests balanced.
+- Hats DP: one hat liked by multiple people; one person must receive exactly one hat.
+- Binary Watch: turnedOn = 0, turnedOn = 10, hour >= 12 and minute >= 60.
+- Lexicographical Numbers: n = 1, n = 9, n = 10 and prefix boundaries.
+- Sequential Digits: low/high contain no sequential number and one-digit ranges.
+- Happy String: k exceeds the number of possible strings and n = 1.
+- Unique Binary String: verify output differs from nums[i] at diagonal index i.
+
 ## Small dry-run examples
 
 | Problem | Input | Expected |
@@ -103,3 +121,18 @@
 - [ ] Empty and smallest inputs are tested.
 - [ ] Time and auxiliary-space complexity are stated.
 - [ ] Target C# version supports the syntax and APIs used.
+
+
+## Additional P3 dry-run examples
+
+| Problem | Input | Expected |
+|---|---|---|
+| Beautiful Subsets | nums=[2,4,6], k=2 | 4 |
+| Construct Distanced Sequence | n=3 | [3,1,2,3,2] |
+| Maximum Compatibility | students=[[1,1,0],[1,0,1]], mentors=[[1,0,1],[1,1,0]] | 4 |
+| Transfer Requests | n=3, requests=[[0,0],[1,2],[2,1]] | 3 |
+| Binary Watch | turnedOn=1 | 0:01, 0:02, 0:04, 0:08, 0:16, 0:32, 1:00, 2:00, 4:00, 8:00 |
+| Lexicographical Numbers | n=13 | [1,10,11,12,13,2,3,4,5,6,7,8,9] |
+| Sequential Digits | low=100, high=300 | [123,234] |
+| Happy String | n=1, k=3 | "c" |
+| Unique Binary String | nums=["01","10"] | Any length-2 binary string not in the input |
