@@ -103,3 +103,14 @@
 4. Explain how cycles/unreachable states are handled.
 5. Give time and space complexity.
 6. Test at least one boundary case.
+
+## 9. Extra edge cases for advanced patterns
+
+- **SCC:** isolated vertices, self-loops, one large SCC, multiple disconnected SCC regions.
+- **Articulation points:** DFS root with one child vs two children; a chain; a cycle; parallel edges.
+- **Bridges:** a tree, a cycle, parallel edges between two vertices, disconnected components.
+- **DAG shortest paths:** negative edges, unreachable vertices, isolated vertices, cyclic input.
+- **Eulerian path:** open trail, circuit, no edges, disconnected edge components, self-loops and parallel edges.
+- **Bidirectional BFS:** source equals target, no path, disconnected graph, directed graph with reverse adjacency correctly built.
+- **Sort Items by Groups:** ungrouped items, empty groups, cross-group cycle, internal group cycle, duplicate prerequisites.
+- **MST:** one vertex, disconnected graph, negative edge weights, equal edge weights and a valid total of -1.

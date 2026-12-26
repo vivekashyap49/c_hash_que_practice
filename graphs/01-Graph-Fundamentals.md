@@ -77,3 +77,13 @@ Before coding, explicitly identify:
 4. Can it be disconnected?
 5. Are duplicate edges or self-loops possible?
 6. Is the task about reachability, shortest path, ordering, connectivity or minimum cost?
+
+## 9. Connectivity in directed graphs
+
+For an undirected graph, connected means every vertex can reach every other vertex.
+
+For a directed graph, distinguish:
+- **Strongly connected:** every vertex can reach every other vertex following edge directions.
+- **Weakly connected:** the graph becomes connected if edge directions are ignored.
+
+Do not use the undirected connected-component definition for a directed graph without clarifying which notion is intended.

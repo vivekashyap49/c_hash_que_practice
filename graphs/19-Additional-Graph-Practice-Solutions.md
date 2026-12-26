@@ -558,7 +558,9 @@ public IList<int> NumIslands2(int m, int n, int[][] positions)
 Time O(Q α(mn)), space O(mn), where Q is the number of additions.
 
 ## 41. Sort Items by Groups Respecting Dependencies — #1203
-**Pattern:** topologically sort the group graph, then topologically sort items inside each group.
+
+**Pattern:** topologically sort the group graph, then topologically sort items inside each group. Build an items-by-group list so each item and edge is scanned only a constant number of times.
+
 ~~~csharp
 public int[] SortItems(int n, int m, int[] group,
     IList<IList<int>> beforeItems)
@@ -577,15 +579,20 @@ public int[] SortItems(int n, int m, int[] group,
     for (int i = 0; i < groupCount; i++)
         groupGraph.Add(new HashSet<int>());
 
-    int[] itemIn = new int[n];
+    var itemsByGroup = new List<int>[groupCount];
+    for (int i = 0; i < groupCount; i++)
+        itemsByGroup[i] = new List<int>();
+
+    for (int item = 0; item < n; item++)
+        itemsByGroup[group[item]].Add(item);
+
     int[] groupIn = new int[groupCount];
 
     for (int item = 0; item < n; item++)
     {
         foreach (int before in beforeItems[item])
         {
-            if (itemGraph[before].Add(item))
-                itemIn[item]++;
+            itemGraph[before].Add(item);
 
             int fromGroup = group[before];
             int toGroup = group[item];
@@ -596,56 +603,51 @@ public int[] SortItems(int n, int m, int[] group,
         }
     }
 
-    List<int> TopoGroups()
+    var groupQueue = new Queue<int>();
+
+    for (int i = 0; i < groupCount; i++)
+        if (groupIn[i] == 0)
+            groupQueue.Enqueue(i);
+
+    var groupOrder = new List<int>();
+
+    while (groupQueue.Count > 0)
     {
-        var queue = new Queue<int>();
-        for (int i = 0; i < groupCount; i++)
-            if (groupIn[i] == 0)
-                queue.Enqueue(i);
+        int current = groupQueue.Dequeue();
+        groupOrder.Add(current);
 
-        var order = new List<int>();
-
-        while (queue.Count > 0)
+        foreach (int next in groupGraph[current])
         {
-            int node = queue.Dequeue();
-            order.Add(node);
-
-            foreach (int next in groupGraph[node])
-            {
-                groupIn[next]--;
-                if (groupIn[next] == 0)
-                    queue.Enqueue(next);
-            }
+            groupIn[next]--;
+            if (groupIn[next] == 0)
+                groupQueue.Enqueue(next);
         }
-
-        return order;
     }
 
-    var groupOrder = TopoGroups();
     if (groupOrder.Count != groupCount)
         return Array.Empty<int>();
 
+    int[] localIn = new int[n];
     var answer = new List<int>(n);
 
-    foreach (int g in groupOrder)
+    foreach (int currentGroup in groupOrder)
     {
-        int[] localIn = new int[n];
-        int expected = 0;
+        // Reset only the nodes belonging to this group.
+        foreach (int item in itemsByGroup[currentGroup])
+            localIn[item] = 0;
 
-        for (int u = 0; u < n; u++)
+        foreach (int item in itemsByGroup[currentGroup])
         {
-            if (group[u] != g) continue;
-            expected++;
-
-            foreach (int v in itemGraph[u])
-                if (group[v] == g)
-                    localIn[v]++;
+            foreach (int next in itemGraph[item])
+                if (group[next] == currentGroup)
+                    localIn[next]++;
         }
 
         var queue = new Queue<int>();
-        for (int i = 0; i < n; i++)
-            if (group[i] == g && localIn[i] == 0)
-                queue.Enqueue(i);
+
+        foreach (int item in itemsByGroup[currentGroup])
+            if (localIn[item] == 0)
+                queue.Enqueue(item);
 
         int processed = 0;
 
@@ -657,22 +659,25 @@ public int[] SortItems(int n, int m, int[] group,
 
             foreach (int next in itemGraph[node])
             {
-                if (group[next] != g) continue;
+                if (group[next] != currentGroup)
+                    continue;
 
                 localIn[next]--;
+
                 if (localIn[next] == 0)
                     queue.Enqueue(next);
             }
         }
 
-        if (processed != expected)
+        if (processed != itemsByGroup[currentGroup].Count)
             return Array.Empty<int>();
     }
 
     return answer.ToArray();
 }
 ~~~
-Time O(V + E) expected with HashSet operations. Space O(V + E). Empty groups are harmless in the group ordering.
+
+**Complexity:** O(V + G + E) expected with HashSet operations, where G is the number of groups after assigning IDs to ungrouped items. Each item and dependency edge is scanned a constant number of times. Space O(V + G + E).
 
 ## 42. Minimum Cost to Make at Least One Valid Path in a Grid — #1368
 **Pattern:** 0-1 BFS. Following a cell's arrow costs 0; changing direction costs 1.

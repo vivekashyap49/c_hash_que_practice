@@ -71,3 +71,13 @@
 
 ## Highest-priority topics
 BFS, DFS, grid traversal, connected components, cycle detection, topological sort, Dijkstra, DSU and MST.
+
+## Advanced patterns
+
+- SCC: Kosaraju or Tarjan; groups mutually reachable directed vertices.
+- Articulation point: non-root condition low[child] >= discovery[node]; DFS root needs more than one DFS child.
+- Bridge: low[child] > discovery[parent].
+- DAG shortest path: topological order + relaxation; negative weights are allowed.
+- Eulerian path: use every edge exactly once; Hierholzer appends vertices after exhausting outgoing edges.
+- Path reconstruction: store parent[next] whenever a better distance is found.
+- Parallel undirected edges: identify the parent edge by edge ID, not just parent vertex.

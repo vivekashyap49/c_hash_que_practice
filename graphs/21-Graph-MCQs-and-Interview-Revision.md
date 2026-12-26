@@ -174,3 +174,52 @@
 - Bridge = low[child] > discovery[parent].
 - Grid is an implicit graph.
 - Multi-source BFS starts with all sources in the queue.
+
+## Part E — Advanced MCQs
+
+**21. What is a strongly connected component in a directed graph?**
+- A. A set where every vertex can reach every other vertex
+- B. A set with no outgoing edges
+- C. A minimum spanning tree
+- D. A set of vertices with equal degree
+
+**22. For a non-root DFS vertex u, when is u an articulation point?**
+- A. For every child v, low[v] > discovery[u]
+- B. If at least one DFS child v has low[v] >= discovery[u]
+- C. If low[u] = 0
+- D. If u has degree one
+
+**23. When is a DFS tree edge u-v a bridge?**
+- A. low[v] >= discovery[u]
+- B. low[v] < discovery[u]
+- C. low[v] > discovery[u]
+- D. discovery[v] = 0
+
+**24. Which shortest-path method works on a DAG even when some edges are negative?**
+- A. Dijkstra
+- B. Topological relaxation
+- C. Prim
+- D. BFS
+
+**25. A directed Eulerian path using E edges contains how many vertices in its route?**
+- A. E - 1
+- B. E
+- C. E + 1
+- D. V + E
+
+## Part F — Advanced answer key
+
+21. A
+22. B
+23. C
+24. B
+25. C
+
+## Part G — Additional interview questions
+
+16. What is a strongly connected component? Explain Kosaraju's two passes.
+17. What does discovery time represent in Tarjan's algorithm?
+18. Explain the difference between the bridge and articulation-point low-link conditions.
+19. Why should a multigraph low-link implementation track the parent edge ID?
+20. Why can topological relaxation handle negative edges in a DAG?
+21. What does Hierholzer's algorithm construct?
