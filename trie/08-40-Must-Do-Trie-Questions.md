@@ -1,4 +1,4 @@
-# 08 — 35 Must-Do Trie Questions
+# 08 — 40 Must-Do Trie Questions
 
 A curated question bank for C# DSA practice. The priority is a learning sequence, not a prediction of exact TCS assessment questions.
 
@@ -52,6 +52,18 @@ A curated question bank for C# DSA practice. The priority is a learning sequence
 | 34 | [Count Prefix and Suffix Pairs I #3042](https://leetcode.com/problems/count-prefix-and-suffix-pairs-i/) | Prefix/suffix matching |
 | 35 | [Lexicographical Numbers #386](https://leetcode.com/problems/lexicographical-numbers/) | Digit-prefix DFS / implicit trie |
 
+## P3 — Additional practice (36–40)
+
+| # | Problem | Main pattern |
+|---:|---|---|
+| 36 | [Implement Trie II / Prefix Tree #1804](https://leetcode.com/problems/implement-trie-ii-prefix-tree/) | PassCount, EndCount and erase |
+| 37 | [Design In-Memory File System #588](https://leetcode.com/problems/design-in-memory-file-system/) | Path-component Trie |
+| 38 | [Length of the Longest Valid Substring #2781](https://leetcode.com/problems/length-of-the-longest-valid-substring/) | Reversed Trie + sliding window |
+| 39 | [Count Words With a Given Prefix #2185](https://leetcode.com/problems/counting-words-with-a-given-prefix/) | Prefix counts |
+| 40 | [Minimum Cost to Convert String II #2977](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) | Trie + shortest paths + DP |
+
+P3 selected C# implementations and advanced notes are in [15-P3-Additional-Solutions.md](15-P3-Additional-Solutions.md).
+
 ## How to practise
 
 1. Implement a basic Trie from memory before solving #208.
@@ -65,3 +77,8 @@ A curated question bank for C# DSA practice. The priority is a learning sequence
 ## Priority note
 
 Do not attempt all 35 in one sitting. Complete P0 first, then select P1 based on the patterns you need to strengthen. P2 is stretch practice.
+
+
+## P3 priority note
+
+Problems 36–39 are useful extensions. Problem 40 is a hard stretch problem; understand the architecture before attempting implementation. The question bank is a study sequence, not a prediction of exact TCS assessment questions.

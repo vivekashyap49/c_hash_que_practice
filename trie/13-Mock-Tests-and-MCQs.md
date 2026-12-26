@@ -98,6 +98,68 @@ Attempt the questions before checking the answer key.
 - C. O(31), treated as O(1) for fixed width
 - D. O(N²)
 
+## Mock Test 4 — Advanced Trie patterns
+
+**1. Which field counts all inserted words that pass through a prefix node?**
+- A. EndCount
+- B. PassCount
+- C. WordIndex
+- D. SignatureId
+
+**2. In a counted binary Trie, why is a count needed at each node?**
+- A. To sort values
+- B. To know whether a branch still contains an active value
+- C. To mark a word terminal
+- D. To store the original array index
+
+**3. What does reversing every dictionary word help with?**
+- A. Prefix matching
+- B. Suffix matching
+- C. Sorting integers
+- D. Removing duplicate characters
+
+**4. In Palindrome Pairs, why is a remaining suffix checked for palindrome status?**
+- A. So the unmatched part can mirror the reversed Trie word
+- B. To count vowels
+- C. To sort the words
+- D. To remove empty strings
+
+**5. What should happen when deleting a word that shares a path with a longer word?**
+- A. Delete the entire path
+- B. Clear the terminal marker and preserve shared nodes
+- C. Delete the root
+- D. Rebuild every word
+
+**6. What is the purpose of interning duplicate-folder signatures?**
+- A. Avoid repeatedly copying full descendant serializations
+- B. Sort the original paths
+- C. Count characters in file content
+- D. Compress the input strings
+
+**7. For autocomplete, how are equal-frequency sentences ordered?**
+- A. Shortest first
+- B. Latest inserted first
+- C. Lexicographically ascending
+- D. Reverse alphabetical
+
+**8. In a file-system Trie, what represents a path step?**
+- A. One character only
+- B. A complete path component between slashes
+- C. One integer bit
+- D. A word frequency
+
+**9. Why does a reversed Trie help in the longest valid substring problem?**
+- A. It checks forbidden words ending at the current right endpoint
+- B. It sorts forbidden words
+- C. It removes the need for a window
+- D. It makes every search O(1)
+
+**10. Why is a direct Trie walk for every target start potentially too slow in the larger #3292 variant?**
+- A. It can revisit many target characters from many start positions
+- B. Trie edges are not searchable
+- C. The target must be sorted
+- D. C# does not support recursion
+
 ## Answer key
 
 ### Mock Test 1
@@ -141,3 +203,30 @@ Attempt the questions before checking the answer key.
 - Suffix search = reverse the words.
 - Maximum XOR = greedy opposite bit from MSB.
 - Word Search II = trie + backtracking + pruning.
+
+
+### Mock Test 4
+1. B
+2. B
+3. B
+4. A
+5. B
+6. A
+7. C
+8. B
+9. A
+10. A
+
+## P3 coding mini-mock
+
+### Task A — Count Words With a Given Prefix
+Input: words = ["pay","attention","practice","attend"], pref = "at"  
+Expected output: 2
+
+### Task B — Length of the Longest Valid Substring
+Input: word = "cbaaaabc", forbidden = ["aaa","cb"]  
+Expected output: 4
+
+### Task C — Lexicographical Numbers
+Input: n = 13  
+Expected output: [1,10,11,12,13,2,3,4,5,6,7,8,9]

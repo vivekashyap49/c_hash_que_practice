@@ -109,3 +109,31 @@ Let L be word length, T total inserted characters, A alphabet size, B bit width.
 - Include required namespaces such as System and System.Collections.Generic.
 - Check the runtime before using Array.Fill or newer language features.
 - Test a missing word, a word that is only a prefix, a terminal word with children, duplicates and empty input if allowed.
+
+
+## P3 pattern reminders
+
+| Requirement | Technique |
+|---|---|
+| Find concatenated palindrome pairs | Reversed Trie + palindrome checks |
+| Keep top autocomplete results | Top-k cache at each prefix |
+| Query ancestors while traversing a tree | Counted binary Trie + enter/exit DFS |
+| Detect duplicate folder structures | Canonical child signatures + frequency |
+| Lexicographical integer order | Implicit decimal prefix tree |
+| Prefix and suffix in the same word pair | Paired-character Trie or direct baseline |
+| Delete duplicates safely | PassCount + bottom-up pruning |
+| File paths and content | Trie keyed by path components |
+| Forbidden substrings | Reversed Trie + sliding window |
+| Count matching prefixes | PassCount |
+
+## Additional C# checks
+
+- Use StringComparer.Ordinal for deterministic lexicographical ordering.
+- Use StringComparison.Ordinal for exact prefix/suffix comparisons.
+- Sort or use an ordered child map when output order is required.
+- Update a sentence's frequency before re-sorting cached autocomplete suggestions.
+- Keep a binary Trie count consistent on both insertion and removal.
+- Intern recursive folder signatures into integer IDs to avoid quadratic string copying.
+- Prefer iterative DFS for a very deep parent tree.
+- Use StringBuilder for repeated file-content appends.
+- Test a word that is both terminal and a prefix, duplicate words, empty prefix, missing paths and removal of the last word using a branch.
