@@ -21,7 +21,7 @@ Topic-wise C# DSA notes for placement coding rounds, PRA/HackerRank-style assess
 | [Dynamic Programming](dynamic-programming/README.md) | 60 curated questions covering 1D, knapsack, grid, subsequence, string and advanced DP |
 | [Bit Manipulation](bit-manipulation/README.md) | 50 curated questions covering XOR, masks, shifts, tries and bit counting |
 | [Trie](trie/README.md) | 40 curated questions covering prefix trees, autocomplete, suffix matching and binary tries |
-| [Intervals](intervals/README.md) | Merge, insert, scheduling and overlap |
+| [Intervals](intervals/README.md) | 40 curated questions covering merging, scheduling, sweep lines, heaps, calendars and dynamic range queries |
 | [Maths & Number Theory](maths-number-theory/README.md) | GCD, primes, exponentiation and digit maths |
 
 ## Recommended study order

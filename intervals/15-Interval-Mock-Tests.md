@@ -98,6 +98,68 @@ Attempt each question before checking the answer key.
 - C. start + end
 - D. end / start
 
+## Mock Test 4 — Advanced intervals
+
+**1. For half-open intervals [2, 5) and [5, 8), do they overlap?**
+- A. Yes
+- B. No
+- C. Only if lengths match
+- D. Cannot determine
+
+**2. In Reschedule Meetings I, rescheduling at most k meetings combines how many consecutive gaps?**
+- A. k
+- B. k + 1
+- C. 2k
+- D. n - k
+
+**3. In Reschedule Meetings II, why must the extra gap be non-adjacent to the meeting being moved?**
+- A. The meeting must be deleted
+- B. Moving into an adjacent gap still occupies part of the combined local space
+- C. Adjacent gaps are always zero
+- D. The problem requires sorting by duration
+
+**4. What does CountIntervals return?**
+- A. Number of Add calls
+- B. Number of distinct covered integers
+- C. Number of disjoint intervals only
+- D. Maximum overlap
+
+**5. Which data structure is suitable for Range Module over a huge coordinate domain?**
+- A. Fixed array of length 1 billion
+- B. Dynamic segment tree
+- C. Stack
+- D. Queue
+
+**6. For half-open Range Module AddRange(left, right), which discrete unit indices are updated?**
+- A. [left, right]
+- B. [left, right - 1]
+- C. [left + 1, right]
+- D. [left - 1, right]
+
+**7. Which search finds the smallest start value greater than or equal to a target?**
+- A. Upper bound
+- B. Lower bound
+- C. Linear DFS
+- D. Heapify
+
+**8. In weighted interval scheduling, what are the two choices at each job?**
+- A. Sort or reverse
+- B. Take the job plus best compatible suffix, or skip it
+- C. Merge or split
+- D. Add or remove a room
+
+**9. For inclusive integer range [4, 9], how many integers are covered?**
+- A. 5
+- B. 6
+- C. 7
+- D. 9
+
+**10. In a difference array for inclusive integer interval [left, right], where is the decrement placed?**
+- A. left
+- B. right
+- C. right + 1
+- D. left - 1
+
 ## Answer key
 
 ### Mock Test 1
@@ -139,3 +201,30 @@ Attempt each question before checking the answer key.
 - Inclusive range length: end - start + 1.
 - Half-open room reuse: end <= next start.
 - Inclusive group reuse: end < next start.
+
+
+### Mock Test 4
+1. B
+2. B
+3. B
+4. B
+5. B
+6. B
+7. B
+8. B
+9. B
+10. C
+
+## P3 coding mini-mock
+
+### Task A — Meeting Scheduler
+Input: slots1 = [[10,50],[60,120],[140,210]], slots2 = [[0,15],[60,70]], duration = 8  
+Expected output: [60,68]
+
+### Task B — Remove Interval
+Input: intervals = [[0,2],[3,4],[5,7]], toBeRemoved = [1,6)  
+Expected output: [[0,1],[6,7]]
+
+### Task C — Find Right Interval
+Input: intervals = [[1,2]]  
+Expected output: [-1]

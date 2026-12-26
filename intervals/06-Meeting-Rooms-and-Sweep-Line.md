@@ -137,7 +137,13 @@ Use sweep line when:
 - You need counts over time.
 - A heap is not needed to identify a specific matching interval.
 
-## 6. Common mistakes
+## 6. Why does the heap code dequeue only once?
+
+In the common #253 / #2406 implementation, the heap stores one last end time per allocated room or group, not only currently active meetings. Each new meeting can reuse at most one allocated resource, so one if and one dequeue are intentional. The heap size is the number of resources allocated so far.
+
+If you instead store only currently active meetings, remove all expired entries with while and maintain the maximum active count separately. These are two different heap invariants; do not mix them.
+
+## 7. Common mistakes
 
 - Do not confuse the room-allocation heap with a heap of only currently active meetings. The one-dequeue pattern above keeps one end time per allocated room; its size tracks the number of rooms required. A sweep-line active count instead processes every start and end event.
 - Releasing at end <= start for inclusive interval grouping.

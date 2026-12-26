@@ -1,4 +1,4 @@
-# 10 — 30 Must-Do Interval Questions
+# 10 — 40 Must-Do Interval Questions
 
 A curated progression for C# DSA practice. Priorities describe learning order, not guaranteed assessment questions.
 
@@ -10,7 +10,7 @@ A curated progression for C# DSA practice. Priorities describe learning order, n
 | 2 | [Insert Interval #57](https://leetcode.com/problems/insert-interval/) | Three-phase scan |
 | 3 | [Non-overlapping Intervals #435](https://leetcode.com/problems/non-overlapping-intervals/) | Greedy by end |
 | 4 | [Meeting Rooms #252](https://leetcode.com/problems/meeting-rooms/) | Sort + adjacent overlap |
-| 5 | [Meeting Rooms II #253](https://leetcode.com/problems/meeting-rooms-ii/) | Min-heap of end times |
+| 5 | [Meeting Rooms II #253](https://leetcode.com/problems/meeting-rooms-ii/) | Min-heap of allocated room ends |
 | 6 | [Minimum Number of Arrows to Burst Balloons #452](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) | Greedy by end |
 | 7 | [Interval List Intersections #986](https://leetcode.com/problems/interval-list-intersections/) | Two pointers |
 | 8 | [Remove Covered Intervals #1288](https://leetcode.com/problems/remove-covered-intervals/) | Sort by start/end |
@@ -47,6 +47,21 @@ A curated progression for C# DSA practice. Priorities describe learning order, n
 | 29 | [Reschedule Meetings for Maximum Free Time I #3439](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-i/) | Sliding window on gaps |
 | 30 | [Reschedule Meetings for Maximum Free Time II #3440](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-ii/) | Gap analysis + relocation |
 
+## P3 — Dynamic ranges and additional interval patterns (31–40)
+
+| # | Problem | Main pattern |
+|---:|---|---|
+| 31 | [Remove Interval #1272](https://leetcode.com/problems/remove-interval/) | Half-open interval subtraction |
+| 32 | [Meeting Scheduler #1229](https://leetcode.com/problems/meeting-scheduler/) | Two-pointer slot intersection |
+| 33 | [Count Integers in Intervals #2276](https://leetcode.com/problems/count-integers-in-intervals/) | Dynamic segment tree |
+| 34 | [Range Module #715](https://leetcode.com/problems/range-module/) | Lazy assignment segment tree |
+| 35 | [Minimum Time to Complete All Tasks #2589](https://leetcode.com/problems/minimum-time-to-complete-all-tasks/) | Greedy by end + latest time points |
+| 36 | [Find Right Interval #436](https://leetcode.com/problems/find-right-interval/) | Sort + lower-bound binary search |
+| 37 | [Missing Ranges #163](https://leetcode.com/problems/missing-ranges/) | Long-safe boundary scan |
+| 38 | [Check if All the Integers in a Range Are Covered #1893](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) | Small-domain coverage |
+| 39 | [Describe the Painting #1943](https://leetcode.com/problems/describe-the-painting/) | Weighted sweep line |
+| 40 | [Falling Squares #699](https://leetcode.com/problems/falling-squares/) | Coordinate compression + range max/assign |
+
 ## Practice rules
 
 1. Solve P0 before P1.
@@ -55,11 +70,13 @@ A curated progression for C# DSA practice. Priorities describe learning order, n
 4. For heap problems, state exactly what the heap stores and what its priority means.
 5. Try a brute-force solution first, then optimize.
 6. Code in C# and test touching, nested, duplicate and single-point intervals.
+7. P3 dynamic segment trees are advanced; first understand the node invariant and coordinate domain.
 
 ## Time plan
 
 - P0: 1–2 focused days.
 - P1: 2–3 focused days.
-- P2: select based on time and confidence; these are stretch problems.
+- P2: select based on time and confidence.
+- P3: solve after the core patterns are comfortable.
 
 Do not confuse completing a large question count with mastering the pattern. Be able to reproduce the core templates without looking.

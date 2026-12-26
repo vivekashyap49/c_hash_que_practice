@@ -80,3 +80,30 @@ For every solution, explain:
 - Query + offline heap: 35 minutes.
 
 Use C# for every submission. First type the solution yourself, then compare with the reference.
+
+
+## P3 — Advanced implementation exercises
+
+31. Remove a half-open interval from a sorted, disjoint list.
+32. Find the earliest common available slot between two sorted schedules.
+33. Maintain the count of covered integers after dynamic interval additions.
+34. Implement a Range Module supporting add, query and remove.
+35. Schedule required active time points for a list of tasks.
+36. For every interval, find the interval with the smallest start at least its end.
+37. Return all missing ranges between lower and upper.
+38. Check whether every integer in a small target range is covered.
+39. Combine segment colors over overlapping ranges using a weighted sweep line.
+40. Simulate falling squares using coordinate compression and range maximum queries.
+
+Reference implementations: [P3 Additional Interval Solutions](17-P3-Additional-Interval-Solutions.md).
+
+## Extra viva questions
+
+16. Why does a heap with one end time per allocated room need only one dequeue for each new meeting?
+17. How is that different from a heap containing only active meetings?
+18. Why does Reschedule Meetings I use a window of k+1 gaps?
+19. Why must Reschedule Meetings II check a non-adjacent gap?
+20. What does a dynamic segment-tree node store in CountIntervals?
+21. How do half-open intervals map to unit-segment indices in Range Module?
+22. Why does weighted interval scheduling need DP rather than earliest-finish greedy?
+23. What is the difference between a difference array and a dynamic segment tree?

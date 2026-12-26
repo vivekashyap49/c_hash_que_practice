@@ -188,3 +188,81 @@ Let N be number of intervals and Q number of queries.
 - DP + binary search = weighted scheduling.
 - Difference array = event count changes.
 - Endpoint convention decides the comparison operator.
+
+
+## 12. Heap invariant — one pop or while?
+
+Two approaches are valid, but their invariants differ.
+
+**One end per allocated room/group (#253, #2406):**
+~~~csharp
+if (ends.Count > 0 && ends.Peek() <= nextStart)
+    ends.Dequeue();
+
+ends.Enqueue(nextEnd, nextEnd);
+~~~
+The heap size is the number of allocated resources. Reuse at most one resource for the current interval; keep all other resource entries.
+
+**Only active intervals:**
+~~~csharp
+while (ends.Count > 0 && ends.Peek() <= nextStart)
+    ends.Dequeue();
+
+active++;
+maximum = Math.Max(maximum, active);
+~~~
+Here the heap contains only active intervals, so all expired entries must be removed and a separate maximum is maintained.
+
+Do not change if to while without first deciding which invariant the algorithm uses.
+
+## 13. Gap-array templates
+
+For meetings sorted in chronological order, create n+1 gaps:
+
+~~~csharp
+int[] gaps = new int[n + 1];
+
+gaps[0] = startTime[0];
+
+for (int i = 1; i < n; i++)
+    gaps[i] = startTime[i] - endTime[i - 1];
+
+gaps[n] = eventTime - endTime[n - 1];
+~~~
+
+- Reschedule at most k meetings: maximum sum of k+1 consecutive gaps.
+- Reschedule one meeting: combine its adjacent gaps; add its duration only if a non-adjacent gap can hold it.
+
+## 14. Dynamic range structures
+
+| Problem | Interval type | Node invariant |
+|---|---|---|
+| CountIntervals #2276 | Inclusive integer | Is this segment fully covered? How many points are covered? |
+| Range Module #715 | Half-open | Is this segment uncovered, covered or mixed? |
+
+Use dynamic nodes so memory depends on touched coordinate ranges rather than the full coordinate domain.
+
+## 15. Advanced complexity
+
+| Pattern | Typical complexity |
+|---|---:|
+| Reschedule Meetings I / II | O(N) time, O(N) space |
+| Find Right Interval | O(N log N) time, O(N) space |
+| Meeting Scheduler | O(N log N + M log M) time |
+| CountIntervals dynamic segment tree | O(log C) per Add |
+| Range Module dynamic segment tree | O(log C) per operation |
+| Minimum Time to Complete All Tasks | O(N × U), U is bounded by 2,000 |
+| Falling Squares | O(N log N) after coordinate compression |
+
+## 16. Last-minute P3 revision
+
+- Remove Interval = split a half-open interval into at most two pieces.
+- Meeting Scheduler = two pointers over sorted slots.
+- CountIntervals = dynamic segment tree + covered length.
+- Range Module = lazy assignment segment tree.
+- Minimum Time Tasks = sort by end + activate latest time points.
+- Find Right Interval = lower bound on starts.
+- Missing Ranges = long-safe boundary scan.
+- Check Range Covered = small-domain boolean array.
+- Describe the Painting = sorted weighted endpoint deltas.
+- Falling Squares = coordinate compression + range max/assign.
