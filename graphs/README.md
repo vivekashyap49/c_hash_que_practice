@@ -20,7 +20,7 @@ A structured graph-learning module for C# placement preparation, PRA/HackerRank-
 
 ## Learning path — practice and reference
 
-12. [55 must-do graph questions](11-45-Must-Do-Graph-Questions.md)
+12. [55 must-do graph questions](11-55-Must-Do-Graph-Questions.md)
 13. [PRA / IPA-style graph exercises](12-PRA-IPA-Graph-Exercises.md)
 14. [Graph mock tests](13-Graph-Mock-Tests.md)
 15. [Revision cheat sheet](14-Graph-Revision-Cheat-Sheet.md)
