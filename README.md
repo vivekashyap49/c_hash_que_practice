@@ -19,7 +19,7 @@ Topic-wise C# DSA notes for placement coding rounds, PRA/HackerRank-style assess
 | [Graphs](graphs/README.md) | BFS, DFS, topological sort, shortest paths and DSU |
 | [Greedy](greedy/README.md) | Scheduling, reachability and interval choices |
 | [Dynamic Programming](dynamic-programming/README.md) | 60 curated questions covering 1D, knapsack, grid, subsequence, string and advanced DP |
-| [Bit Manipulation](bit-manipulation/README.md) | XOR, masks, shifts and bit counting |
+| [Bit Manipulation](bit-manipulation/README.md) | 50 curated questions covering XOR, masks, shifts, tries and bit counting |
 | [Trie](trie/README.md) | Prefix tree and dictionary search |
 | [Intervals](intervals/README.md) | Merge, insert, scheduling and overlap |
 | [Maths & Number Theory](maths-number-theory/README.md) | GCD, primes, exponentiation and digit maths |

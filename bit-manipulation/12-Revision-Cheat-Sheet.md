@@ -84,3 +84,19 @@ n ^= mask;       // toggle
 - Use `1UL << bit` for 64-bit masks.
 - Use `uint` for Reverse Bits / Number of 1 Bits.
 - Check runtime before using `BitOperations.PopCount`.
+
+
+## P3 pattern reminders
+
+| Problem | Key idea |
+|---|---|
+| Power of Four | One set bit at an even position |
+| Total Hamming Distance | For each bit, add ones × zeroes |
+| Sum of Subset XOR Totals | OR of all values × 2^(n-1) |
+| Bitwise ORs of Subarrays | Maintain distinct ORs ending at each index |
+| Gray Code | i XOR (i >> 1) |
+| UTF-8 Validation | Leading-byte length + continuation masks |
+| Excellent Pairs | Popcount frequency; ordered pair counting |
+| Longest Subarray With Maximum AND | Longest consecutive run of global maximum |
+| Minimum Array End | Fill zero positions with bits of n-1 |
+| Maximum OR | Prefix OR + shifted value + suffix OR |

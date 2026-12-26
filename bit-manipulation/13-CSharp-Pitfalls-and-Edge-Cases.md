@@ -77,3 +77,16 @@ For a 32-bit bit-count problem that accepts negative values, `uint` preserves al
 4. Check the signed/unsigned type.
 5. Test the highest bit and zero.
 6. Verify complexity against the constraints.
+
+
+## 11. 64-bit results and shifts
+
+Some bitwise problems return a value larger than Int32 even when every input is an int.
+- Cast before shifting: (long)value << k, not (long)(value << k).
+- Use ulong when treating all 64 bits as an unsigned mask.
+- Do not shift a 32-bit value by 32 to create a 64-bit mask.
+- Check the maximum result from the constraints before choosing the return type.
+
+## 12. Distinct values versus array occurrences
+
+Some counting problems ask for pairs of distinct values, even when the input array contains duplicates. Build a HashSet<int> first if the problem defines the candidate universe as distinct values. Then check whether pairs are ordered and whether pairing a value with itself is allowed.

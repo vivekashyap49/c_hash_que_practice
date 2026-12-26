@@ -1,6 +1,6 @@
-# 06 — 40 Must-Do Bit Manipulation Questions
+# 06 — 50 Must-Do Bit Manipulation Questions
 
-Curated for C# placements, PRA/HackerRank-style coding assessments and interviews. Solve in order; the priority is a study sequence, not a prediction of exact assessment questions.
+Curated for C# placements, PRA/HackerRank-style coding assessments and interviews. Questions 1–40 are the core P0/P1/P2 roadmap; questions 41–50 are additional P3/stretch practice. Priority is a study sequence, not a prediction of exact assessment questions.
 
 ## P0 — Must master first (1–12)
 
@@ -57,6 +57,23 @@ Curated for C# placements, PRA/HackerRank-style coding assessments and interview
 | 39 | [Maximum XOR for Each Query #1829](https://leetcode.com/problems/maximum-xor-for-each-query/) | Prefix/suffix XOR + mask |
 | 40 | [Check if Bitwise OR Has Trailing Zeros #2980](https://leetcode.com/problems/check-if-bitwise-or-has-trailing-zeros/) | Even-number counting |
 
+## P3 — Additional important practice (41–50)
+
+| # | Problem | Core pattern |
+|---:|---|---|
+| 41 | [Power of Four #342](https://leetcode.com/problems/power-of-four/) | One set bit at an even position |
+| 42 | [Total Hamming Distance #477](https://leetcode.com/problems/total-hamming-distance/) | Per-bit pair counting |
+| 43 | [Sum of All Subset XOR Totals #1863](https://leetcode.com/problems/sum-of-all-subset-xor-totals/) | OR × half of all subsets |
+| 44 | [Bitwise ORs of Subarrays #898](https://leetcode.com/problems/bitwise-ors-of-subarrays/) | Distinct ending-OR states |
+| 45 | [Gray Code #89](https://leetcode.com/problems/gray-code/) | Binary-to-Gray conversion |
+| 46 | [UTF-8 Validation #393](https://leetcode.com/problems/utf-8-validation/) | Byte masks and continuation state |
+| 47 | [Number of Excellent Pairs #2354](https://leetcode.com/problems/number-of-excellent-pairs/) | Popcount frequency aggregation |
+| 48 | [Longest Subarray With Maximum Bitwise AND #2419](https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/) | Longest run of global maximum |
+| 49 | [Minimum Array End #3133](https://leetcode.com/problems/minimum-array-end/) | Greedy placement into zero bits |
+| 50 | [Maximum OR #2680](https://leetcode.com/problems/maximum-or/) | Prefix/suffix OR and shifting |
+
+P3 C# implementations are in [14-P3-Additional-Solutions.md](14-P3-Additional-Solutions.md).
+
 ## How to use this list
 
 1. Solve P0 without looking at the solution.
@@ -74,3 +91,14 @@ Curated for C# placements, PRA/HackerRank-style coding assessments and interview
 - Trie: 27, 28.
 - Greedy bit placement: 19, 36.
 - Prefix XOR: 17, 18, 31–33, 39.
+
+
+## P3 pattern checklist
+
+- Per-bit pair counting: 42.
+- Subset contribution identity: 43.
+- Distinct OR states: 44.
+- Byte masks: 46.
+- Popcount frequency: 47.
+- Greedy zero-bit placement: 49.
+- Prefix/suffix OR: 50.

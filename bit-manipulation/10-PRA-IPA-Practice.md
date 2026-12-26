@@ -68,3 +68,30 @@ These are original assessment-style exercises, not verified questions from a par
 - P0: 10–20 minutes per problem.
 - P1: 20–30 minutes per problem.
 - P2: 30–45 minutes per problem.
+
+
+## P3 — Additional stretch exercises
+
+25. **Power of Four:** check that exactly one set bit exists and it is at an even position.
+26. **Total Hamming Distance:** sum the Hamming distance over every pair in the array.
+27. **Sum of All Subset XOR Totals:** calculate the sum of XOR values over every subset.
+28. **Bitwise ORs of Subarrays:** count the distinct OR values produced by all contiguous subarrays.
+29. **Gray Code:** generate the n-bit Gray code sequence.
+30. **UTF-8 Validation:** validate leading-byte and continuation-byte patterns.
+31. **Number of Excellent Pairs:** count ordered pairs of distinct input values meeting the popcount threshold.
+32. **Longest Subarray With Maximum AND:** find the longest run whose AND equals the maximum array value.
+33. **Minimum Array End:** construct the smallest possible final value while preserving the required AND.
+34. **Maximum OR:** maximize the OR after shifting one element left by k positions.
+
+Solutions for exercises 25–34 are in [14-P3-Additional-Solutions.md](14-P3-Additional-Solutions.md).
+
+## PRA / HackerRank priority
+
+If preparation time is limited, prioritize P0 and P1:
+1. AND/OR/XOR and bit check/set/clear/toggle.
+2. Count set bits, power of two, Single Number and Missing Number.
+3. Prefix XOR and range queries.
+4. Single Number II/III and minimum bit flips.
+5. Explain the mask, invariant, constraints and complexity clearly.
+
+Treat P2/P3 as stretch practice. This is a preparation recommendation, not a claim about the exact contents of a future assessment.

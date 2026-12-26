@@ -225,5 +225,6 @@ Time O(32) = O(1), space O(1).
 | Find Difference | XOR characters |
 | Hamming Distance | Popcount of XOR |
 | Number Complement | Highest-bit mask XOR n |
+| Complement of Base 10 Integer | Variable-width complement; handle zero |
 | XOR Operation | XOR generated sequence |
 | Minimum Flips | Popcount of XOR |
