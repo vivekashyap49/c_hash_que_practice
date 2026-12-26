@@ -1,4 +1,4 @@
-# 11 — 45 Must-Do Graph DSA Questions in C#
+# 11 — 55 Must-Do Graph DSA Questions in C#
 
 The list is organized by pattern and difficulty. Complete P0 first. A problem's inclusion is a learning recommendation, not a claim that it appears in a particular company assessment.
 
@@ -67,10 +67,25 @@ The list is organized by pattern and difficulty. Complete P0 first. A problem's 
 | 44 | [Remove Max Number of Edges to Keep Graph Fully Traversable #1579](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/) | Shared DSU |
 | 45 | [Largest Color Value in a Directed Graph #1857](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/) | Topological DP |
 
+## P3 expansion — 46–55
+
+| # | Problem | Pattern |
+|---:|---|---|
+| 46 | [Minimum Height Trees #310](https://leetcode.com/problems/minimum-height-trees/) | Leaf trimming / tree centers |
+| 47 | [Evaluate Division #399](https://leetcode.com/problems/evaluate-division/) | Weighted graph + DFS |
+| 48 | [Graph Valid Tree #261](https://leetcode.com/problems/graph-valid-tree/) | DSU + edge-count condition |
+| 49 | [Redundant Connection II #685](https://leetcode.com/problems/redundant-connection-ii/) | Two-parent detection + DSU |
+| 50 | [Shortest Path Visiting All Nodes #847](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | Multi-source BFS + bitmask |
+| 51 | [Detonate the Maximum Bombs #2101](https://leetcode.com/problems/detonate-the-maximum-bombs/) | Directed reachability |
+| 52 | [Find the City #1334](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) | Floyd-Warshall |
+| 53 | [Parallel Courses #1136](https://leetcode.com/problems/parallel-courses/) | Level-order topological BFS |
+| 54 | [Minimum Number of Vertices to Reach All Nodes #1557](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/) | In-degree zero |
+| 55 | [Most Stones Removed with Same Row or Column #947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | DSU over row/column IDs |
+
 ## Recommended completion order
 - Week 1: 1–10, learn BFS, DFS and grid traversal.
 - Week 2: 11–20, learn cycle detection, bipartite, topological sort and Dijkstra.
 - Week 3: 21–30, learn DSU, MST and advanced shortest paths.
-- Stretch: 31–45, practise state-space BFS, Tarjan, 0-1 BFS and graph DP.
+- Stretch: 31–55, practise state-space BFS, Tarjan, 0-1 BFS, weighted graph traversal and DSU variants.
 
 For each question, write the algorithm, invariant, complexity and at least three edge cases before checking the solution.

@@ -1,6 +1,6 @@
 # 00 — Complete Graphs Study Guide (C#)
 
-A structured path from graph fundamentals to advanced interview patterns. This folder already contains 45 worked LeetCode-style solutions; use this guide to understand which algorithm to select and why.
+A structured path from graph fundamentals to advanced interview patterns. This folder now contains a 55-question roadmap with C# solutions across core and advanced graph patterns; use this guide to understand which algorithm to select and why.
 
 ## 1. What is a graph?
 
@@ -88,6 +88,15 @@ For a directed graph, add only u → v. For weighted graphs, use List<(int to, i
 | Bridges / articulation points | Tarjan low-link |
 | Strongly connected components | Kosaraju / Tarjan |
 | Path with resource/history in state | BFS on expanded state |
+| Minimum-height tree roots | Repeated leaf trimming |
+| Variable ratios / division queries | Weighted graph + DFS/BFS |
+| Directed tree with one extra edge | Two-parent detection + DSU |
+| Visit every vertex in any order | Multi-source BFS + bitmask |
+| Small all-pairs shortest paths | Floyd-Warshall |
+| Minimum semesters / parallel courses | Level-order Kahn BFS |
+| Remove stones sharing a row or column | DSU over row/column IDs |
+| Chain reaction / reachability from each node | Directed graph + DFS/BFS |
+| Minimum starting vertices in a DAG | In-degree-zero vertices |
 
 Do not choose an algorithm from the word “shortest” alone. Inspect edge weights and state.
 
@@ -262,8 +271,8 @@ The built-in PriorityQueue generic collection is available in .NET 6+. Confirm t
 4. Solve P0 questions 1–10 without viewing solutions.
 5. Solve P1 questions 11–20.
 6. Solve P2 questions 21–30.
-7. Attempt questions 31–45 after the core patterns are comfortable.
-8. Read the advanced patterns file for SCC, articulation points and path reconstruction.
+7. Attempt questions 31–55 after the core patterns are comfortable.
+8. Read the advanced patterns file for SCC, articulation points and path reconstruction; then study questions 46–55.
 
 ## 16. Seven-day focused plan
 

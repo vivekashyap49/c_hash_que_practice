@@ -20,7 +20,7 @@ A structured graph-learning module for C# placement preparation, PRA/HackerRank-
 
 ## Learning path — practice and reference
 
-12. [45 must-do graph questions](11-45-Must-Do-Graph-Questions.md)
+12. [55 must-do graph questions](11-45-Must-Do-Graph-Questions.md)
 13. [PRA / IPA-style graph exercises](12-PRA-IPA-Graph-Exercises.md)
 14. [Graph mock tests](13-Graph-Mock-Tests.md)
 15. [Revision cheat sheet](14-Graph-Revision-Cheat-Sheet.md)
@@ -32,6 +32,7 @@ A structured graph-learning module for C# placement preparation, PRA/HackerRank-
 21. [Reusable C# graph templates](20-Graph-Templates.md)
 22. [MCQs and interview revision](21-Graph-MCQs-and-Interview-Revision.md)
 23. [Advanced graph patterns: SCC, articulation points, DAG paths](22-Advanced-Graph-Patterns.md)
+24. [P3 additional solutions — questions 46–55](23-P3-Additional-Graph-Solutions.md)
 
 ## Recommended study order
 
@@ -45,7 +46,7 @@ Study cycle detection, bipartite checking, topological sorting and Dijkstra. Sol
 Study Bellman-Ford, DSU, Prim, Kruskal, Tarjan and state-space BFS. Solve questions 21–30.
 
 ### Phase 4 — Stretch practice
-Attempt questions 31–45 after the core patterns are comfortable. Use the advanced patterns supplement for SCC and articulation points.
+Attempt questions 31–55 after the core patterns are comfortable. Use the advanced patterns supplement for SCC and articulation points.
 
 ## Core C# starter templates
 
@@ -91,7 +92,7 @@ bool merged = dsu.Union(u, v);
 - **P0:** Essential graph fundamentals and grid traversal.
 - **P1:** Common interview algorithms.
 - **P2:** Advanced shortest path, DSU and MST combinations.
-- **31–45:** Additional stretch problems.
+- **31–55:** Additional stretch problems.
 
 ## How to practise each question
 

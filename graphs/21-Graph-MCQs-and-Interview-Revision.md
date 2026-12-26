@@ -223,3 +223,78 @@
 19. Why should a multigraph low-link implementation track the parent edge ID?
 20. Why can topological relaxation handle negative edges in a DAG?
 21. What does Hierholzer's algorithm construct?
+
+
+## Part H — Additional graph MCQs (26–35)
+
+**26. How many centers can a tree have?**
+- A. Exactly one
+- B. Exactly two
+- C. One or two
+- D. Any number
+
+**27. In Evaluate Division, if a / b = x, what is b / a?**
+- A. x
+- B. 1 / x
+- C. x²
+- D. -x
+
+**28. What two conditions characterize an undirected tree?**
+- A. Connected and n - 1 edges
+- B. Disconnected and n edges
+- C. Directed and acyclic
+- D. Weighted and connected
+
+**29. In Redundant Connection II, why is a two-parent case checked before DSU?**
+- A. To identify the two candidate incoming edges
+- B. To sort by weight
+- C. To run Dijkstra
+- D. To count shortest paths
+
+**30. How many states can a bitmask over n vertices represent?**
+- A. n
+- B. n²
+- C. 2ⁿ
+- D. n!
+
+**31. In a chain-reaction bomb graph, edge i→j means:**
+- A. j can trigger i
+- B. bomb i can trigger bomb j
+- C. i and j have equal radius
+- D. i and j are in the same undirected component
+
+**32. Floyd-Warshall's time complexity is:**
+- A. O(V + E)
+- B. O(V log V)
+- C. O(V²)
+- D. O(V³)
+
+**33. What does one level of Kahn BFS represent in Parallel Courses?**
+- A. One semester
+- B. One connected component
+- C. One MST edge
+- D. One shortest path
+
+**34. In a DAG, which vertices must be included in a minimum starting set that reaches all nodes?**
+- A. Sinks
+- B. In-degree-zero vertices
+- C. Highest-degree vertices
+- D. All vertices
+
+**35. A component with S stones allows at most how many removals?**
+- A. S
+- B. S + 1
+- C. S - 1
+- D. 1
+
+### Part I — Additional answer key
+26. C
+27. B
+28. A
+29. A
+30. C
+31. B
+32. D
+33. A
+34. B
+35. C

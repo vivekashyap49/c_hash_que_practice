@@ -80,3 +80,58 @@ Explain:
 
 ## Suggested assessment method
 Attempt each coding exercise in 20–30 minutes. Use the exact function signature provided by the platform. Compile and test boundary cases; do not rely only on a dry run.
+
+
+## Exercises 16–25 — Advanced graph practice
+
+### Exercise 16 — Minimum Height Tree Roots
+Given a tree, return all possible roots that produce minimum height.
+- Expected pattern: repeatedly remove leaves until one or two vertices remain.
+- Edge cases: one vertex, two vertices, a long chain, a star.
+
+### Exercise 17 — Evaluate Division
+Given equations such as a / b = 2.0, answer ratio queries.
+- Expected pattern: weighted adjacency list + DFS/BFS.
+- Edge cases: unknown variable, known variable divided by itself, disconnected components.
+
+### Exercise 18 — Validate an Undirected Tree
+Given n and edges, determine whether the graph is a tree.
+- Expected pattern: n - 1 edges plus DSU cycle/connectivity check.
+- Edge cases: cycle, disconnected graph, one vertex.
+
+### Exercise 19 — Redundant Directed Connection
+A rooted directed tree has one extra edge. Return the edge to remove.
+- Expected pattern: two-parent detection followed by DSU.
+- Edge cases: directed cycle only, two parents only, both conditions.
+
+### Exercise 20 — Visit Every Node
+Find the shortest walk that visits every vertex of a small graph.
+- Expected pattern: multi-source BFS over (node, visited bitmask).
+- Edge cases: one vertex, cycles, disconnected graph if allowed by the input.
+
+### Exercise 21 — Maximum Bomb Chain
+Each bomb can trigger other bombs within its own radius. Find the maximum chain reaction.
+- Expected pattern: directed graph + DFS/BFS from every vertex.
+- Edge case: asymmetric reachability.
+
+### Exercise 22 — City Within Distance Threshold
+For every city, count other cities within a distance threshold; return the city with the fewest.
+- Expected pattern: Floyd-Warshall or repeated Dijkstra.
+- Edge cases: equal shortest paths, disconnected pairs, tie chooses greatest index.
+
+### Exercise 23 — Parallel Courses
+Find the minimum semesters needed when all available courses can be taken simultaneously.
+- Expected pattern: Kahn's algorithm by BFS levels.
+- Edge cases: no prerequisites, chain, multiple independent courses, cycle.
+
+### Exercise 24 — Minimum Starting Vertices in a DAG
+Return the smallest set of vertices from which every node is reachable.
+- Expected pattern: collect all vertices with in-degree zero.
+- Edge cases: isolated vertices, several source components.
+
+### Exercise 25 — Most Stones Removed
+A stone can be removed if another stone shares its row or column. Maximize removals.
+- Expected pattern: DSU over row and column IDs.
+- Edge cases: one stone, all stones share one row, disconnected row/column components.
+
+Reference implementations: [P3 Additional Graph Solutions](23-P3-Additional-Graph-Solutions.md).

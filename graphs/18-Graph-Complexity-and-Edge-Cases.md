@@ -114,3 +114,17 @@
 - **Bidirectional BFS:** source equals target, no path, disconnected graph, directed graph with reverse adjacency correctly built.
 - **Sort Items by Groups:** ungrouped items, empty groups, cross-group cycle, internal group cycle, duplicate prerequisites.
 - **MST:** one vertex, disconnected graph, negative edge weights, equal edge weights and a valid total of -1.
+
+
+## 10. P3 patterns — correctness and edge cases
+
+- **Minimum Height Trees:** input must be a tree; one node is a special case; repeatedly remove the entire current leaf layer.
+- **Evaluate Division:** reverse edge weight is reciprocal; unknown variables return -1; a known variable divided by itself returns 1.
+- **Graph Valid Tree:** check n - 1 edges and successful unions; a failed union indicates a cycle.
+- **Redundant Connection II:** distinguish the two-parent case from a cycle-only case; skip the later parent edge before DSU cycle testing.
+- **Shortest Path Visiting All Nodes:** BFS state is (node, visitedMask); the same node with a different mask is a different state.
+- **Maximum Detonation:** build directed edges; cast coordinate differences to long before squaring.
+- **Find the City:** initialize diagonal distances to zero, guard infinity before addition, and use the greatest-index tie-break.
+- **Parallel Courses:** process a fixed queue layer per semester; fewer than n processed vertices means a cycle.
+- **Minimum Starting Vertices:** relies on a DAG; every source (in-degree zero) must be selected.
+- **Most Stones Removed:** count distinct connected components among used row/column nodes; each component leaves one stone behind.
